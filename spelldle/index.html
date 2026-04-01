@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spelldle | DailyJamm</title>
+  <meta name="description" content="Guess the daily D&D 5E spell in up to 8 tries! Spelldle is a daily spell guessing game with hints on level, school, range, and more.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/spelldle/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/spelldle/" />
+  <meta property="og:title" content="Spelldle | DailyJamm" />
+  <meta property="og:description" content="Guess the daily D&D 5E spell in up to 8 tries! Get hints on level, school, range, components, and more." />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XLRXG28EZV');
+  </script>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4552090282675465" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --panel: #0f172a;
+      --brand: #10b981;
+      --muted: #cbd5e1;
+      --line:  #1f2937;
+    }
+
+    /* Hamburger + drawer */
+    .hamburger{position:fixed;top:20px;left:20px;z-index:1000;cursor:pointer;background:transparent;border:none;padding:0;appearance:none;-webkit-appearance:none}
+    .hamburger:focus{outline:2px solid rgba(255,255,255,.25);outline-offset:4px;border-radius:10px}
+    .hamburger-box{width:30px;height:30px;display:flex;flex-direction:column;justify-content:space-around;background:transparent;border-radius:8px;padding:6px;transition:.3s}
+    .hamburger-box:hover{background:rgba(0,0,0,.3)}
+    .hamburger-line{width:100%;height:3px;background:#fff;border-radius:2px}
+    .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;z-index:998}
+    .backdrop.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;left:-300px;width:300px;height:100vh;background:var(--panel);border-right:2px solid var(--brand);transition:left .3s ease;z-index:999;padding:80px 20px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .drawer.open{left:0}
+    .menu-sec{margin-bottom:1.5rem}
+    .menu-title{font-size:1rem;font-weight:700;color:var(--brand);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+    .menu-link{display:block;color:var(--muted);text-decoration:none;padding:.6rem 0;border-radius:5px;transition:.2s}
+    .menu-link:hover{color:#fff;background:rgba(16,185,129,.1);padding-left:.5rem}
+    header .hamburger{position:relative;top:auto;left:auto;margin-right:.5rem;z-index:1002}
+
+    body { overflow: hidden; }
+
+    /* Prevent iOS zoom */
+    #spd-input { font-size: 16px; }
+
+    /* Modal */
+    #spd-modal { align-items: flex-end; padding: 0; }
+    #spd-modal > div {
+      border-radius: 1.25rem 1.25rem 0 0;
+      max-height: 92vh;
+      overflow-y: scroll;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-height: 600px) {
+      #spd-modal { align-items: center; padding: 1rem; }
+      #spd-modal > div {
+        border-radius: 1rem;
+        max-height: 85vh;
+        padding-bottom: 1.25rem;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Spelldle",
+    "url": "https://dailyjamm.com/spelldle/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "description": "A daily D&D 5E spell guessing game. Guess the spell in up to 8 tries using attribute hints.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
+  }
+  </script>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Fixed header -->
+  <header class="fixed top-0 left-0 w-full z-[1001] border-b border-gray-800/80 bg-gray-900/70 backdrop-blur-md">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span class="hamburger-box">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+      <a href="/" class="text-2xl font-extrabold tracking-tight text-green-400 select-none">DailyJamm</a>
+      <div class="flex-1"></div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" aria-label="Site">
+    <a class="menu-link" href="/" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Other Daily Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener">Wordle</a>
+    </div>
+  </nav>
+
+  <!-- ── Game area ── -->
+  <div class="spd-game-wrap">
+    <div class="spd-container">
+
+      <!-- Title / meta / help -->
+      <div class="flex items-center justify-between flex-shrink-0 pt-1">
+        <div class="w-8"></div>
+        <div class="text-center">
+          <h1 class="text-xl font-black tracking-wide">Spelldle</h1>
+          <div id="spd-meta" class="text-xs text-gray-500 mt-0.5">Daily Spelldle #1</div>
+        </div>
+        <button id="spd-help-btn" aria-label="How to play"
+          class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 text-sm font-bold hover:border-gray-400 hover:text-white transition-colors">
+          ?
+        </button>
+      </div>
+
+      <!-- Column header labels -->
+      <div class="spd-col-labels flex-shrink-0">
+        <div class="spd-col-name">Spell</div>
+        <div data-tip="Spell level: Cantrip (0) through 9th. 🟡 = within ±2 levels, arrow shows direction.">Lvl</div>
+        <div data-tip="School of magic: Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, or Transmutation.">School</div>
+        <div data-tip="Casting time: Action, Bonus Action, or Reaction.">Cast</div>
+        <div data-tip="Spell range tier. 🟡 = adjacent tier (Self→Touch→30ft→60-120ft→150+ft→Special). Arrow shows direction.">Range</div>
+        <div data-tip="Required components - V (Verbal), S (Somatic), M (Material). 🟡 = at least one component in common.">Comp.</div>
+        <div data-tip="Does the spell require Concentration to maintain?">Conc.</div>
+        <div data-tip="Can the spell be cast as a Ritual?">Ritual</div>
+        <div data-tip="How long the spell lasts. 🟡 = adjacent tier, arrow shows direction.">Duration</div>
+        <div data-tip="Which D&D 5E classes can cast this spell. 🟡 = at least one class in common.">Class</div>
+      </div>
+
+      <!-- Board -->
+      <div id="spd-board" class="spd-board flex-1 min-h-0 overflow-y-auto"></div>
+
+      <!-- Input area -->
+      <div id="spd-input-area" class="flex-shrink-0 pt-2">
+        <div class="spd-autocomplete-wrap">
+          <div id="spd-input-row" class="flex gap-2">
+            <input
+              type="text"
+              id="spd-input"
+              placeholder="Type a spell name..."
+              class="flex-1 px-3 py-2.5 bg-gray-800 border border-gray-700 rounded-lg text-white font-semibold focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="words"
+              spellcheck="false"
+            />
+            <button id="spd-submit-btn"
+              class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg transition-colors">
+              Guess
+            </button>
+          </div>
+          <ul id="spd-dropdown" class="spd-dropdown hidden" role="listbox" aria-label="Spell suggestions"></ul>
+        </div>
+        <div class="flex justify-center mt-1">
+          <span id="spd-guess-count" class="text-xs text-gray-500">0 / 8</span>
+        </div>
+      </div>
+
+      <!-- Results panel -->
+      <div id="spd-results" class="flex-shrink-0 pt-2 hidden">
+        <div class="bg-gray-800/60 border border-gray-700 rounded-xl p-4 text-center flex flex-col items-center gap-2">
+          <h2 id="spd-result-heading" class="text-base font-black">Spell identified!</h2>
+          <p id="spd-result-sub" class="text-xs text-gray-400"></p>
+          <p id="spd-answer-reveal" class="hidden text-sm font-bold text-purple-300"></p>
+          <button id="spd-share-btn"
+            class="mt-1 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+            Share Results
+          </button>
+          <div class="mt-1 pt-2 border-t border-gray-700 w-full flex justify-center gap-6 text-xs text-gray-500">
+            <div><span id="spd-stat-streak" class="font-bold text-gray-300">0</span> streak</div>
+            <div><span id="spd-stat-best"   class="font-bold text-gray-300">0</span> best</div>
+            <div><span id="spd-stat-played" class="font-bold text-gray-300">0</span> played</div>
+          </div>
+          <p class="text-xs text-gray-500">Next spell in: <span id="spd-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="spd-toast" class="spd-toast hidden"></div>
+
+  <!-- How to Play modal -->
+  <div id="spd-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4 hidden">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-5 max-w-sm w-full"
+         onclick="event.stopPropagation()">
+      <h2 class="text-xl font-black text-center mb-0.5">How to Play</h2>
+      <p class="text-xs text-gray-400 text-center mb-4">Guess the daily D&amp;D 5E spell in up to 8 tries.</p>
+
+      <div class="mb-4 text-xs text-gray-300 leading-relaxed space-y-2">
+        <p>Type a spell name and press <strong class="text-white">Guess</strong>. After each guess, each attribute tile will reveal how close you are:</p>
+        <div class="flex items-center gap-3 mt-2">
+          <span class="spd-demo-tile spd-green">3rd</span>
+          <span><strong class="text-white">Green</strong> — exact match</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="spd-demo-tile spd-yellow">2nd ↑</span>
+          <span><strong class="text-white">Yellow</strong> — close (level within ±2, range/duration adjacent tier). Arrow shows which direction the answer is.</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="spd-demo-tile spd-red">Illusion</span>
+          <span><strong class="text-white">Gray</strong> — not a match</span>
+        </div>
+      </div>
+
+      <div class="mb-5 text-xs text-gray-300 leading-relaxed">
+        <p class="font-bold text-gray-200 mb-1">The 9 attributes:</p>
+        <ul class="space-y-0.5 text-gray-400">
+          <li><strong class="text-gray-200">Level</strong> — Cantrip through 9th</li>
+          <li><strong class="text-gray-200">School</strong> — e.g. Evocation, Illusion</li>
+          <li><strong class="text-gray-200">Casting Time</strong> — Action, Bonus, Reaction</li>
+          <li><strong class="text-gray-200">Range</strong> — Self / Touch / 30 ft / 60–120 ft / 150+ ft / Special</li>
+          <li><strong class="text-gray-200">Components</strong> — V, S, M or combinations</li>
+          <li><strong class="text-gray-200">Concentration</strong> — Yes or No</li>
+          <li><strong class="text-gray-200">Ritual</strong> — Yes or No</li>
+          <li><strong class="text-gray-200">Duration</strong> — from Instant to Permanent</li>
+          <li><strong class="text-gray-200">Class</strong> — which D&amp;D classes can cast it</li>
+        </ul>
+      </div>
+
+      <button id="spd-modal-close"
+        class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Play
+      </button>
+    </div>
+  </div>
+
+  <script src="/assets/js/spelldle.js" defer></script>
+
+  <script>
+    (function(){
+      var drawer   = document.getElementById('drawer');
+      var backdrop = document.getElementById('backdrop');
+      function openMenu(){
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        document.documentElement.classList.add('overflow-hidden');
+        document.addEventListener('keydown', onKey);
+      }
+      function closeMenu(){
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.documentElement.classList.remove('overflow-hidden');
+        document.removeEventListener('keydown', onKey);
+      }
+      function toggleMenu(){
+        if(drawer.classList.contains('open')){ closeMenu(); } else { openMenu(); }
+      }
+      function onKey(e){ if(e.key === 'Escape') closeMenu(); }
+      window.toggleMenu = toggleMenu;
+      window.closeMenu  = closeMenu;
+    })();
+  </script>
+</body>
+</html>
