@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Terms of Service | DailyJamm</title>
+  <meta name="description" content="Terms of Service for DailyJamm - rules for using our daily games hub." />
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/terms/" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/terms/" />
+  <meta property="og:title" content="Terms of Service | DailyJamm" />
+  <meta property="og:description" content="Terms of Service for DailyJamm." />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XLRXG28EZV');
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4552090282675465" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --panel: #0f172a;
+      --brand: #10b981;
+      --muted: #cbd5e1;
+      --line:  #1f2937;
+    }
+
+    /* Hamburger + drawer */
+    .hamburger{position:fixed;top:20px;left:20px;z-index:1000;cursor:pointer;background:transparent;border:none;padding:0;appearance:none;-webkit-appearance:none}
+    .hamburger:focus{outline:2px solid rgba(255,255,255,.25);outline-offset:4px;border-radius:10px}
+    .hamburger-box{width:30px;height:30px;display:flex;flex-direction:column;justify-content:space-around;background:transparent;border-radius:8px;padding:6px;transition:.3s}
+    .hamburger-box:hover{background:rgba(0,0,0,.3)}
+    .hamburger-line{width:100%;height:3px;background:#fff;border-radius:2px}
+    .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;z-index:998}
+    .backdrop.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;left:-300px;width:300px;height:100vh;background:var(--panel);border-right:2px solid var(--brand);transition:left .3s ease;z-index:999;padding:80px 20px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .drawer.open{left:0}
+    .menu-sec{margin-bottom:1.5rem}
+    .menu-title{font-size:1rem;font-weight:700;color:var(--brand);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+    .menu-link{display:block;color:var(--muted);text-decoration:none;padding:.6rem 0;border-radius:5px;transition:.2s}
+    .menu-link:hover{color:#fff;background:rgba(16,185,129,.1);padding-left:.5rem}
+
+    body { background: #111827; color: #f9fafb; font-family: system-ui, sans-serif; }
+    .page-wrap { max-width: 680px; margin: 0 auto; padding: 5rem 1.5rem 3rem; }
+    h1 { font-size: 2rem; font-weight: 900; margin-bottom: .25rem; }
+    .updated { font-size: .8rem; color: #6b7280; margin-bottom: 2rem; }
+    h2 { font-size: 1.1rem; font-weight: 700; color: #10b981; margin: 2rem 0 .5rem; }
+    p  { color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; }
+    ul { color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; padding-left: 1.25rem; list-style: disc; }
+    a  { color: #10b981; text-decoration: underline; }
+    a:hover { color: #34d399; }
+    .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6b7280; text-decoration: none; }
+    .back:hover { color: #fff; }
+    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6b7280; text-align: center; font-size: .8rem; }
+    footer a { color: #6b7280; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <button class="hamburger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" onclick="toggleMenu()">
+    <span class="hamburger-box">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </span>
+  </button>
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" role="navigation" aria-label="Main">
+    <a class="menu-link" href="/" onclick="closeMenu()" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/terms/">Terms of Service</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Other Daily Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener noreferrer">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener noreferrer">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener noreferrer">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+    <a class="back" href="/">← Back to DailyJamm</a>
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: April 1, 2026</p>
+
+    <p>Welcome to DailyJamm. By accessing or using dailyjamm.com (the "Site"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Site.</p>
+
+    <h2>Use of the Site</h2>
+    <p>DailyJamm is a free, browser-based daily games hub. You may use the Site for personal, non-commercial entertainment purposes only. You agree not to:</p>
+    <ul>
+      <li>Use the Site in any way that violates applicable laws or regulations</li>
+      <li>Attempt to disrupt, interfere with, or gain unauthorized access to any part of the Site</li>
+      <li>Use automated tools, bots, or scripts to access or scrape content from the Site</li>
+      <li>Copy, reproduce, or redistribute the Site's original game content without permission</li>
+    </ul>
+
+    <h2>Intellectual Property</h2>
+    <p>All original games, code, design, and content created by DailyJamm are owned by DailyJamm and protected by applicable intellectual property laws. You may not reproduce or distribute original game content without express written permission.</p>
+    <p>Third-party game links and any third-party trademarks referenced on the Site remain the property of their respective owners. DailyJamm is not affiliated with or endorsed by any third-party game sites listed.</p>
+
+    <h2>Disclaimer of Warranties</h2>
+    <p>The Site is provided "as is" and "as available" without warranties of any kind, either express or implied. DailyJamm does not warrant that the Site will be uninterrupted, error-free, or free of viruses or other harmful components. Your use of the Site is at your sole risk.</p>
+
+    <h2>Limitation of Liability</h2>
+    <p>To the fullest extent permitted by law, DailyJamm shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of, or inability to use, the Site.</p>
+
+    <h2>Third-Party Links</h2>
+    <p>The Site contains links to third-party websites. These links are provided for convenience only. DailyJamm has no control over the content of those sites and accepts no responsibility for them or for any loss or damage that may arise from your use of them.</p>
+
+    <h2>Entertainment Only</h2>
+    <p>All games on DailyJamm are for entertainment purposes only. No real money is wagered or won on any game on this Site. No prizes are offered. Game scores and statistics exist solely for personal amusement and social sharing.</p>
+
+    <h2>Changes to These Terms</h2>
+    <p>We may update these Terms of Service from time to time. Changes will be reflected on this page with an updated date. Continued use of the Site after changes constitutes acceptance of the updated terms.</p>
+
+    <h2>Governing Law</h2>
+    <p>These Terms are governed by and construed in accordance with the laws of the United States. Any disputes arising from use of the Site shall be subject to the exclusive jurisdiction of the courts located in the United States.</p>
+
+    <h2>Contact</h2>
+    <p>If you have any questions about these Terms of Service, please contact us at <a href="mailto:dailyjammgames@gmail.com">dailyjammgames@gmail.com</a>.</p>
+
+    <footer>
+      <p>© <span id="year"></span> DailyJamm &nbsp;·&nbsp; <a href="/about/">About</a> &nbsp;·&nbsp; <a href="/terms/">Terms of Service</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const d = document.getElementById('drawer');
+      const b = document.getElementById('backdrop');
+      const open = d.classList.toggle('open');
+      b.classList.toggle('open', open);
+      document.querySelector('.hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closeMenu() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+      document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Cookie consent (required for AdSense) -->
+  <div id="dj-cookie-bar" style="display:none">
+    <span>We use cookies for analytics and advertising. <a href="/privacy/">Privacy Policy</a></span>
+    <button onclick="document.getElementById('dj-cookie-bar').style.display='none';localStorage.setItem('dj_cookie_ok','1')">Got it</button>
+  </div>
+  <script>if(!localStorage.getItem('dj_cookie_ok'))document.getElementById('dj-cookie-bar').style.display='flex';</script>
+</body>
+</html>
