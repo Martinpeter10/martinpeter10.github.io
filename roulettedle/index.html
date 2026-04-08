@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roulettedle | DailyJamm</title>
+  <meta name="description" content="Play Roulettedle on DailyJamm - daily roulette with 3 spins per day! Place your bets, spin the wheel, and share your results.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/roulettedle/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/roulettedle/" />
+  <meta property="og:title" content="Roulettedle | DailyJamm" />
+  <meta property="og:description" content="Daily roulette - 3 spins per day. Place your bets, spin the wheel, and share your results." />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XLRXG28EZV');
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- AdSense not served on this page (simulated gambling content) -->
+
+  <style>
+    :root {
+      --panel: #0f172a;
+      --brand: #10b981;
+      --muted: #cbd5e1;
+      --line:  #1f2937;
+    }
+
+    /* Hamburger + drawer */
+    .hamburger{position:fixed;top:20px;left:20px;z-index:1000;cursor:pointer;background:transparent;border:none;padding:0;appearance:none;-webkit-appearance:none}
+    .hamburger:focus{outline:2px solid rgba(255,255,255,.25);outline-offset:4px;border-radius:10px}
+    .hamburger-box{width:30px;height:30px;display:flex;flex-direction:column;justify-content:space-around;background:transparent;border-radius:8px;padding:6px;transition:.3s}
+    .hamburger-box:hover{background:rgba(0,0,0,.3)}
+    .hamburger-line{width:100%;height:3px;background:#fff;border-radius:2px}
+    .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;z-index:998}
+    .backdrop.open{opacity:1;visibility:visible}
+    .drawer{position:fixed;top:0;left:-300px;width:300px;height:100vh;background:var(--panel);border-right:2px solid var(--brand);transition:left .3s ease;z-index:999;padding:80px 20px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .drawer.open{left:0}
+    .menu-sec{margin-bottom:1.5rem}
+    .menu-title{font-size:1rem;font-weight:700;color:var(--brand);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+    .menu-link{display:block;color:var(--muted);text-decoration:none;padding:.6rem 0;border-radius:5px;transition:.2s}
+    .menu-link:hover{color:#fff;background:rgba(16,185,129,.1);padding-left:.5rem}
+    header .hamburger{position:relative;top:auto;left:auto;margin-right:.5rem;z-index:1002}
+
+    body { }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Roulettedle",
+    "url": "https://dailyjamm.com/roulettedle/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "description": "Daily roulette with 3 spins per day. Place your bets, spin the wheel, and share your results.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
+  }
+  </script>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Fixed header -->
+  <header class="fixed top-0 left-0 w-full z-[1001] border-b border-gray-800/80 bg-gray-900/70 backdrop-blur-md">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span class="hamburger-box">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </span>
+      </button>
+      <a href="/" class="text-2xl font-extrabold tracking-tight text-green-400 select-none">DailyJamm</a>
+      <h1 class="sr-only">Roulettedle</h1>
+      <div class="flex-1"></div>
+      <button id="rl-history-btn" aria-label="Spin history"
+        class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 hover:border-gray-400 hover:text-white transition-colors flex items-center justify-center mr-1">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </button>
+      <button id="rl-help-btn" aria-label="How to play"
+        class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 text-sm font-bold hover:border-gray-400 hover:text-white transition-colors">
+        ?
+      </button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" aria-label="Site">
+    <a class="menu-link" href="/" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+      <a class="menu-link" href="/roulettedle/">Roulettedle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/terms/">Terms of Service</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Other Daily Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener noreferrer">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener noreferrer">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener noreferrer">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    </div>
+  </nav>
+
+  <!-- Game area -->
+  <div class="rl-game-wrap">
+    <div class="rl-container">
+
+      <!-- Wheel + chip bar -->
+      <div class="rl-wheel-section">
+        <div class="rl-wheel-wrap">
+          <div id="rl-wheel-rotor" class="rl-wheel-rotor">
+            <!-- SVG wheel inserted by JS -->
+          </div>
+          <!-- Ball overlay (not inside rotor so it doesn't spin with the wheel) -->
+          <svg id="rl-ball-svg" viewBox="0 0 120 120"
+               style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3"
+               aria-hidden="true">
+            <circle id="rl-ball" cx="60" cy="5" r="4"
+                    fill="white" stroke="rgba(0,0,0,0.55)" stroke-width="0.8"
+                    visibility="hidden"/>
+          </svg>
+          <div id="rl-result-badge" class="rl-result-badge">
+            <span id="rl-result-num">?</span>
+          </div>
+        </div>
+
+        <div class="rl-wheel-info">
+          <div class="rl-chip-stack">
+            <svg class="rl-chip-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#10b981" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text></svg>
+            <span id="rl-chips" class="rl-chip-count">1000</span>
+          </div>
+          <div id="rl-spin-indicator" class="rl-spin-indicator">Spin 1 of 3</div>
+        </div>
+      </div>
+
+      <!-- Bet area (hidden when done) -->
+      <div id="rl-bet-area" class="rl-bet-area">
+
+        <!-- Chip denomination selector -->
+        <div class="rl-denom-row">
+          <button class="rl-denom-chip" data-denom="10">10</button>
+          <button class="rl-denom-chip" data-denom="25">25</button>
+          <button class="rl-denom-chip" data-denom="50">50</button>
+          <button class="rl-denom-chip" data-denom="100">100</button>
+          <button class="rl-denom-chip rl-denom-allin" data-denom="all">ALL IN</button>
+        </div>
+
+        <!-- Roulette board -->
+        <div class="rl-board-wrap">
+          <!-- Number section: zeros | number rows | column bets -->
+          <div class="rl-num-section">
+            <div class="rl-zero-col">
+              <button class="rl-num rl-green" data-bet="num-0">0</button>
+              <button class="rl-num rl-green" data-bet="num-00">00</button>
+              <div class="rl-zero-spacer"></div>
+            </div>
+            <div class="rl-num-rows">
+              <div class="rl-num-row" id="rl-row-1"></div>
+              <div class="rl-num-row" id="rl-row-2"></div>
+              <div class="rl-num-row" id="rl-row-3"></div>
+            </div>
+            <div class="rl-col-col">
+              <button class="rl-col-btn" data-bet="c3">2:1</button>
+              <button class="rl-col-btn" data-bet="c2">2:1</button>
+              <button class="rl-col-btn" data-bet="c1">2:1</button>
+            </div>
+          </div>
+
+          <!-- Dozens row -->
+          <div class="rl-dozens-row">
+            <button class="rl-outside-btn" data-bet="d1">1st 12</button>
+            <button class="rl-outside-btn" data-bet="d2">2nd 12</button>
+            <button class="rl-outside-btn" data-bet="d3">3rd 12</button>
+          </div>
+
+          <!-- Outside bets row -->
+          <div class="rl-outside-row">
+            <button class="rl-outside-btn" data-bet="low">1-18</button>
+            <button class="rl-outside-btn" data-bet="even">Even</button>
+            <button class="rl-outside-btn rl-red-outside" data-bet="red">Red</button>
+            <button class="rl-outside-btn rl-blk-outside" data-bet="black">Black</button>
+            <button class="rl-outside-btn" data-bet="odd">Odd</button>
+            <button class="rl-outside-btn" data-bet="high">19-36</button>
+          </div>
+        </div>
+
+        <!-- Bet footer -->
+        <div class="rl-bet-footer">
+          <div class="rl-total-bet-display">
+            Bet: <span id="rl-total-bet">0</span>
+          </div>
+          <div class="rl-bet-actions">
+            <button id="rl-clear-bets" class="rl-btn rl-btn-muted">Clear</button>
+            <button id="rl-spin-btn" class="rl-btn rl-btn-spin" disabled>Spin</button>
+          </div>
+        </div>
+
+      </div><!-- /rl-bet-area -->
+
+      <!-- Spin result banner -->
+      <div id="rl-spin-result" class="rl-spin-result hidden"></div>
+
+      <!-- Final results panel -->
+      <div id="rl-results" class="rl-results hidden">
+        <div class="rl-results-inner">
+          <h2 class="text-base font-black">Roulettedle Complete for the Day!</h2>
+          <div class="flex items-baseline gap-1 justify-center mt-1">
+            <svg class="rl-chip-icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#10b981" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text></svg>
+            <span id="rl-final-chips" class="text-3xl font-black text-green-400 leading-none">1000</span>
+          </div>
+          <div id="rl-session-net" class="text-sm font-bold mt-1"></div>
+          <div id="rl-spin-results-row" class="flex gap-2 mt-2 text-xs flex-wrap justify-center"></div>
+          <button id="rl-share-btn"
+            class="mt-2 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+            Share Results
+          </button>
+          <div class="mt-2 pt-2 border-t border-gray-700 w-full flex justify-center gap-6 text-xs text-gray-500">
+            <div><span id="rl-stat-streak" class="font-bold text-gray-300">0</span> streak</div>
+            <div><span id="rl-stat-best" class="font-bold text-gray-300">0</span> best</div>
+            <div><span id="rl-stat-played" class="font-bold text-gray-300">0</span> played</div>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">Next spins in: <span id="rl-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+        </div>
+      </div>
+
+      <!-- Out of chips overlay -->
+      <div id="rl-broke" class="rl-results hidden">
+        <div class="rl-results-inner">
+          <h2 class="text-lg font-black">Out of Chips!</h2>
+          <p class="text-sm text-gray-400 mt-1">You've run out of chips for today.</p>
+          <p class="text-sm text-gray-400 mt-1">Come back tomorrow to receive more chips and spin again.</p>
+          <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-2 mt-3">
+            <p class="text-xs text-yellow-200/70">This is a free daily game for entertainment only. No real money is wagered or won. Must be 18+ to play.</p>
+          </div>
+          <div id="rl-broke-spins" class="flex gap-2 mt-3 text-xs flex-wrap justify-center"></div>
+          <button id="rl-broke-share-btn" onclick="RLGame.shareBrokeResults()"
+            class="mt-2 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+            Share Results
+          </button>
+          <p class="text-xs text-gray-500 mt-2">Next spins in: <span id="rl-broke-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Spin History modal -->
+  <div id="rl-history-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="RLGame.closeHistory()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[80vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-4">Spin History</h2>
+
+      <!-- Last 10 spins -->
+      <div class="mb-5">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-3">Last 10 Spins</h3>
+        <div id="rl-hist-spins" class="flex flex-wrap gap-2 justify-center"></div>
+      </div>
+
+      <!-- Red / Black split bar -->
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Red / Black</h3>
+        <div id="rl-hist-rb"></div>
+      </div>
+
+      <!-- Odd / Even split bar -->
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Odd / Even</h3>
+        <div id="rl-hist-oe"></div>
+        <p style="font-size:10px;color:#4b5563;margin-top:5px">0 and 00 excluded.</p>
+      </div>
+
+      <!-- Spins since zeros -->
+      <div class="mb-5">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-3">Last Green</h3>
+        <div id="rl-hist-zeros"></div>
+      </div>
+
+      <!-- All-time stats -->
+      <div class="mb-5">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-3">All-Time</h3>
+        <div id="rl-hist-alltime"></div>
+      </div>
+
+      <button onclick="RLGame.closeHistory()"
+        class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- How to Play modal -->
+  <div id="rl-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="RLGame.closeModal()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[92vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-0.5">How to Play</h2>
+      <p class="text-xs text-gray-400 text-center mb-3">Place your bets and spin the wheel - 3 times per day!</p>
+
+      <!-- Disclaimer -->
+      <div class="mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3 text-center">
+        <p class="text-sm font-bold text-yellow-300">For Entertainment Only</p>
+        <p class="text-xs text-yellow-200/70 mt-0.5">This is a free daily game. No real money is wagered, won, or lost. Must be 18+ to play.</p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">How to Bet</h3>
+        <ul class="text-xs text-gray-300 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>Select a chip denomination (<strong class="text-white">10, 25, 50, 100, or ALL IN</strong>), then tap any bet on the board.</li>
+          <li>You can place <strong class="text-white">multiple bets</strong> at once across different areas - they all ride the same spin.</li>
+          <li>Tap a bet area again to add more chips to it. Tap <strong class="text-white">Clear</strong> to remove all bets.</li>
+          <li>Hit <strong class="text-white">Spin</strong> when you're ready!</li>
+          <li>Tap the <strong class="text-white">bar chart button</strong> (next to ?) at any time to view your spin history, red/black &amp; odd/even breakdowns, and how long it's been since a green.</li>
+        </ul>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Bet Types &amp; Payouts</h3>
+        <div class="text-xs text-gray-300 space-y-1">
+          <div class="flex justify-between py-1 border-b border-gray-800"><span>Single number (Straight)</span><span class="font-bold text-white">35:1</span></div>
+          <div class="flex justify-between py-1 border-b border-gray-800"><span>Red / Black</span><span class="font-bold text-white">1:1</span></div>
+          <div class="flex justify-between py-1 border-b border-gray-800"><span>Odd / Even</span><span class="font-bold text-white">1:1</span></div>
+          <div class="flex justify-between py-1 border-b border-gray-800"><span>Low (1-18) / High (19-36)</span><span class="font-bold text-white">1:1</span></div>
+          <div class="flex justify-between py-1 border-b border-gray-800"><span>Dozen (1st / 2nd / 3rd 12)</span><span class="font-bold text-white">2:1</span></div>
+          <div class="flex justify-between py-1"><span>Column (2:1 buttons)</span><span class="font-bold text-white">2:1</span></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">0 and 00 (green) lose all outside bets. Only straight-up bets on 0/00 pay out.</p>
+      </div>
+
+      <div class="mb-5">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Chips</h3>
+        <p class="text-xs text-gray-300 leading-relaxed">
+          You start with <strong class="text-white">1,000 chips</strong>. Your stack carries over between days and you receive a daily bonus to keep the action going. Try to build the biggest stack!
+        </p>
+      </div>
+
+      <button onclick="RLGame.closeModal()"
+        class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Spin!
+      </button>
+    </div>
+  </div>
+
+  <!-- Daily welcome modal -->
+  <div id="rl-daily-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 max-w-xs w-full text-center"
+         onclick="event.stopPropagation()">
+      <h2 class="text-xl font-black mb-1">Welcome Back!</h2>
+      <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-2.5 mb-4">
+        <p class="text-xs text-yellow-200/70">This is a free daily game for entertainment only. No real money is wagered or won. Must be 18+ to play.</p>
+      </div>
+      <div class="mb-3">
+        <p class="text-sm text-gray-400">Your daily bonus:</p>
+        <div class="flex items-center justify-center gap-2 mt-1">
+          <svg class="rl-chip-icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#10b981" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text></svg>
+          <span id="rl-bonus-amount" class="text-3xl font-black text-green-400">+75</span>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">New stack: <span id="rl-new-stack" class="font-bold text-gray-300">1,075</span></p>
+      <button id="rl-daily-close"
+        class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Spin!
+      </button>
+    </div>
+  </div>
+
+  <script src="/assets/js/roulettedle.js" defer></script>
+
+  <script>
+    (function(){
+      const drawer   = document.getElementById('drawer');
+      const backdrop = document.getElementById('backdrop');
+      function openMenu(){
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        document.documentElement.classList.add('overflow-hidden');
+        document.addEventListener('keydown', onKey);
+      }
+      function closeMenu(){
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        document.documentElement.classList.remove('overflow-hidden');
+        document.removeEventListener('keydown', onKey);
+      }
+      function toggleMenu(){
+        if(drawer.classList.contains('open')){ closeMenu(); } else { openMenu(); }
+      }
+      function onKey(e){ if(e.key === 'Escape') closeMenu(); }
+      window.toggleMenu = toggleMenu;
+      window.closeMenu  = closeMenu;
+    })();
+  </script>
+</body>
+</html>
