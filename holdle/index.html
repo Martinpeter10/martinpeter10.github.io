@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Holdle | DailyJamm</title>
+  <meta name="description" content="Play Holdle on DailyJamm - daily Texas Hold'em poker against 3 AI opponents. Each day brings a new lineup of characters to outwit.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/holdle/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/holdle/" />
+  <meta property="og:title" content="Holdle | DailyJamm" />
+  <meta property="og:description" content="Daily Texas Hold'em poker - 3 hands per day against 3 AI opponents with distinct personalities." />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' https://cdn.tailwindcss.com;" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (localStorage.getItem('dj_cookie_ok')) { gtag('config', 'G-XLRXG28EZV'); }
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body { overflow: hidden; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Holdle",
+    "url": "https://dailyjamm.com/holdle/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "description": "Daily Texas Hold'em poker with 3 hands per day against 3 AI opponents.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
+  }
+  </script>
+  <script src="/assets/js/menu.js" defer></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+      <span class="hamburger-box">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+    <a href="/" class="site-brand">DailyJamm</a>
+    <h1 class="sr-only">Holdle</h1>
+    <div class="flex-1"></div>
+    <button id="hd-stats-btn" aria-label="Stats"
+      class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 hover:border-gray-400 hover:text-white transition-colors flex items-center justify-center mr-1">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6"  y1="20" x2="6"  y2="14"/>
+      </svg>
+    </button>
+    <button id="hd-help-btn" aria-label="How to play"
+      class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 text-sm font-bold hover:border-gray-400 hover:text-white transition-colors">
+      ?
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" aria-label="Site">
+    <a class="menu-link" href="/" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+      <a class="menu-link" href="/roulettedle/">Roulettedle</a>
+      <a class="menu-link" href="/holdle/">Holdle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/releases/">Releases</a>
+      <a class="menu-link" href="/terms/">Terms of Service</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Other Daily Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener noreferrer">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener noreferrer">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener noreferrer">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    </div>
+  </nav>
+
+  <!-- Game area -->
+  <div class="hd-game-wrap">
+    <div class="hd-container">
+
+      <!-- Poker table felt -->
+      <div class="hd-table">
+
+        <!-- AI opponents row -->
+        <div class="hd-ai-row">
+          <div class="hd-ai-seat" id="hd-ai-seat-0">
+            <div class="hd-ai-name">-</div>
+            <div class="hd-ai-chips">1000 chips</div>
+            <div class="hd-ai-action"></div>
+            <div class="hd-ai-cards"></div>
+          </div>
+          <div class="hd-ai-seat" id="hd-ai-seat-1">
+            <div class="hd-ai-name">-</div>
+            <div class="hd-ai-chips">1000 chips</div>
+            <div class="hd-ai-action"></div>
+            <div class="hd-ai-cards"></div>
+          </div>
+          <div class="hd-ai-seat" id="hd-ai-seat-2">
+            <div class="hd-ai-name">-</div>
+            <div class="hd-ai-chips">1000 chips</div>
+            <div class="hd-ai-action"></div>
+            <div class="hd-ai-cards"></div>
+          </div>
+        </div>
+
+        <!-- Community cards -->
+        <div class="hd-community">
+          <div class="hd-comm-slot" id="hd-comm-0"></div>
+          <div class="hd-comm-slot" id="hd-comm-1"></div>
+          <div class="hd-comm-slot" id="hd-comm-2"></div>
+          <div class="hd-comm-slot" id="hd-comm-3"></div>
+          <div class="hd-comm-slot" id="hd-comm-4"></div>
+        </div>
+
+        <!-- Pot display -->
+        <div id="hd-pot" class="hd-pot"></div>
+
+        <!-- Player hole cards -->
+        <div class="hd-player-area">
+          <div class="hd-label">YOU</div>
+          <div id="hd-player-cards" class="hd-cards"></div>
+        </div>
+
+      </div><!-- /hd-table -->
+
+      <!-- Chip bar -->
+      <div class="hd-chip-bar">
+        <div class="hd-chip-stack">
+          <svg class="hd-chip-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/>
+            <circle cx="12" cy="12" r="6"  fill="none" stroke="#10b981" stroke-width="1.5"/>
+            <text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text>
+          </svg>
+          <span id="hd-chips" class="hd-chip-count">1000</span>
+        </div>
+        <div id="hd-hand-indicator" class="hd-hand-label">Hand 1 of 3</div>
+      </div>
+
+      <!-- Street label -->
+      <div id="hd-street-label" class="hd-street-label"></div>
+
+      <!-- Betting UI (shown between hands) -->
+      <div id="hd-bet-area" class="hd-bet-area">
+        <div class="hd-bet-title">Place Your Bet</div>
+        <div class="hd-bet-chips">
+          <button class="hd-bet-chip" data-amount="10">10</button>
+          <button class="hd-bet-chip" data-amount="25">25</button>
+          <button class="hd-bet-chip" data-amount="50">50</button>
+          <button class="hd-bet-chip" data-amount="100">100</button>
+          <button class="hd-bet-chip hd-bet-allin" data-amount="all">ALL IN</button>
+        </div>
+        <div class="hd-bet-selected">
+          Bet: <span id="hd-bet-amount">0</span>
+        </div>
+        <div class="hd-bet-actions">
+          <button id="hd-bet-clear" class="hd-btn hd-btn-muted">Clear</button>
+          <button id="hd-bet-deal" class="hd-btn hd-btn-primary" disabled>Deal Hand</button>
+        </div>
+      </div>
+
+      <!-- Action buttons (during play) -->
+      <div id="hd-actions" class="hd-actions hidden">
+        <button id="hd-btn-fold"  class="hd-btn hd-btn-danger">Fold</button>
+        <button id="hd-btn-call"  class="hd-btn hd-btn-secondary">Call</button>
+        <button id="hd-btn-check" class="hd-btn hd-btn-secondary hidden">Check</button>
+        <button id="hd-btn-raise" class="hd-btn hd-btn-primary">Raise</button>
+      </div>
+
+      <!-- Raise amount picker -->
+      <div id="hd-raise-picker" class="hd-raise-picker hidden">
+        <button class="hd-raise-opt" data-raise="min">Min</button>
+        <button class="hd-raise-opt" data-raise="half">Half Pot</button>
+        <button class="hd-raise-opt" data-raise="pot">Pot</button>
+        <button class="hd-raise-opt" data-raise="allin">All In</button>
+      </div>
+
+      <!-- Hand result banner -->
+      <div id="hd-hand-result" class="hd-hand-result hidden"></div>
+
+      <!-- Final results panel -->
+      <div id="hd-results" class="hd-results hidden">
+        <div class="hd-results-inner">
+          <h2 class="text-base font-black">Holdle Complete!</h2>
+          <div class="flex items-baseline gap-1 justify-center mt-1">
+            <svg class="hd-chip-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/>
+              <circle cx="12" cy="12" r="6"  fill="none" stroke="#10b981" stroke-width="1.5"/>
+              <text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text>
+            </svg>
+            <span id="hd-final-chips" class="text-3xl font-black text-green-400 leading-none">1000</span>
+          </div>
+          <div id="hd-session-net" class="text-sm font-bold mt-1"></div>
+          <div id="hd-ai-reveal-row" class="hd-ai-reveal-row mt-2"></div>
+          <div id="hd-hand-results-row" class="flex gap-2 mt-2 text-xs flex-wrap justify-center"></div>
+          <div class="flex gap-2 mt-2 w-full justify-center">
+            <button id="hd-share-btn"
+              class="flex-1 px-5 py-2 bg-green-700 hover:bg-green-600 text-white text-xs font-bold rounded-lg transition-colors">
+              Share Results
+            </button>
+            <button onclick="HDGame.showStats()"
+              class="flex-1 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+              See Stats
+            </button>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">Next hands in: <span id="hd-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+        </div>
+      </div>
+
+      <!-- Out of chips screen -->
+      <div id="hd-broke" class="hd-results hidden">
+        <div class="hd-results-inner">
+          <h2 class="text-lg font-black">Out of Chips!</h2>
+          <p class="text-sm text-gray-400 mt-1">You've run out of chips for today.</p>
+          <p class="text-sm text-gray-400 mt-1">Come back tomorrow to receive more chips and play again.</p>
+          <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-2 mt-3">
+            <p class="text-xs text-yellow-200/70">This is a free daily game for entertainment only. No real money is wagered or won. Must be 18+ to play.</p>
+          </div>
+          <div id="hd-broke-hands" class="flex gap-2 mt-3 text-xs flex-wrap justify-center"></div>
+          <div class="flex gap-2 mt-2 w-full justify-center">
+            <button id="hd-broke-share-btn" onclick="HDGame.shareBrokeResults()"
+              class="flex-1 px-5 py-2 bg-green-700 hover:bg-green-600 text-white text-xs font-bold rounded-lg transition-colors">
+              Share Results
+            </button>
+            <button onclick="HDGame.showStats()"
+              class="flex-1 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+              See Stats
+            </button>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">Next hands in: <span id="hd-broke-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats modal -->
+  <div id="hd-stats-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="HDGame.closeStats()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[80vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-4">My Stats</h2>
+      <div id="hd-stats-content"></div>
+      <button id="hd-stats-share-btn" onclick="HDGame.shareStats()"
+        class="w-full mt-4 py-2.5 bg-green-700 hover:bg-green-600 text-white text-sm font-bold rounded-lg transition-colors">
+        Share Stats
+      </button>
+      <button onclick="HDGame.closeStats()"
+        class="w-full mt-2 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- How to Play modal -->
+  <div id="hd-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="HDGame.closeModal()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[92vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-0.5">How to Play</h2>
+      <p class="text-xs text-gray-400 text-center mb-3">Beat 3 AI opponents in 3 daily hands of Texas Hold'em.</p>
+
+      <div class="mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3 text-center">
+        <p class="text-sm font-bold text-yellow-300">For Entertainment Only</p>
+        <p class="text-xs text-yellow-200/70 mt-0.5">This is a free daily game. No real money is wagered, won, or lost. Must be 18+ to play.</p>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Rules</h3>
+        <ul class="text-xs text-gray-300 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>You get <strong class="text-white">3 hands per day</strong> against 3 AI opponents.</li>
+          <li>Start with <strong class="text-white">1,000 chips</strong> (or your cumulative total). Place a bet before each hand.</li>
+          <li>Each hand plays out with a <strong class="text-white">flop</strong> (3 cards), <strong class="text-white">turn</strong> (1 card), and <strong class="text-white">river</strong> (1 card).</li>
+          <li>You can <strong class="text-white">Fold</strong>, <strong class="text-white">Call</strong>, <strong class="text-white">Check</strong>, or <strong class="text-white">Raise</strong> at each betting round.</li>
+          <li>Best 5-card hand wins the pot. At showdown, all AI cards are revealed.</li>
+          <li>You are always the <strong class="text-white">dealer/button</strong> - you act last pre-flop, first post-flop.</li>
+        </ul>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Today's Opponents</h3>
+        <div id="hd-howto-ai-list" class="space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">The Cast</h3>
+        <ul class="text-xs text-gray-300 leading-relaxed space-y-2">
+          <li><strong class="text-white">Bluffington</strong> - Raises constantly regardless of hand. Never trust his bets.</li>
+          <li><strong class="text-white">Granite Greta</strong> - Only plays premium hands. If she's still in, she has the goods.</li>
+          <li><strong class="text-white">Reckless Rex</strong> - All-in prone maniac. Huge swings, huge chips at risk.</li>
+          <li><strong class="text-white">Otto the Odds</strong> - Calculates pot odds before every call. Won't pay too high a price.</li>
+          <li><strong class="text-white">River Rita</strong> - Chases every flush and straight draw to the bitter end.</li>
+          <li><strong class="text-white">Steady Sam</strong> - Balanced and adaptive. The hardest one to read.</li>
+        </ul>
+      </div>
+
+      <div class="mb-5">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Scoring</h3>
+        <p class="text-xs text-gray-300 leading-relaxed">
+          Your chip total carries over between days. You receive bonus chips each day to keep playing. Try to build the biggest stack!
+        </p>
+      </div>
+
+      <button onclick="HDGame.closeModal()"
+        class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Play
+      </button>
+    </div>
+  </div>
+
+  <!-- Daily welcome modal -->
+  <div id="hd-daily-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl p-6 max-w-xs w-full text-center"
+         onclick="event.stopPropagation()">
+      <h2 class="text-xl font-black mb-1">Welcome Back!</h2>
+      <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-2.5 mb-4">
+        <p class="text-xs text-yellow-200/70">This is a free daily game for entertainment only. No real money is wagered or won. Must be 18+ to play.</p>
+      </div>
+      <div class="mb-3">
+        <p class="text-sm text-gray-400">Your daily bonus:</p>
+        <div class="flex items-center justify-center gap-2 mt-1">
+          <svg class="hd-chip-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="#10b981" stroke-width="2"/>
+            <circle cx="12" cy="12" r="6"  fill="none" stroke="#10b981" stroke-width="1.5"/>
+            <text x="12" y="16" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">$</text>
+          </svg>
+          <span id="hd-bonus-amount" class="text-3xl font-black text-green-400">+75</span>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">New stack: <span id="hd-new-stack" class="font-bold text-gray-300">1,075</span></p>
+      <button id="hd-daily-close"
+        class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Play
+      </button>
+    </div>
+  </div>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/holdle.js" defer></script>
+
+</body>
+</html>
