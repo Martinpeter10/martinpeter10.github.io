@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Net Zero | DailyJamm</title>
+  <meta name="description" content="Play Net Zero on DailyJamm - a daily card game where black cards count up, red cards count down, and the hand closest to zero wins. Beware the dice!">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/netzero/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20260812c">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/netzero/" />
+  <meta property="og:title" content="Net Zero | DailyJamm" />
+  <meta property="og:description" content="Daily Net Zero - draw, swap, and stand to land your hand closest to zero against 3 opponents. Doubles on the dice throw every hand out!" />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms; font-src 'self' https://cdn.tailwindcss.com;" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
+  </script>
+
+  <!-- Microsoft Clarity - production only, gated on cookie consent -->
+  <script>
+    function djClarity(){
+      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xxc7006o2j");
+    }
+    if (localStorage.getItem('dj_cookie_ok')) djClarity();
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Net Zero",
+    "url": "https://dailyjamm.com/netzero/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Web",
+    "description": "Daily Net Zero - draw, swap, and stand to land your hand closest to zero against 3 AI opponents.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
+  }
+  </script>
+  <script src="/assets/js/menu.js" defer></script>
+  <script src="/assets/js/favorites.js" defer></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+      <span class="hamburger-box">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+    <a href="/" class="site-brand">DailyJamm</a>
+    <h1 class="sr-only">Net Zero</h1>
+    <div class="flex-1"></div>
+    <button id="sb-stats-btn" aria-label="Stats"
+      class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 hover:border-gray-400 hover:text-white transition-colors flex items-center justify-center mr-1">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6"  y1="20" x2="6"  y2="14"/>
+      </svg>
+    </button>
+    <button id="sb-help-btn" aria-label="How to play"
+      class="w-8 h-8 rounded-full border border-gray-600 bg-transparent text-gray-400 text-sm font-bold hover:border-gray-400 hover:text-white transition-colors">
+      ?
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" aria-label="Site">
+    <a class="menu-link" href="/" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+      <a class="menu-link" href="/roulettedle/">Roulettedle</a>
+      <a class="menu-link" href="/holdle/">Holdle</a>
+      <a class="menu-link" href="/liarsdice/">Liar's Dice</a>
+      <a class="menu-link" href="/netzero/">Net Zero</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Our Favorite Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener noreferrer">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener noreferrer">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener noreferrer">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/releases/">Releases</a>
+      <a class="menu-link" href="/terms/">Terms of Service</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+  </nav>
+
+  <!-- Game area -->
+  <div class="sb-wrap">
+    <div class="sb-table">
+
+      <!-- Opponents -->
+      <div class="sb-ai-row">
+        <div class="sb-ai-seat" id="sb-ai-seat-0">
+          <div class="sb-ai-name">-</div>
+          <div class="sb-ai-bubble"></div>
+          <div class="sb-ai-cards"></div>
+          <div class="sb-ai-total"></div>
+        </div>
+        <div class="sb-ai-seat" id="sb-ai-seat-1">
+          <div class="sb-ai-name">-</div>
+          <div class="sb-ai-bubble"></div>
+          <div class="sb-ai-cards"></div>
+          <div class="sb-ai-total"></div>
+        </div>
+        <div class="sb-ai-seat" id="sb-ai-seat-2">
+          <div class="sb-ai-name">-</div>
+          <div class="sb-ai-bubble"></div>
+          <div class="sb-ai-cards"></div>
+          <div class="sb-ai-total"></div>
+        </div>
+      </div>
+
+      <!-- Mid: round info, draw pile, dice, messages -->
+      <div class="sb-mid">
+        <div class="sb-midline">
+          <span id="sb-round-label" class="sb-round-label">Round 1 of 3</span>
+          <span id="sb-deck-count" class="sb-deck-count">32 cards in deck</span>
+        </div>
+        <div class="sb-center-row">
+          <div class="sb-pile">
+            <button id="sb-deck" class="sb-deck" type="button" aria-label="Draw pile - take a new card">
+              <span class="sb-card sb-card-back sb-card-sm sb-deck-c sb-deck-c1"></span>
+              <span class="sb-card sb-card-back sb-card-sm sb-deck-c sb-deck-c2"></span>
+              <span class="sb-card sb-card-back sb-card-sm sb-deck-c sb-deck-c3"></span>
+            </button>
+            <span class="sb-pile-label">Draw</span>
+          </div>
+          <div class="sb-pile">
+            <button id="sb-upcard" class="sb-upcard" type="button" aria-label="Face-up card - swap it with a card from your hand"></button>
+            <span class="sb-pile-label">Face up</span>
+          </div>
+          <div class="sb-pile">
+            <div id="sb-dice" class="sb-dice sb-dice-idle">
+              <span class="sb-die" id="sb-die-0"></span>
+              <span class="sb-die" id="sb-die-1"></span>
+            </div>
+            <span class="sb-pile-label">Dice</span>
+          </div>
+        </div>
+        <div id="sb-msg" class="sb-msg"></div>
+        <div id="sb-shift-banner" class="sb-shift-banner hidden">SHIFT!</div>
+      </div>
+
+      <!-- Player -->
+      <div class="sb-player-area" id="sb-player-area">
+        <div class="sb-player-head">
+          <span class="sb-label">Your Hand</span>
+          <span id="sb-player-bubble" class="sb-player-bubble"></span>
+          <span id="sb-player-total" class="sb-player-total">Your total: 0</span>
+        </div>
+        <div id="sb-player-cards" class="sb-player-cards"></div>
+      </div>
+
+    </div><!-- /sb-table -->
+
+    <p id="sb-turn-note" class="sb-turn-note hidden">Waiting for opponents...</p>
+
+    <!-- Player controls -->
+    <div id="sb-controls" class="sb-controls">
+      <div class="sb-your-turn">Your Turn</div>
+      <p class="sb-help-line">Get close to 0: Stand to keep your hand, Draw to take a card from the pile, or tap one of your cards then Swap to trade it for the top of the pile.</p>
+      <div class="sb-action-row">
+        <button id="sb-btn-stand" class="sb-btn sb-btn-ghost">Stand</button>
+        <button id="sb-btn-draw" class="sb-btn sb-btn-alt">Draw</button>
+        <button id="sb-btn-swap" class="sb-btn sb-btn-primary">Swap</button>
+      </div>
+    </div>
+
+    <!-- Results panel -->
+    <div id="sb-results" class="bg-gray-800/60 border border-gray-700 rounded-xl p-4 mt-4 text-center flex flex-col items-center gap-2 hidden">
+      <h2 id="sb-result-title" class="text-lg font-black">Showdown</h2>
+      <p id="sb-result-sub" class="text-sm text-gray-400"></p>
+      <div class="flex gap-2 mt-1 w-full justify-center">
+        <button id="sb-share-btn"
+          class="flex-1 px-5 py-2 bg-green-700 hover:bg-green-600 text-white text-xs font-bold rounded-lg transition-colors">
+          Share Results
+        </button>
+        <button onclick="SBGame.showStats()"
+          class="flex-1 px-5 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg transition-colors">
+          See Stats
+        </button>
+      </div>
+      <p class="text-xs text-gray-500">Next deal in: <span id="sb-countdown" class="font-mono text-yellow-300 tabular-nums">--:--:--</span></p>
+    </div>
+
+  </div>
+
+  <!-- Stats modal -->
+  <div id="sb-stats-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="SBGame.closeStats()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[80vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-4">My Stats</h2>
+      <div id="sb-stats-content"></div>
+      <button id="sb-stats-share-btn" onclick="SBGame.shareStats()"
+        class="w-full mt-4 py-2.5 bg-green-700 hover:bg-green-600 text-white text-sm font-bold rounded-lg transition-colors">
+        Share Stats
+      </button>
+      <button onclick="SBGame.closeStats()"
+        class="w-full mt-2 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- How to Play modal -->
+  <div id="sb-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-50 hidden" onclick="SBGame.closeModal()">
+    <div class="bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[92vh] overflow-y-auto"
+         onclick="event.stopPropagation()"
+         style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
+      <h2 class="text-xl font-black text-center mb-0.5">How to Play</h2>
+      <p class="text-xs text-gray-400 text-center mb-3">Daily Net Zero - land your hand closest to zero. One deal per day.</p>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">The Cards</h3>
+        <ul class="text-xs text-gray-300 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>The deck is A through 10 in all four suits (no face cards).</li>
+          <li><strong class="text-white">Black cards (♠ ♣) add</strong> their value; <strong class="text-red-400">red cards (♥ ♦) subtract</strong> theirs. An ace counts as 1.</li>
+          <li>Your hand's total is the sum of all your cards. <strong class="text-white">Closest to zero wins.</strong></li>
+        </ul>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">The Play</h3>
+        <ul class="text-xs text-gray-300 leading-relaxed space-y-1.5 list-disc pl-4">
+          <li>Everyone starts with <strong class="text-white">2 cards</strong> and gets <strong class="text-white">3 rounds</strong> to improve.</li>
+          <li>Each round you either <strong class="text-white">Stand</strong> (keep your hand), <strong class="text-white">Draw</strong> (take a card off the deck, up to 5), or <strong class="text-white">Swap</strong>.</li>
+          <li>There is always one <strong class="text-white">face-up card</strong> on the table. To swap, tap one of your cards and then the face-up card - you take it, and the card you gave up becomes the new face-up card for everyone.</li>
+          <li>After rounds 1 and 2 the <strong class="text-white">dice</strong> are rolled. <strong class="text-yellow-300">Doubles trigger a Shift</strong>: every hand is thrown out and redrawn!</li>
+          <li>After round 3 all hands are revealed and the total closest to zero wins.</li>
+          <li><strong class="text-white">If two hands tie</strong>, the win goes to the <strong class="text-white">positive</strong> total first - so +2 beats -2. Still level? The hand with <strong class="text-white">more cards</strong> takes it, and after that the hand holding the <strong class="text-white">single highest card</strong> - a pair of 7s beats a pair of 3s even though both make zero. Only if everything matches is the win <strong class="text-white">shared</strong>.</li>
+          <li>Hit <strong class="text-white">exactly zero</strong> and you've made a Pure Net Zero. 🌟</li>
+        </ul>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Today's Opponents</h3>
+        <div id="sb-howto-ai-list" class="space-y-2"></div>
+        <p class="text-xs text-gray-300 leading-relaxed mt-2">Each opponent plays their own way - some chase zero recklessly, some stand pat early. Same table for everyone today.</p>
+      </div>
+
+      <button onclick="SBGame.closeModal()"
+        class="w-full py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-bold rounded-lg transition-colors">
+        Let's Play
+      </button>
+    </div>
+  </div>
+
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/netzero.js?v=20260812c" defer></script>
+
+</body>
+</html>
