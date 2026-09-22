@@ -1,12 +1,21 @@
 -- ═══════════════════════════════════════════════════════════════════════════
 -- DailyJamm accounts + leaderboards - initial schema
 --
--- Run once per schema:
---   prod project    -> public
---   nonprod project -> app_tst  and  app_dev
+-- THIS IS A TEMPLATE, NOT A RUNNABLE FILE. __SCHEMA__ must be substituted.
+-- Do not paste this into the SQL editor - use the generated files beside it:
 --
--- To target a non-public schema, run `set search_path = app_dev;` first, or
--- prefix the object names. Everything below is schema-relative on purpose.
+--   0001_init.public.sql    prod project
+--   0001_init.app_tst.sql   nonprod project
+--   0001_init.app_dev.sql   nonprod project
+--
+-- Regenerate them after editing this template:
+--   ./supabase/migrations/generate.sh
+--
+-- Why generated rather than hand-edited: a `security definer` function's
+-- search_path must be a literal, so it cannot be inherited from the session.
+-- A function created in app_tst with `search_path = public` resolves `scores`
+-- and `profiles` to the PRODUCTION tables. Substituting the name everywhere
+-- mechanically is the only way to be sure that never happens.
 --
 -- SECURITY MODEL, in one paragraph:
 -- The publishable key ships in the browser and can be read by anyone. It is
@@ -19,6 +28,16 @@
 -- REST API directly.
 -- ═══════════════════════════════════════════════════════════════════════════
 
+
+-- ── Schema ────────────────────────────────────────────────────────────────
+-- USAGE is the one grant people forget. The `public` schema has it by default;
+-- a schema you create does NOT, and without it every API call into app_tst or
+-- app_dev fails with a permission error that looks like a missing table.
+
+create schema if not exists __SCHEMA__;
+grant usage on schema __SCHEMA__ to anon, authenticated;
+
+set search_path = __SCHEMA__;
 
 -- ── Game registry ─────────────────────────────────────────────────────────
 -- Adding a game to the leaderboards is a row here, not a code change.
@@ -182,7 +201,7 @@ create or replace function submit_score(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = __SCHEMA__, pg_temp
 as $$
 declare
   v_user  uuid := auth.uid();
@@ -276,7 +295,7 @@ returns table (
 )
 language sql
 security definer
-set search_path = public, pg_temp
+set search_path = __SCHEMA__, pg_temp
 stable
 as $$
   with cfg as (
@@ -308,7 +327,7 @@ create or replace function get_my_rank(p_game text, p_day date default null)
 returns jsonb
 language sql
 security definer
-set search_path = public, pg_temp
+set search_path = __SCHEMA__, pg_temp
 stable
 as $$
   with cfg as (
