@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Leaderboards | DailyJamm</title>
+  <meta name="description" content="See who is on top across every DailyJamm game - daily scores, longest streaks, biggest chip stacks and more." />
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://dailyjamm.com/leaderboards/" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20260922c">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="DailyJamm" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dailyjamm.com/leaderboards/" />
+  <meta property="og:title" content="Leaderboards | DailyJamm" />
+  <meta property="og:description" content="See who is on top across every DailyJamm game." />
+  <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
+
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms; font-src 'self' https://cdn.tailwindcss.com;" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
+  </script>
+
+  <!-- Microsoft Clarity - production only, gated on cookie consent -->
+  <script>
+    function djClarity(){
+      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "xxc7006o2j");
+    }
+    if (localStorage.getItem('dj_cookie_ok')) djClarity();
+  </script>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    body { background: #111827; color: #f9fafb; font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+    .page-wrap { max-width: 680px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
+    h1 { font-size: 2rem; font-weight: 900; margin-bottom: .5rem; }
+    h2 { font-size: 1.1rem; font-weight: 700; color: #10b981; margin: 0 0 .5rem; border-top: 1px dashed rgba(255,255,255,.08); padding-top: 1.75rem; margin-top: 2.5rem; }
+    p  { color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; }
+    a  { color: #10b981; text-decoration: underline; }
+    a:hover { color: #34d399; }
+    .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6b7280; text-decoration: none; }
+    .back:hover { color: #fff; }
+    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6b7280; text-align: center; font-size: .8rem; }
+    footer a { color: #6b7280; }
+    footer a:hover { color: #fff; }
+  </style>
+  <script src="/assets/js/menu.js?v=20260922c" defer></script>
+  <script src="/assets/js/favorites.js?v=20260922c" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20260922c" defer></script>
+  <script src="/assets/js/dj-config.js?v=20260922c" defer></script>
+  <script src="/assets/js/account.js?v=20260922c" defer></script>
+  <script src="/assets/js/notify.js?v=20260922c" defer></script>
+  <script src="/assets/js/leaderboards.js?v=20260922c" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="hamburger" aria-label="Open menu" aria-controls="drawer" aria-expanded="false" onclick="toggleMenu()">
+      <span class="hamburger-box">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </span>
+    </button>
+    <a href="/" class="site-brand">DailyJamm</a>
+  </header>
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+  <nav id="drawer" class="drawer" role="navigation" aria-label="Main">
+    <a class="menu-link" href="/" onclick="closeMenu()" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
+    <div class="menu-sec">
+      <div class="menu-title">Our Games</div>
+      <a class="menu-link" href="/themedle/">Themedle</a>
+      <a class="menu-link" href="/chainlink/">Chain Link</a>
+      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
+      <a class="menu-link" href="/spelldle/">Spelldle</a>
+      <a class="menu-link" href="/roulettedle/">Roulettedle</a>
+      <a class="menu-link" href="/holdle/">Holdle</a>
+      <a class="menu-link" href="/liarsdice/">Liar's Dice</a>
+      <a class="menu-link" href="/netzero/">Net Zero</a>
+      <a class="menu-link" href="/shutthebox/">Shut the Box</a>
+      <a class="menu-link" href="/yachtdle/">Yachtdle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Our Favorite Games</div>
+      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
+      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
+      <a class="menu-link" href="https://contexto.me/en/" target="_blank" rel="noopener noreferrer">Contexto</a>
+      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
+      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
+      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
+      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
+      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
+      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
+      <a class="menu-link" href="https://linxicon.com/" target="_blank" rel="noopener noreferrer">Linxicon</a>
+      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
+      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
+      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
+      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
+      <a class="menu-link" href="https://www.nytimes.com/puzzles/spelling-bee" target="_blank" rel="noopener noreferrer">Spelling Bee</a>
+      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
+      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    </div>
+    <div class="menu-sec">
+      <div class="menu-title">Info</div>
+      <a class="menu-link" href="/leaderboards/">Leaderboards</a>
+      <a class="menu-link" href="/about/">About</a>
+      <a class="menu-link" href="/releases/">Releases</a>
+      <a class="menu-link" href="/terms/">Terms of Service</a>
+      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    </div>
+  </nav>
+
+  <main class="lb-main">
+    <a href="/" class="lb-back">&larr; Back to DailyJamm</a>
+    <h1>Leaderboards</h1>
+    <p class="lb-lede">Every game, every board. Sign in and your results start appearing the next time you play.</p>
+
+    <div class="lb-site" id="lb-site" hidden>
+      <div class="lb-site-stat"><b id="lb-players">-</b><span>players</span></div>
+      <div class="lb-site-stat"><b id="lb-games">-</b><span>games played</span></div>
+      <div class="lb-site-stat"><b id="lb-today">-</b><span>played today</span></div>
+    </div>
+
+    <div class="lb-cta" id="lb-signedout" hidden>
+      <p>You are not signed in, so you will not appear on these boards.</p>
+      <button type="button" id="lb-signin">Sign in to join</button>
+    </div>
+
+    <div id="lb-grid" class="lb-grid"></div>
+
+    <p class="lb-foot">Daily boards reset at midnight Chicago time. Stats imported from a browser before you had an account are shown on your profile but never ranked here.</p>
+  </main>
+
+</body>
+</html>
