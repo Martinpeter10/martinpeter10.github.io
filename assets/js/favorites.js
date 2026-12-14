@@ -86,6 +86,9 @@ window.DJFav = (function () {
 
   function save(list) {
     localStorage.setItem(KEY, JSON.stringify(list));
+    // Signed in, the account keeps a copy (v4.0.0). today.js decides whether
+    // and when to send it; a missing module just means "local only".
+    if (window.DJToday && DJToday.favoritesChanged) DJToday.favoritesChanged(list);
   }
 
   function isFav(siteId) {
@@ -105,7 +108,9 @@ window.DJFav = (function () {
   function addCustom(title, url, icon) {
     var cleanTitle = String(title || '').trim().slice(0, 40);
     var cleanUrl = safeUrl(url);
-    if (!cleanTitle || !cleanUrl) return false;
+    // 500 matches save_favorites' server-side cap, so a link that saves here
+    // cannot be the one that makes the whole list fail to sync.
+    if (!cleanTitle || !cleanUrl || cleanUrl.length > 500) return false;
     var list = load();
     list.push({
       type: 'custom',
@@ -503,5 +508,14 @@ window.DJFav = (function () {
     boot();
   }
 
-  return { openModal: openModal, closeModal: closeModal, showIntro: showIntro };
+  // Another tab edited the list: repaint rather than show a stale copy.
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === null) renderAll();
+  });
+
+  return {
+    openModal: openModal, closeModal: closeModal, showIntro: showIntro,
+    /** Repaint from storage - today.js calls this after adopting the account's list. */
+    refresh: renderAll
+  };
 })();
