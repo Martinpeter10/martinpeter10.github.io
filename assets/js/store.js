@@ -380,6 +380,27 @@ window.DJStore = (function () {
     }
   }
 
+  /**
+   * Same idea for site-wide keys that are not one game's: the favorites list
+   * and the "played on another site" marks (v4.0.0). today.js calls this the
+   * moment before it writes the account's copy over the browser's own, which
+   * is the only place either key is adopted - so, as with games, no entry
+   * proves the key still holds this browser's own data.
+   */
+  // Returns true the first time a key is captured since sign-in - which is
+  // how today.js knows to seed this browser's signed-out data up exactly once.
+  function snapshotExtra(k) {
+    var snap = readSnapshot() || { games: {} };
+    snap.extras = snap.extras || {};
+    if (Object.prototype.hasOwnProperty.call(snap.extras, k)) return false;
+    snap.extras[k] = lsGet(k);
+    snap.at = new Date().toISOString();
+    try { lsSet(SNAPSHOT_KEY, JSON.stringify(snap)); } catch (e) {
+      log('could not snapshot ' + k, e);
+    }
+    return true;
+  }
+
   /** Put a key back exactly as it was, including "it was absent". */
   function restoreKey(k, v) {
     if (typeof v === 'string') lsSet(k, v);
@@ -494,9 +515,13 @@ window.DJStore = (function () {
    */
   function clearLocal() {
     var snap = readSnapshot();
+    // Only a snapshot that some GAME took proves "no entry = never adopted".
+    // One that today.js created just for favorites says nothing about games,
+    // so it must not switch off the clear-it fallback below.
+    var gameSnap = (snap && Object.keys(snap.games).length) ? snap : null;
     Object.keys(GAMES).forEach(function (id) {
       var k = GAMES[id];
-      var saved = snap && snap.games[id];
+      var saved = gameSnap && gameSnap.games[id];
 
       if (saved) {
         restoreKey(k.daily, saved.daily);
@@ -510,13 +535,21 @@ window.DJStore = (function () {
         return;
       }
 
-      if (snap) return;                 // never adopted - its own data is intact
+      if (gameSnap) return;             // never adopted - its own data is intact
 
       if (k.daily) lsDel(k.daily);
       if (k.chips) lsDel(k.chips);
       if (k.bonus) lsDel(k.bonus);
       if (k.stats) k.stats.forEach(lsDel);
     });
+
+    // Site-wide keys: restore what was adopted, leave the rest alone. There is
+    // no "no snapshot, clear it" path here, unlike games: these keys predate
+    // account sync, so a browser with no entry is holding its own list, and
+    // wiping a player's favorites on sign-out would be the worse mistake.
+    if (snap && snap.extras) {
+      Object.keys(snap.extras).forEach(function (k) { restoreKey(k, snap.extras[k]); });
+    }
 
     // Spent. A later sign-in takes a fresh one.
     lsDel(SNAPSHOT_KEY);
@@ -532,6 +565,12 @@ window.DJStore = (function () {
   return {
     ready: ready,
     clearLocal: clearLocal,
+    snapshotExtra: snapshotExtra,
+    /** Read-only view of which localStorage keys belong to which game. */
+    keysFor: function (id) {
+      var k = GAMES[id];
+      return k ? { daily: k.daily } : null;
+    },
     save: save,
     saveDaily: saveDaily,
     saveStats: saveStats,
