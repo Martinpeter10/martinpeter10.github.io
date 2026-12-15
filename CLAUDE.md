@@ -244,7 +244,7 @@ window.XXGame = { showStats: showStats };
 
 ### 6. Add to the Catalog (which is how it reaches the home page and every drawer)
 
-Add the game to `originals` in `/assets/js/catalog.js` - release order, so new games go at the END (that order is Side A's track numbering and the order "Up next" walks):
+Add the game to `originals` in `/assets/js/catalog.js` - release order, so new games go at the END (that order is Disc 1's track numbering and the order "Up next" walks):
 
 ```json
 { "id": "<game-slug>", "name": "Game Name", "genre": "Dice", "href": "/<game-slug>/", "isNew": true,
@@ -259,7 +259,7 @@ The body of `catalog.js` is **strict JSON** (double quotes, no trailing commas) 
 - add it to `RULES` in `/assets/js/today.js` (see "Today's status" below) or it will always read "Not played yet"
 - add it to `ORIGINALS` in `today.js`
 
-There is no hand-written card any more: `home.js` renders Side A from the catalog, and `favorites.js` builds its `SITES` map from it, so the heart works automatically.
+There is no hand-written card any more: `home.js` renders Disc 1 from the catalog, and `favorites.js` builds its `SITES` map from it, so the heart works automatically.
 
 ### 7. Update the Sitemap (`sitemap.xml`)
 Add a new `<url>` entry:
@@ -378,12 +378,12 @@ all three cover every game automatically and will notice a missing one.
 2. Run `python3 -I tools/drawer.py` - that puts it in the drawer on every page.
 3. Run `node tests/curated.mjs`.
 
-That is all: Side B, the favorites catalog, the sleeve and the "played" mark all come from the catalog. No art - games on other sites get a generic sleeve on purpose.
+That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all come from the catalog. No art - games on other sites get a generic sleeve on purpose.
 
 ## File Structure Reference
 ```
 /
-├── index.html                    # Home: today's mix (hero, Side A, Side B, Up next) - rendered by home.js
+├── index.html                    # Home: today's mix (hero, Disc 1, Disc 3, Up next) - rendered by home.js
 ├── 404.html                      # Not-found page (no account.js, no drawer)
 ├── sitemap.xml / robots.txt / CNAME
 ├── server.py                     # Local dev server (port 8080, no-cache; single-threaded)
@@ -437,10 +437,10 @@ The home page is **today's mix**. Top to bottom:
 
 1. **Hero** - the cassette cover (inline SVG so its label can say `TUESDAY JAMM`), eyebrow "Your DailyJamm for today", `<h1>` "<Weekday> Jamm", today's progress, and when new puzzles arrive. **The weekday is the PUZZLE day (America/Chicago), not the player's**: at 10:30pm in California the puzzles on the page are already tomorrow's, and a heading naming today would sit over tomorrow's progress. What is local is the reset time - "New puzzles at 10:00 PM your time" (just "midnight" when the player is on Chicago time).
 2. **`home-about`** - the paragraph naming every game (SEO; see checklist step 9).
-3. **Your favorites strip** - mobile only (desktop shows favorites in the sidebar). The last tile opens the drawer to reorder, or the add-a-link dialog when the list is empty.
-4. **Side A, "DailyJamm originals"** - numbered rows in release order: cover, name (NEW badge from `isNew`), description, genre, today's status, heart.
-5. **Side B, "Daily games we love"** - sleeve, name, genre and site, heart. Following the link marks it played; a **Played** tag clears the mark. Mobile shows 8 then "Show all".
-6. **"Up next" bar** - sticky at the bottom: the first original not finished (an in-progress one counts, labelled "Keep going"), with a progress bar. All ten finished: "Today's mix complete", linking to Side B.
+3. **Disc 1, "DailyJamm originals"** (`#side-a`) - numbered rows in release order: cover, name (NEW badge from `isNew`), description, genre, today's status, heart.
+4. **Disc 2, "Your favorites"** (`#side-fav`) - only when the player has favorites; their order, same row shapes as the disc each game comes from (status for ours, Played mark for theirs, site for custom links). **Reorder** opens the drawer/sidebar at the drag handles; **+ Add your own** opens the dialog.
+5. **Disc 3, "Daily games we love"** (`#side-b`) - sleeve, name, genre and site, heart. Following the link marks it played; a **Played** tag clears the mark. Mobile shows 8 then "Show all". **The disc numbers follow what is on the page**: with no favorites there is no Disc 2 and this one is labelled Disc 2 (`data-disc` badges, set by `home.js`).
+6. **"Up next" bar** - sticky at the bottom: the first original not finished (an in-progress one counts, labelled "Keep going"), with a progress bar. All ten finished: "Today's mix complete", linking to Disc 3.
 
 Each section heading keeps its **"?" help popover** (`.sec-help` / `.sec-desc`, hover on mouse devices, tap on touch, Escape closes; logic inline in `index.html`).
 
