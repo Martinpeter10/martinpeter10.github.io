@@ -600,6 +600,7 @@ window.DJFav = (function () {
     refresh: renderAll,
     list: function () { return load().map(info).filter(function (x) { return !!x.url; }); },
     isFav: isFav,
+    remove: removeItem,
     toggle: toggleSite,
     heartButton: heartButton,
     art: function (idOrItem, size) {

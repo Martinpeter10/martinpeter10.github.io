@@ -31,6 +31,7 @@
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://dailyjamm.com/" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css?v=20261214a">
 
   <!-- Open Graph -->
@@ -177,20 +178,9 @@
 
     <p class="home-about">DailyJamm is your dose of daily games. Play <strong>Themedle</strong>, <strong>Chain Link</strong>, <strong>BlackJackdle</strong>, <strong>Spelldle</strong>, <strong>Roulettedle</strong>, <strong>Holdle</strong>, <strong>Liar's Dice</strong>, <strong>Net Zero</strong>, <strong>Shut the Box</strong>, and <strong>Yachtdle</strong> - our original daily games - plus a curated collection of the daily games we love. Tap the heart on any game to build your own list!</p>
 
-    <!-- Mobile only: desktop shows favorites in the sidebar. -->
-    <section class="fav-strip" aria-labelledby="fav-strip-h">
-      <div class="sec-head strip-head">
-        <span class="eyebrow" id="fav-strip-h">Your favorites</span>
-        <button class="sec-help" type="button" aria-expanded="false" aria-controls="help-yf" aria-label="About Your favorites">?</button>
-        <p class="sec-desc" id="help-yf" hidden>Your personal list of daily games. Tap the heart on any game to pin it here, or add a link to any daily game on the web. Open the menu to drag them into your order. Signed in, your list follows you to every device.</p>
-        <span class="eyebrow fav-strip-count" data-fav-count>0</span>
-      </div>
-      <div class="fav-row-strip" id="fav-row"></div>
-    </section>
-
     <section class="side side-a" id="side-a" aria-labelledby="side-a-h">
       <div class="sec-head side-head">
-        <span class="side-badge a" aria-hidden="true">SIDE A</span>
+        <span class="side-badge a" aria-hidden="true" data-disc="a">DISC 1</span>
         <h2 id="side-a-h">DailyJamm originals</h2>
         <button class="sec-help" type="button" aria-expanded="false" aria-controls="help-our" aria-label="About DailyJamm originals">?</button>
         <p class="sec-desc" id="help-our" hidden>Original daily games built by DailyJamm - a new puzzle, hand, or spin every day. Play without an account and your progress saves on this device, or sign in to carry your streaks and stats across devices and see how you compare with everyone else playing.</p>
@@ -200,9 +190,25 @@
       <ol class="list" id="side-a-list"></ol>
     </section>
 
+    <!-- Disc 2 only appears when the player has favorites; home.js renumbers. -->
+    <section class="side side-fav" id="side-fav" aria-labelledby="side-fav-h" hidden>
+      <div class="sec-head side-head">
+        <span class="side-badge fav" aria-hidden="true" data-disc="fav">DISC 2</span>
+        <h2 id="side-fav-h">Your favorites</h2>
+        <button class="sec-help" type="button" aria-expanded="false" aria-controls="help-yf" aria-label="About Your favorites">?</button>
+        <p class="sec-desc" id="help-yf" hidden>Your personal list of daily games, in your order. Tap the heart on any game to add it, or add a link to any daily game on the web. Reorder by dragging the handles in the menu. Signed in, your list follows you to every device.</p>
+        <span class="side-actions">
+          <button class="side-action" id="fav-reorder" type="button">Reorder</button>
+          <button class="side-action" id="fav-add" type="button">+ Add your own</button>
+        </span>
+      </div>
+      <p class="side-note">Your list, in your order &middot; <span id="side-fav-count">0 games</span></p>
+      <ul class="list" id="side-fav-list"></ul>
+    </section>
+
     <section class="side side-b" id="side-b" aria-labelledby="side-b-h">
       <div class="sec-head side-head">
-        <span class="side-badge b" aria-hidden="true">SIDE B</span>
+        <span class="side-badge b" aria-hidden="true" data-disc="b">DISC 3</span>
         <h2 id="side-b-h">Daily games we love</h2>
         <button class="sec-help" type="button" aria-expanded="false" aria-controls="help-of" aria-label="About Daily games we love">?</button>
         <p class="sec-desc" id="help-of" hidden>Daily games from around the web that we play and love. These are made by other creators - each one opens in a new tab, and we mark it played for today when you do. Played it somewhere else, or tapped it by mistake? Tap Played to clear it.</p>

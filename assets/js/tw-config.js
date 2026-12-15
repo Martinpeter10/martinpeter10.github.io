@@ -17,7 +17,7 @@ window.tailwind.config = {
       fontWeight: { black: '800' },
       fontFamily: {
         sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Syne', '"Arial Black"', 'sans-serif']
+        display: ['Syne', 'system-ui', '-apple-system', 'sans-serif']
       },
       colors: {
         // Neutral, slightly cool blacks - the panel / panel-2 / line tokens.

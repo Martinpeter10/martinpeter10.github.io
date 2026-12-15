@@ -35,7 +35,10 @@
   --dj-ink:#f2f2f2;    --dj-muted:#8e8e95;    --dj-muted-2:#b3b3ba;  --dj-dim:#5e5e66;
   --dj-heart:#ff5e7e;  --dj-new:#ffc93c;      --dj-new-ink:#1b1033;  --dj-warn:#ffc93c;
   --dj-radius:14px;
-  --dj-font-display:'Syne','Arial Black',sans-serif;
+  /* Fallback is deliberately the NARROW system face, not Arial Black: until
+     Syne arrives the header is drawn in the fallback, and a wider one pushed
+     Holdle's account button off a 375px screen while the page loaded. */
+  --dj-font-display:'Syne',system-ui,-apple-system,'Segoe UI',sans-serif;
   --dj-font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   /* Side B "record sleeve" palette: background, letter. */
   --sleeve-1:#ff5e7e; --sleeve-1-ink:#2a0610;
@@ -2865,7 +2868,15 @@ input[type=range].slider::-moz-range-thumb {
    gaps rather than from the buttons: they are already 30px, and shrinking a
    tap target further to fit one more control is the wrong trade. */
 @media (max-width:400px){
-  .site-header{padding-left:12px;padding-right:12px;gap:8px}
+  .site-header{padding-left:12px;padding-right:12px;gap:6px}
+  /* v4.0.0: Syne is wider than the old logo face, which put Holdle's
+     account button 31px off a 375px screen. Reclaimed from gaps, the
+     logo size and the stats button's extra margin - and the in-page
+     buttons drop to the 30px the trophy, bell and account already use.
+     Nothing goes below 30px. */
+  .site-header .site-brand{font-size:.92rem}
+  .site-header>button.w-8{width:30px;height:30px}
+  .site-header>.mr-1{margin-right:0}
 }
 
 /* ── Leaderboards page + nav trophy (leaderboards.js, menu.js) ── */
@@ -3063,21 +3074,19 @@ input[type=range].slider::-moz-range-thumb {
 .sec-help:hover,.sec-help[aria-expanded="true"]{color:var(--dj-ink);border-color:var(--dj-brand)}
 .sec-desc{position:absolute;top:calc(100% + 8px);left:0;width:min(520px,calc(100vw - 32px));z-index:20;margin:0;color:var(--dj-muted-2);font-size:.88rem;line-height:1.5;background:var(--dj-panel-2);border:1px solid var(--dj-line-2);border-radius:12px;padding:.75rem 1rem;box-shadow:0 10px 30px rgba(0,0,0,.55)}
 
-/* Favorites strip (mobile) */
-.fav-strip{display:flex;flex-direction:column;gap:10px}
-.strip-head .fav-strip-count{margin-left:auto}
-.fav-row-strip{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
-.fav-row-strip::-webkit-scrollbar{display:none}
-.fav-tile{flex:none;width:84px;display:flex;flex-direction:column;gap:6px;font-size:.75rem;font-weight:700;line-height:1.2;color:var(--dj-ink);text-decoration:none;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;text-align:left}
-.fav-tile-plus{width:84px;height:84px;border-radius:10px;border:1px dashed var(--dj-line-2);display:grid;place-items:center;font-size:1.6rem;color:var(--dj-muted-2)}
-.fav-tile-edit:hover .fav-tile-plus{border-color:var(--dj-brand);color:var(--dj-ink)}
-.empty-note{margin:0;align-self:center;font-size:.82rem;color:var(--dj-muted);max-width:180px}
-
 /* Side A / Side B */
 .side-head h2{margin:0;font-family:var(--dj-font-display);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
 .side-badge{padding:4px 10px;border-radius:999px;font-family:var(--dj-font-display);font-weight:700;font-size:.72rem;letter-spacing:.02em}
+.side-badge{display:inline-flex;align-items:center;gap:6px}
+/* A tiny record on each disc badge: a thick ring, so the hole is the badge. */
+.side-badge::before{content:'';width:.9em;height:.9em;border-radius:50%;border:.32em solid currentColor;box-sizing:border-box;flex:none}
 .side-badge.a{background:var(--dj-brand);color:var(--dj-brand-ink)}
+.side-badge.fav{background:var(--dj-heart);color:#2a0610}
 .side-badge.b{border:2px solid var(--dj-ink)}
+.side-actions{display:flex;gap:6px;margin-left:auto}
+.side-action{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.side-action:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
+.side-fav{border-top:1px dashed #303036;padding-top:24px}
 .side-note{font-size:.82rem;color:var(--dj-muted);margin:4px 0 8px}
 .side-b{border-top:1px dashed #303036;padding-top:24px}
 .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -3127,7 +3136,6 @@ input[type=range].slider::-moz-range-thumb {
 }
 @media (min-width:1024px){
   .home{padding:calc(var(--dj-top) + 24px) 24px 24px;gap:34px}
-  .fav-strip{display:none}
   .hero{gap:28px}
   .hero-cover{width:240px;height:240px;border-radius:var(--dj-radius);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .hero h1{font-size:4.25rem;line-height:.98}
@@ -3149,8 +3157,8 @@ input[type=range].slider::-moz-range-thumb {
   .side-a .row.is-next .row-status-col{color:var(--dj-ink)}
   .side-a .row.is-progress .row-status-col{color:var(--dj-warn)}
   .side-a .row.is-played .row-status-col{color:var(--dj-brand)}
-  .side-a .row:hover,.side-b .row:hover{background:#17171b}
-  .side-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
+  .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
+  .side-b .list,.side-fav .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
   .side-b .show-all{display:none}
   .up-next{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;padding:12px 18px}
   .up-next-top{flex:1 1 240px}
