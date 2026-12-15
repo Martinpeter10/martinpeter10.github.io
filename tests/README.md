@@ -44,6 +44,35 @@ export SB_TOKEN=sbp_...
 export DJ_PUBLISHABLE=sb_publishable_...
 ```
 
+## today.mjs - not played / in progress / played, with no new state
+
+```sh
+node today.mjs                 # signed out
+node today.mjs --signed-in     # also: another device's progress, favorites + marks sync, sign-out restore
+```
+
+Opens the **real** games and asks `DJToday` what it thinks, because the trap
+is a game that saves a fresh board the moment the page opens (Themedle, Liar's
+Dice, Net Zero, Shut the Box): opening one must still read "not played", and
+one real move must turn it into "in progress". The signed-in half touches only
+the autotest account's rows and deletes them afterwards.
+
+## home.mjs - the v4.0.0 home page, driven like a player
+
+Heading and cassette name the puzzle day; Side A status and Up next; all ten
+finished; Side B marks set by following a link (and a drawer link) and cleared
+by the Played tag; hearts; **drag-to-reorder by the handle**, arrow-key
+reorder, remove; adding a custom link (a `javascript:` one is refused, and a
+name with markup is shown as text); the mobile drawer's Escape / backdrop /
+focus handling.
+
+## curated.mjs - the catalog and every drawer agree
+
+No browser. `assets/js/catalog.js` is the one list of games; this checks its
+shape (strict JSON, unique slugs, covers exist, alphabetical linked games,
+release-ordered originals) and that every page's generated drawer still
+matches it - i.e. nobody hand-edited a page or forgot `tools/drawer.py`.
+
 ## games.mjs - plays each game, several ways
 
 ```sh

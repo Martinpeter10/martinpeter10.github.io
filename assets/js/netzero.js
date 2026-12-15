@@ -775,7 +775,7 @@
       list.textContent = '';
       todayAIs.forEach(a => {
         const rowEl = document.createElement('div');
-        rowEl.style.cssText = 'display:flex;align-items:center;gap:8px;background:#111827;border:1px solid #1f2937;border-radius:8px;padding:8px 10px';
+        rowEl.style.cssText = 'display:flex;align-items:center;gap:8px;background:#121214;border:1px solid #1a1a1d;border-radius:8px;padding:8px 10px';
         const dot = document.createElement('span');
         dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#a855f7;flex-shrink:0';
         const n = document.createElement('span');

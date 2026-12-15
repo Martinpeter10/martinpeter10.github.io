@@ -193,6 +193,22 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 Full release notes are also available at [dailyjamm.com/releases](https://dailyjamm.com/releases/).
 
+### v4.0.0 - 2026-12-14
+
+**A whole new look: your DailyJamm for today**
+
+- **A whole new look.** DailyJamm has been redesigned from top to bottom - every page, every game, every pop-up - with a darker, cleaner style, new fonts and album art for all ten of our games.
+- **Your DailyJamm for today.** The home page is now today's mix, named for the day ("Tuesday Jamm"). Side A lists our ten games in order with whether you have played each one today, and Side B lists the daily games we love from around the web.
+- **See where you are at a glance.** Every one of our games shows Not played yet, In progress or Played. A game you only opened does not count - you have to make a move. Signed in, a game you played on another device shows as played here too.
+- **Up next.** A bar at the bottom of the home page points at the next game you have not finished, with today's progress. Finish all ten and it says so.
+- **Games on other sites get a Played mark.** Open Wordle, Bandle or any of the others from DailyJamm and we mark it played for today. Tapped one by mistake? Tap Played to clear it. These marks reset at your own midnight, the same as those sites.
+- **Hearts instead of stars.** Tap the heart on any game to add it to Your favorites.
+- **Put your favorites in your order.** Drag the handle on any favorite to move it, or use the arrow keys. You can still add a link to any daily game on the web, from any page now, not just the home page.
+- **Your favorites follow you.** Signed in, your favorites list is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.
+- **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there, with your favorites at the top and a note beside each of our games you have already played today.
+- **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
+- Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you).
+
 ### v3.5.1 - 2026-11-09
 
 **Leaderboard improvements and a Roulettedle fix**
