@@ -3101,8 +3101,9 @@ input[type=range].slider::-moz-range-thumb {
 .row-desc,.row-genre-col,.row-status-col{display:none}
 .badge-new{font-size:.625rem;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--dj-new);color:var(--dj-new-ink)}
 .played-tag{display:flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;font-family:inherit;font-size:.75rem;font-weight:700;color:var(--dj-brand);white-space:nowrap;cursor:pointer}
+/* Hover changes colour only, never size - a tag that shrinks on hover moves
+   out from under the pointer and the click misses. */
 .played-tag:hover{border-color:var(--dj-line-2);color:var(--dj-ink)}
-.played-tag:hover svg{display:none}
 .show-all{margin-top:8px;min-height:44px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-ink);font-family:inherit;font-weight:700;font-size:.875rem;cursor:pointer;width:100%}
 .home-foot{margin-top:8px;padding-top:20px;border-top:1px dashed #303036;text-align:center;font-size:.8rem;color:var(--dj-muted)}
 .home-foot p{margin:.25rem 0}
