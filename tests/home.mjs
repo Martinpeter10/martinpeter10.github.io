@@ -1,0 +1,187 @@
+// The v4.0.0 "Mixtape" home page, driven the way a player would.
+//
+//   node home.mjs
+//   node home.mjs --base http://localhost:8080
+//
+// Signed out. Covers: today's heading, Side A status and Up next, Side B
+// marks (set by following a link, cleared by the Played tag), hearts,
+// drag-to-reorder and keyboard reorder in the sidebar, removing, adding a
+// custom link (and refusing a javascript: one), and the mobile drawer.
+
+import { chromium } from 'playwright';
+const argOf = (n,d) => { const i = process.argv.indexOf('--'+n); return i===-1?d:process.argv[i+1]; };
+const BASE = argOf('base', 'https://dev.dailyjamm.com');
+
+let pass = 0, fail = 0;
+const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
+  else { fail++; console.log(`  FAIL ${l}${d?' :: '+d:''}`); } };
+
+const b = await chromium.launch({ channel:'chrome', headless:true });
+const SEEN = { dj_cookie_ok:'1', dj_seen_favs_intro:'1', dj_seen_boards_intro:'1', dj_seen_release:'99.0.0' };
+const chicago = new Intl.DateTimeFormat('en-CA', { timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+
+async function open(width, seed = {}) {
+  const ctx = await b.newContext({ viewport:{ width, height: width < 800 ? 844 : 900 } });
+  await ctx.addInitScript((s) => {
+    try { if (sessionStorage.getItem('__s')) return; localStorage.clear();
+      Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)); sessionStorage.setItem('__s', '1'); } catch (e) {}
+  }, { ...SEEN, ...seed });
+  await ctx.route(/^https:\/\/(?!.*supabase|.*dailyjamm|localhost).*/, (r) => r.fulfill({ status: 200, body: '' }));
+  const p = await ctx.newPage();
+  // Outside-game links open a new tab; close those straight away.
+  ctx.on('page', (pg) => { if (pg !== p) pg.close().catch(() => {}); });
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(BASE + '/', { waitUntil:'domcontentloaded', timeout:30000 });
+  await p.waitForFunction(() => window.DJToday && DJToday.mode() !== 'pending' && document.querySelectorAll('#side-a-list .row').length === 10, null, { timeout:15000 });
+  return { ctx, p, errors };
+}
+const favIds = (p) => p.evaluate(() => (JSON.parse(localStorage.getItem('dj_favorites') || '[]')).map((x) => x.id));
+
+console.log(`\nhome page  ${BASE}\n`);
+
+// ── heading + Side A + Up next ─────────────────────────────────────────────
+{
+  const { ctx, p, errors } = await open(1440, {
+    themedleDailyState: JSON.stringify({ date: chicago, completed: true, guesses: ['x'] }),
+    cl_today: JSON.stringify({ todayDate: chicago, currentStep: 2, results: [{}], gameOver: false }),
+  });
+  const r = await p.evaluate(() => ({
+    h1: document.getElementById('mix-title').textContent,
+    cas: document.getElementById('mix-cassette').textContent,
+    rows: [...document.querySelectorAll('#side-a-list .row')].map((li) => [li.dataset.game, li.className, li.querySelector('.row-status-col').textContent.trim()]),
+    up: [document.querySelector('#up-next .label').textContent, document.querySelector('#up-next .title').textContent, document.getElementById('up-next').getAttribute('href')],
+    sub: document.getElementById('mix-sub').textContent,
+    hearts: document.querySelectorAll('#side-a-list .dj-heart').length,
+    imgsOk: [...document.querySelectorAll('#side-a-list img')].every((i) => i.complete && i.naturalWidth > 0),
+  }));
+  const wd = new Date(chicago + 'T12:00:00Z').toLocaleDateString('en-US', { weekday:'long', timeZone:'UTC' });
+  check('heading names the puzzle day', r.h1 === wd + ' Jamm', r.h1);
+  check('cassette label names it too', r.cas === wd.toUpperCase() + ' JAMM', r.cas);
+  check('Side A lists all ten in release order', r.rows.map((x) => x[0]).join() === 'themedle,chainlink,blackjackdle,spelldle,roulettedle,holdle,liarsdice,netzero,shutthebox,yachtdle');
+  check('finished game reads Played', r.rows[0][1].includes('is-played') && r.rows[0][2] === 'Played', JSON.stringify(r.rows[0]));
+  check('half-played game reads In progress', r.rows[1][1].includes('is-progress') && r.rows[1][2] === 'In progress', JSON.stringify(r.rows[1]));
+  check('...and it is Up next, as "Keep going"', /Keep going/.test(r.up[0]) && r.up[1] === 'Chain Link' && r.up[2] === '/chainlink/', r.up.join(' | '));
+  check('untouched game reads Not played yet', r.rows[2][2] === 'Not played yet', r.rows[2][2]);
+  check('progress line counts finished games only', /^1 of 10 originals played/.test(r.sub), r.sub);
+  check('every row has a heart', r.hearts === 10, String(r.hearts));
+  check('every cover image loaded', r.imgsOk);
+  check('no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+// ── all ten finished ───────────────────────────────────────────────────────
+{
+  const day = chicago;
+  const seed = {
+    themedleDailyState: JSON.stringify({ date: day, completed: true }), cl_today: JSON.stringify({ todayDate: day, gameOver: true }),
+    bj_today: JSON.stringify({ date: day, done: true }), spd_today: JSON.stringify({ todayDate: day, gameOver: true }),
+    rl_today: JSON.stringify({ date: day, done: true }), hd_today: JSON.stringify({ date: day, done: true }),
+    bf_today: JSON.stringify({ date: day, phase: 'done' }), sb_today: JSON.stringify({ date: day, phase: 'done' }),
+    stb_today: JSON.stringify({ date: day, phase: 'done' }), yc_today: JSON.stringify({ date: day, done: true }),
+  };
+  const { ctx, p } = await open(390, seed);
+  const up = await p.evaluate(() => [document.querySelector('#up-next .label').textContent, document.getElementById('up-next').getAttribute('href'),
+    document.querySelector('#up-next .count').textContent]);
+  check('all ten played: the bar says the mix is complete', /mix complete/i.test(up[0]) && up[1] === '#side-b', up.join(' | '));
+  check('...and counts 10 / 10', up[2] === '10 / 10', up[2]);
+  await ctx.close();
+}
+
+// ── Side B: following a link marks it, the tag clears it ───────────────────
+{
+  const { ctx, p, errors } = await open(390);
+  const visible = await p.evaluate(() => [...document.querySelectorAll('#side-b-list .row')].filter((li) => li.offsetParent).length);
+  check('mobile shows 8 games before Show all', visible === 8, String(visible));
+  await p.click('#show-all');
+  const after = await p.evaluate(() => [...document.querySelectorAll('#side-b-list .row')].filter((li) => li.offsetParent).length);
+  check('Show all reveals all 20', after === 20, String(after));
+
+  await p.click('#side-b-list a[data-linked="wordle"]');
+  await p.waitForTimeout(300);
+  const marked = await p.evaluate(() => [DJToday.isLinkedPlayed('wordle'), !!document.querySelector('#side-b-list .row.is-played .played-tag'),
+    document.getElementById('side-b-count').textContent, document.getElementById('mix-sub').textContent]);
+  check('following Wordle marks it played', marked[0] && marked[1], JSON.stringify(marked));
+  check('...and the counts move', marked[2] === '1 played' && /1 game we love played/.test(marked[3]), marked.slice(2).join(' | '));
+  await p.click('#side-b-list .played-tag');
+  await p.waitForTimeout(200);
+  check('the Played tag clears the mark', await p.evaluate(() => !DJToday.isLinkedPlayed('wordle') && !document.querySelector('#side-b-list .played-tag')));
+
+  // A link in the drawer counts the same.
+  await p.click('.hamburger');
+  await p.click('#drawer a[data-linked="bandle"]');
+  await p.waitForTimeout(200);
+  check('a drawer link to another site marks it too', await p.evaluate(() => DJToday.isLinkedPlayed('bandle')));
+  check('no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+// ── hearts, sidebar list, reorder, remove, add ─────────────────────────────
+{
+  const { ctx, p, errors } = await open(1440);
+  check('no favorites: sidebar shows the hint', await p.evaluate(() => !!document.querySelector('#fav-menu-sec .fav-empty')));
+  for (const id of ['themedle', 'wordle', 'bandle']) await p.click(`[data-fav="${id}"]`);
+  check('hearts add in the order tapped', JSON.stringify(await favIds(p)) === '["themedle","wordle","bandle"]', JSON.stringify(await favIds(p)));
+  check('a tapped heart reads pressed', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'true');
+  check('sidebar lists them', await p.evaluate(() => [...document.querySelectorAll('#fav-menu-sec .fav-row')].map((r) => r.dataset.id).join()) === 'themedle,wordle,bandle');
+
+  // Drag the third row to the top by its handle.
+  const grip = await p.locator('#fav-menu-sec .fav-row[data-id="bandle"] .fav-grip').boundingBox();
+  const top = await p.locator('#fav-menu-sec .fav-row[data-id="themedle"]').boundingBox();
+  await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+  await p.mouse.down();
+  for (let i = 1; i <= 12; i++) await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2 - (grip.y - top.y + 10) * i / 12);
+  await p.mouse.up();
+  await p.waitForTimeout(200);
+  check('dragging the handle reorders and saves', JSON.stringify(await favIds(p)) === '["bandle","themedle","wordle"]', JSON.stringify(await favIds(p)));
+
+  // Keyboard: arrow down on a handle.
+  await p.focus('#fav-menu-sec .fav-row[data-id="bandle"] .fav-grip');
+  await p.keyboard.press('ArrowDown');
+  check('arrow keys on the handle reorder', JSON.stringify(await favIds(p)) === '["themedle","bandle","wordle"]', JSON.stringify(await favIds(p)));
+  check('...and focus stays on the moved handle', await p.evaluate(() => document.activeElement.closest('.fav-row')?.dataset.id) === 'bandle');
+
+  await p.click('#fav-menu-sec .fav-row[data-id="wordle"] .fav-remove');
+  check('the x removes one', JSON.stringify(await favIds(p)) === '["themedle","bandle"]', JSON.stringify(await favIds(p)));
+  check('...and its heart un-presses', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'false');
+
+  // Add your own: a javascript: link is refused, a real one is added.
+  await p.click('#fav-menu-sec .fav-add');
+  await p.fill('#yf-name', 'Evil');
+  await p.fill('#yf-url', 'javascript:alert(1)');
+  await p.click('#yf-save');
+  check('a javascript: link is refused', await p.evaluate(() => !document.getElementById('yf-error').hidden && document.getElementById('yf-modal-backdrop').classList.contains('open')));
+  await p.fill('#yf-name', '<b>My</b> Puzzle');
+  await p.fill('#yf-url', 'example.com/daily');
+  await p.click('#yf-save');
+  const added = await p.evaluate(() => { const l = JSON.parse(localStorage.getItem('dj_favorites')); return l[l.length - 1]; });
+  check('a real link is added, with https:// supplied', added && added.type === 'custom' && added.url === 'https://example.com/daily', JSON.stringify(added));
+  check('its name is shown as text, never as markup', await p.evaluate(() => {
+    const r = [...document.querySelectorAll('#fav-menu-sec .fav-name')].find((n) => n.textContent.includes('Puzzle'));
+    return !!r && r.textContent === '<b>My</b> Puzzle' && !r.querySelector('b');
+  }));
+  check('no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+// ── mobile drawer + favorites strip ────────────────────────────────────────
+{
+  const { ctx, p, errors } = await open(390, { dj_favorites: JSON.stringify([{ type:'site', id:'holdle' }]) });
+  check('mobile strip shows the favorite', await p.evaluate(() => [...document.querySelectorAll('#fav-row .fav-tile')].map((t) => t.textContent).join('|')).then((t) => /Holdle/.test(t)));
+  await p.click('.hamburger');
+  check('menu button opens the drawer', await p.evaluate(() => document.getElementById('drawer').classList.contains('open')));
+  check('focus moves into the drawer', await p.evaluate(() => !!document.activeElement.closest('#drawer')));
+  await p.keyboard.press('Escape');
+  check('Escape closes it', await p.evaluate(() => !document.getElementById('drawer').classList.contains('open')));
+  await p.click('.hamburger');
+  await p.click('#backdrop', { position: { x: 370, y: 400 } });
+  check('tapping outside closes it', await p.evaluate(() => !document.getElementById('drawer').classList.contains('open')));
+  const desk = await p.evaluate(() => getComputedStyle(document.querySelector('.fav-strip')).display);
+  check('strip is shown on mobile', desk !== 'none');
+  check('no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
+await b.close();
+console.log(`\n${pass} passed, ${fail} failed\n`);
+process.exit(fail ? 1 : 0);

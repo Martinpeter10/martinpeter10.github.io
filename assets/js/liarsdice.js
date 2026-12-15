@@ -663,7 +663,7 @@
     const sec = $('bf-place-section');
     sec.textContent = '';
     const hdr = document.createElement('div');
-    hdr.style.cssText = 'font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.07em;margin:14px 0 8px;padding-top:14px;border-top:1px solid #1f2937';
+    hdr.style.cssText = 'font-size:11px;font-weight:700;color:#6e6e76;text-transform:uppercase;letter-spacing:0.07em;margin:14px 0 8px;padding-top:14px;border-top:1px solid #1a1a1d';
     hdr.textContent = 'Finishes';
     sec.appendChild(hdr);
     const labels = ['Out 4th', 'Out 3rd', 'Out 2nd', 'Won the table'];
@@ -676,7 +676,7 @@
       l.style.cssText = 'width:88px;font-size:11px;font-weight:700;color:#d1d5db;flex-shrink:0;text-align:right';
       l.textContent = lab;
       const track = document.createElement('div');
-      track.style.cssText = 'flex:1;background:#111827;border-radius:4px;height:20px;overflow:hidden';
+      track.style.cssText = 'flex:1;background:#121214;border-radius:4px;height:20px;overflow:hidden';
       const bar = document.createElement('div');
       const pct = Math.round((stats.place[i] / max) * 100);
       bar.style.cssText = 'height:100%;border-radius:4px;display:flex;align-items:center;padding:0 7px;font-size:11px;font-weight:800;color:#0b1220;background:' + colors[i] + ';min-width:' + (stats.place[i] > 0 ? '24px' : '0') + ';width:' + pct + '%';
@@ -700,12 +700,12 @@
         if (!def) return;
         const rec = stats.hh[id];
         const rowEl = document.createElement('div');
-        rowEl.style.cssText = 'display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1f2937;font-size:13px';
+        rowEl.style.cssText = 'display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1a1a1d;font-size:13px';
         const n = document.createElement('span');
         n.style.cssText = 'color:#d1d5db;font-weight:700';
         n.textContent = def.name;
         const v = document.createElement('span');
-        v.style.cssText = 'color:#9ca3af';
+        v.style.cssText = 'color:#8e8e95';
         v.textContent = rec.beat + 'W - ' + rec.lostTo + 'L';
         rowEl.appendChild(n);
         rowEl.appendChild(v);
@@ -732,7 +732,7 @@
       list.textContent = '';
       todayAIs.forEach(a => {
         const rowEl = document.createElement('div');
-        rowEl.style.cssText = 'display:flex;align-items:center;gap:8px;background:#111827;border:1px solid #1f2937;border-radius:8px;padding:8px 10px';
+        rowEl.style.cssText = 'display:flex;align-items:center;gap:8px;background:#121214;border:1px solid #1a1a1d;border-radius:8px;padding:8px 10px';
         const dot = document.createElement('span');
         dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#a855f7;flex-shrink:0';
         const n = document.createElement('span');

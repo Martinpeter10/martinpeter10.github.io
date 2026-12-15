@@ -177,11 +177,11 @@ for (const [id, path] of [['themedle','/themedle/'], ['liarsdice','/liarsdice/']
 {
   const { ctx, p, errors } = await fresh();
   await go(p, '/'); await settled(p);
-  await p.evaluate(() => document.querySelector('[data-fav-id="themedle"] .fav-star').click());
+  await p.evaluate(() => document.querySelector('[data-fav="themedle"]').click());
   const favs = await p.evaluate(() => localStorage.getItem('dj_favorites'));
   check('starring a game still saves it', /themedle/.test(favs || ''), favs);
   const drawer = await p.evaluate(() => !!document.getElementById('fav-menu-sec'));
-  check('drawer shows Your Favorite Games', drawer);
+  check('drawer shows Your favorites', drawer);
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
@@ -236,7 +236,7 @@ if (process.argv.includes('--signed-in')) {
       JSON.stringify(await serverMarks()) === '["wordle"]', JSON.stringify(await serverMarks()));
 
     // Editing while signed in reaches the account.
-    await p.evaluate(() => document.querySelector('[data-fav-id="bandle"] .fav-star').click());
+    await p.evaluate(() => document.querySelector('[data-fav="bandle"]').click());
     await p.waitForTimeout(1500);
     check('starring a game signed in saves it to the account',
       /bandle/.test(JSON.stringify(await serverFavs())), JSON.stringify(await serverFavs()));

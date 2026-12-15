@@ -12,9 +12,9 @@ window.DJNotify = (function () {
   'use strict';
 
   var RELEASE = {
-    version: '3.5.1',
-    title: 'Leaderboard improvements and a Roulettedle fix',
-    summary: 'Leaderboards are now for signed-in players and show every game in full, and Roulettedle no longer lets a bet slip in while the wheel is spinning.'
+    version: '4.0.0',
+    title: 'A whole new look: your DailyJamm for today',
+    summary: 'A redesign of every page and game, a home page that shows what you have played today, hearts for favorites you can drag into your own order - and, signed in, favorites that follow you to every device.'
   };
 
   var SEEN_KEY = 'dj_seen_release';

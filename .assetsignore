@@ -11,3 +11,4 @@ supabase
 _config.yml
 tests
 .github
+tools
