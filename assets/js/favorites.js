@@ -320,6 +320,7 @@ window.DJFav = (function () {
     add.textContent = '+ Add your own link';
     add.addEventListener('click', openModal);
     sec.appendChild(add);
+    sec.style.minHeight = '';   // the reservation from build.py has done its job
   }
 
   /**
@@ -600,6 +601,13 @@ window.DJFav = (function () {
     }
   }
 
+  // This file is loaded as a plain (blocking) script straight after the
+  // drawer markup, so the drawer already exists: draw "Your favorites" NOW,
+  // before the browser paints anything below it. Waiting for DOMContentLoaded
+  // painted the sidebar without it and then shoved every link down ~270px.
+  // Hearts and the intro live in the page body, which is not parsed yet, so
+  // they still wait.
+  if (document.getElementById('drawer')) renderDrawer();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {

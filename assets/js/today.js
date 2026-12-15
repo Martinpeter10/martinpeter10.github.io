@@ -252,6 +252,10 @@ window.DJToday = (function () {
     server = d;
     mode = 'server';
 
+    // Before anything of the account's lands, copy this browser's own state
+    // for every game aside, so signing out gives it back (see store.js).
+    if (window.DJStore && DJStore.snapshotAllGames) DJStore.snapshotAllGames();
+
     // Linked marks: the server's list is today's truth. On the first adoption
     // in this browser, anything marked here while signed out goes UP first, so
     // a Wordle clicked before signing in is not silently forgotten. After that

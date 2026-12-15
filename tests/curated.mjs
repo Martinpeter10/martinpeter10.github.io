@@ -6,7 +6,7 @@
 //
 // Since v4.0.0 there is ONE list of games: assets/js/catalog.js. favorites.js
 // builds its SITES map from it, the home page renders Side A and Side B from
-// it, and tools/drawer.py writes the drawer on every page from it. So this
+// it, and tools/build.py writes the drawer on every page from it. So this
 // checks the catalog itself, and that no page's drawer has drifted from it
 // (someone hand-edited a page, or added a game without re-running the tool).
 
@@ -20,7 +20,7 @@ let pass = 0, fail = 0;
 const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
   else { fail++; console.log(`  FAIL ${l}${d ? ' :: ' + d : ''}`); } };
 
-// ── the catalog parses, as strict JSON (tools/drawer.py needs that) ──────
+// ── the catalog parses, as strict JSON (tools/build.py needs that) ──────
 const src = read('assets/js/catalog.js');
 let cat = null;
 try { cat = JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1)); } catch (e) { /* below */ }
@@ -72,7 +72,7 @@ for (const p of pages) {
   const ext = [...nav.matchAll(/class="menu-link" href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
   const ours = [...nav.matchAll(/class="menu-link" href="(\/[a-z]+\/)" data-game=/g)].map((m) => m[1]);
   if (JSON.stringify(ext) === JSON.stringify(wantExt) && JSON.stringify(ours) === JSON.stringify(wantOurs)) { navOk++; continue; }
-  check(`${p}: drawer matches the catalog (run tools/drawer.py)`, false,
+  check(`${p}: drawer matches the catalog (run tools/build.py)`, false,
     `missing=[${wantExt.concat(wantOurs).filter((u) => !ext.concat(ours).includes(u)).join(' ')}]`);
 }
 check(`all ${pages.length} pages' drawers match the catalog exactly`, navOk === pages.length, `${navOk}/${pages.length}`);
