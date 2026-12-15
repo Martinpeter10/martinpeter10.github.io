@@ -17,8 +17,6 @@
   var CAT = window.DJ_CATALOG;
   if (!CAT || !document.getElementById('side-a')) return;
   var ORIG = CAT.originals, LINKED = CAT.linked;
-  var SIDE_B_PREVIEW = 8;   // rows shown on mobile before "Show all"
-  var showAllB = false;
 
   var EQ = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="5" width="3" height="8" fill="currentColor"/><rect x="5.5" y="1" width="3" height="12" fill="currentColor"/><rect x="10" y="7" width="3" height="6" fill="currentColor"/></svg>';
   var CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
@@ -80,11 +78,16 @@
     if (cas) {
       cas.textContent = wd.toUpperCase() + ' JAMM';
       // WEDNESDAY JAMM is two letters wider than the label; squeeze, do not overflow.
-      // Fit the label whatever the day: SUNDAY JAMM and WEDNESDAY JAMM differ
-      // by three letters, and Syne is a wide face.
-      cas.setAttribute('font-size', cas.textContent.length > 12 ? '13' : '14');
-      cas.setAttribute('textLength', cas.textContent.length > 12 ? '122' : '112');
-      cas.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      // Natural width at 14px; squeeze only a day that genuinely does not
+      // fit the label (WEDNESDAY). Forcing every day to one width stretched
+      // the short ones.
+      cas.setAttribute('font-size', '14');
+      cas.removeAttribute('textLength');
+      cas.removeAttribute('lengthAdjust');
+      if (cas.getComputedTextLength && cas.getComputedTextLength() > 124) {
+        cas.setAttribute('textLength', '124');
+        cas.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
     }
     document.getElementById('mix-sub').textContent =
       playedOrig + ' of ' + ORIG.length + ' originals played · ' +
@@ -140,8 +143,7 @@
 
   function linkedRow(g, i) {
     var played = linkedPlayed(g.id);
-    var li = el('li', 'row' + (played ? ' is-played' : '') +
-                      (!showAllB && i >= SIDE_B_PREVIEW ? ' is-hidden-mobile' : ''));
+    var li = el('li', 'row' + (played ? ' is-played' : ''));
     var a = el('a', 'row-link');
     a.href = g.url;
     a.target = '_blank';
@@ -319,18 +321,11 @@
       if (again) again.focus();
     }
     document.getElementById('side-b-count').textContent = playedLinked + ' played';
-    var btn = document.getElementById('show-all');
-    btn.textContent = showAllB ? 'Show fewer' : 'Show all ' + LINKED.length + ' games';
-    btn.setAttribute('aria-expanded', String(showAllB));
 
     renderFavDisc();
     renderUpNext(nextIdx, playedOrig);
   }
 
-  document.getElementById('show-all').addEventListener('click', function () {
-    showAllB = !showAllB;
-    render();
-  });
 
   var queued = false;
   function soon() {

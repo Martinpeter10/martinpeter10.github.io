@@ -68,8 +68,6 @@
     footer a:hover { color: #fff; }
   </style>
   <script src="/assets/js/menu.js?v=20261214a" defer></script>
-  <script src="/assets/js/catalog.js?v=20261214a" defer></script>
-  <script src="/assets/js/favorites.js?v=20261214a" defer></script>
   <script src="/assets/js/vendor/supabase.js?v=20261214a" defer></script>
   <script src="/assets/js/dj-config.js?v=20261214a" defer></script>
   <script src="/assets/js/account.js?v=20261214a" defer></script>
@@ -77,6 +75,7 @@
   <script src="/assets/js/today.js?v=20261214a" defer></script>
   <script src="/assets/js/notify.js?v=20261214a" defer></script>
   <script src="/assets/js/leaderboards.js?v=20261214a" defer></script>
+  <script src="/assets/js/yearreview.js?v=20261214a" defer></script>
 </head>
 <body>
 
@@ -102,6 +101,8 @@
     <a class="menu-link" href="/">Home</a>
     <a class="menu-link" href="/leaderboards/" aria-current="page">Leaderboards</a>
     </div>
+    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>
+    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>
     <div class="menu-sec" data-sec="originals">
       <div class="menu-title">DailyJamm originals</div>
     <a class="menu-link" href="/themedle/" data-game="themedle">Themedle</a>
@@ -146,11 +147,17 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
+  <script src="/assets/js/catalog.js?v=20261214a"></script>
+  <script src="/assets/js/favorites.js?v=20261214a"></script>
 
   <main class="lb-main">
     <a href="/" class="lb-back">&larr; Back to DailyJamm</a>
     <h1>Leaderboards</h1>
     <p class="lb-lede">Your stats for every game, and how they stack up against everyone else playing.</p>
+
+    <!-- Signed in only; yearreview.js fills it. Its own period (rolling 12
+         months), so it sits above the Daily / Weekly / Lifetime filter. -->
+    <section class="yr" id="lb-year" hidden aria-labelledby="yr-title-h"></section>
 
     <!-- hidden until the session resolves: both of these describe figures that
          may not be shown at all, and painting them first produced a block of
