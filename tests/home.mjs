@@ -53,8 +53,10 @@ console.log(`\nhome page  ${BASE}\n`);
     up: [document.querySelector('#up-next .label').textContent, document.querySelector('#up-next .title').textContent, document.getElementById('up-next').getAttribute('href')],
     sub: document.getElementById('mix-sub').textContent,
     hearts: document.querySelectorAll('#side-a-list .dj-heart').length,
-    imgsOk: [...document.querySelectorAll('#side-a-list img')].every((i) => i.complete && i.naturalWidth > 0),
   }));
+  // Covers below the fold are lazy-loaded; scroll so every one is requested.
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  r.imgsOk = await p.waitForFunction(() => [...document.querySelectorAll('#side-a-list img')].every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 15000 }).then(() => true, () => false);
   const wd = new Date(chicago + 'T12:00:00Z').toLocaleDateString('en-US', { weekday:'long', timeZone:'UTC' });
   check('heading names the puzzle day', r.h1 === wd + ' Jamm', r.h1);
   check('cassette label names it too', r.cas === wd.toUpperCase() + ' JAMM', r.cas);
@@ -97,20 +99,23 @@ console.log(`\nhome page  ${BASE}\n`);
   const after = await p.evaluate(() => [...document.querySelectorAll('#side-b-list .row')].filter((li) => li.offsetParent).length);
   check('Show all reveals all 20', after === 20, String(after));
 
+  await p.locator('#side-b-list a[data-linked="wordle"]').evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await p.click('#side-b-list a[data-linked="wordle"]');
-  await p.waitForTimeout(300);
+  await p.waitForFunction(() => DJToday.isLinkedPlayed('wordle'), null, { timeout: 5000 }).catch(() => {});
+  await p.waitForTimeout(100);
   const marked = await p.evaluate(() => [DJToday.isLinkedPlayed('wordle'), !!document.querySelector('#side-b-list .row.is-played .played-tag'),
     document.getElementById('side-b-count').textContent, document.getElementById('mix-sub').textContent]);
   check('following Wordle marks it played', marked[0] && marked[1], JSON.stringify(marked));
   check('...and the counts move', marked[2] === '1 played' && /1 game we love played/.test(marked[3]), marked.slice(2).join(' | '));
   await p.click('#side-b-list .played-tag');
-  await p.waitForTimeout(200);
+  await p.waitForFunction(() => !DJToday.isLinkedPlayed('wordle'), null, { timeout: 5000 }).catch(() => {});
+  await p.waitForTimeout(150);   // the page re-renders on the next tick
   check('the Played tag clears the mark', await p.evaluate(() => !DJToday.isLinkedPlayed('wordle') && !document.querySelector('#side-b-list .played-tag')));
 
   // A link in the drawer counts the same.
   await p.click('.hamburger');
   await p.click('#drawer a[data-linked="bandle"]');
-  await p.waitForTimeout(200);
+  await p.waitForFunction(() => DJToday.isLinkedPlayed('bandle'), null, { timeout: 5000 }).catch(() => {});
   check('a drawer link to another site marks it too', await p.evaluate(() => DJToday.isLinkedPlayed('bandle')));
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
