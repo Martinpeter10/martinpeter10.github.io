@@ -19,7 +19,7 @@ const HDGame = (function () {
   const RANKS      = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
   const RANK_VAL   = { '2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14 };
   const SUIT_SYM   = { h:'\u2665', d:'\u2666', c:'\u2663', s:'\u2660' };
-  const SUIT_COLOR = { h:'#ef4444', d:'#ef4444', c:'#1a1a2e', s:'#1a1a2e' };
+  const SUIT_COLOR = { h:'#ef4444', d:'#ef4444', c:'#0a0a0b', s:'#0a0a0b' };
 
   /* ── AI Definitions ── */
   const AI_DEFS = [
@@ -1054,7 +1054,7 @@ const HDGame = (function () {
     el.textContent = '';
     if (pot <= 0) return;
 
-    const colorTiers = ['#6b7280','#ef4444','#f97316','#3b82f6','#8b5cf6','#2ecc71','#f59e0b'];
+    const colorTiers = ['#6e6e76','#ef4444','#f97316','#3b82f6','#8b5cf6','#2ecc71','#f59e0b'];
     const colorIdx   = pot < 100 ? 0 : pot < 300 ? 1 : pot < 600 ? 2 : pot < 1000 ? 3 : pot < 1600 ? 4 : pot < 2500 ? 5 : 6;
     const color      = colorTiers[colorIdx];
     const count      = Math.min(potContributions, 16);
@@ -1997,7 +1997,7 @@ const HDGame = (function () {
       if (hasAny) {
         const title = document.createElement('p');
         title.textContent = 'Head-to-Head';
-        title.style.cssText = 'font-size:11px;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;';
+        title.style.cssText = 'font-size:11px;font-weight:800;color:#8e8e95;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;';
         aiSec.appendChild(title);
 
         const table = document.createElement('div');
@@ -2007,7 +2007,7 @@ const HDGame = (function () {
         [['', 'left'], ['W', 'center'], ['L', 'center'], ['Player Fold', 'center'], ['AI Fold', 'center'], ['Win%', 'center']].forEach(([h, align]) => {
           const hd = document.createElement('span');
           hd.textContent = h;
-          hd.style.cssText = 'font-size:9px;font-weight:700;color:#6b7280;text-align:' + align + ';padding-bottom:3px;';
+          hd.style.cssText = 'font-size:9px;font-weight:700;color:#6e6e76;text-align:' + align + ';padding-bottom:3px;';
           table.appendChild(hd);
         });
 
@@ -2023,7 +2023,7 @@ const HDGame = (function () {
           nameEl.style.cssText = 'font-size:11px;font-weight:700;color:#e5e7eb;';
           table.appendChild(nameEl);
 
-          [[rec.w, '#4ade80'], [rec.l, '#f87171'], [rec.f, '#9ca3af'], [rec.af || 0, '#60a5fa']].forEach(([val, col]) => {
+          [[rec.w, '#4ade80'], [rec.l, '#f87171'], [rec.f, '#8e8e95'], [rec.af || 0, '#60a5fa']].forEach(([val, col]) => {
             const cell = document.createElement('span');
             cell.textContent = val;
             cell.style.cssText = 'font-size:11px;font-weight:700;color:' + col + ';text-align:center;';

@@ -173,7 +173,7 @@ const RLGame = (function () {
     const r      = 55, innerR = 20;
     const step   = (2 * Math.PI) / n;
     const FILL   = { red: '#b91c1c', black: '#1a1f2e', green: '#166534' };
-    const STROKE = { red: '#7f1d1d', black: '#374151', green: '#14532d' };
+    const STROKE = { red: '#7f1d1d', black: '#2c2c32', green: '#14532d' };
 
     let svg = '';
 
@@ -211,7 +211,7 @@ const RLGame = (function () {
     svg += '<circle cx="60" cy="60" r="' + (r + 0.5) + '" fill="none" stroke="#fbbf24" stroke-width="1"/>';
     // Inner hub
     svg += '<circle cx="60" cy="60" r="' + (innerR + 0.5) + '" fill="none" stroke="#fbbf24" stroke-width="0.8"/>';
-    svg += '<circle cx="60" cy="60" r="' + (innerR - 1) + '" fill="#0f172a"/>';
+    svg += '<circle cx="60" cy="60" r="' + (innerR - 1) + '" fill="#121214"/>';
     svg += '<circle cx="60" cy="60" r="7" fill="none" stroke="#fbbf24" stroke-width="0.8" opacity="0.5"/>';
     svg += '<circle cx="60" cy="60" r="3" fill="#fbbf24" opacity="0.7"/>';
 
@@ -579,7 +579,7 @@ const RLGame = (function () {
       const emoji = r.net > 0 ? '\uD83D\uDFE2' : r.net < 0 ? '\uD83D\uDD34' : '\uD83D\uDFE1';
       const label = r.net > 0 ? '+' + r.net : r.net === 0 ? 'Even' : String(r.net);
       const c     = pocketColor(r.pocket);
-      const pocketColor2 = c === 'red' ? '#ef4444' : c === 'green' ? '#22c55e' : '#9ca3af';
+      const pocketColor2 = c === 'red' ? '#ef4444' : c === 'green' ? '#22c55e' : '#8e8e95';
       const s1 = document.createElement('span'); s1.className = 'text-lg'; s1.textContent = emoji;
       const s2 = document.createElement('span'); s2.textContent = 'Spin ' + (i + 1);
       const s3 = document.createElement('span'); s3.style.cssText = 'color:' + pocketColor2 + ';font-weight:700'; s3.textContent = String(r.pocket);
@@ -707,14 +707,14 @@ const RLGame = (function () {
     spinsEl.textContent = '';
     if (history.length === 0) {
       const empty = document.createElement('span');
-      empty.style.cssText = 'color:#6b7280;font-size:12px';
+      empty.style.cssText = 'color:#6e6e76;font-size:12px';
       empty.textContent = 'No spins yet.';
       spinsEl.appendChild(empty);
     } else {
       history.slice(0, 10).forEach(pocket => {
         const color = pocketColor(pocket);
-        const bg     = color === 'red' ? '#b91c1c' : color === 'green' ? '#166534' : '#1f2937';
-        const border = color === 'red' ? '#ef4444' : color === 'green' ? '#22c55e' : '#6b7280';
+        const bg     = color === 'red' ? '#b91c1c' : color === 'green' ? '#166534' : '#1a1a1d';
+        const border = color === 'red' ? '#ef4444' : color === 'green' ? '#22c55e' : '#6e6e76';
         const chip = document.createElement('div');
         chip.style.cssText = 'width:36px;height:36px;border-radius:50%;background:' + bg +
           ';border:2px solid ' + border + ';display:flex;align-items:center;justify-content:center;' +
@@ -758,7 +758,7 @@ const RLGame = (function () {
       el.appendChild(wrap);
     }
 
-    renderSplitBar('rl-hist-rb', 'Red', reds, 'Black', blacks, '#ef4444', '#6b7280');
+    renderSplitBar('rl-hist-rb', 'Red', reds, 'Black', blacks, '#ef4444', '#6e6e76');
     renderSplitBar('rl-hist-oe', 'Odd', odds, 'Even', evens, '#a78bfa', '#60a5fa');
 
     // Spins since last 0 / 00
@@ -779,7 +779,7 @@ const RLGame = (function () {
       num.style.cssText = 'font-size:26px;font-weight:900;color:#22c55e;line-height:1';
       num.textContent = since;
       const lbl = document.createElement('div');
-      lbl.style.cssText = 'font-size:10px;color:#6b7280;margin-top:3px';
+      lbl.style.cssText = 'font-size:10px;color:#6e6e76;margin-top:3px';
       lbl.textContent = 'spins since ';
       const lbl2 = document.createElement('span');
       lbl2.style.cssText = 'color:#22c55e;font-weight:700';
@@ -801,7 +801,7 @@ const RLGame = (function () {
       num.style.cssText = 'font-size:26px;font-weight:900;color:#22c55e;line-height:1';
       num.textContent = spinsSince(z.pocket);
       const lbl = document.createElement('div');
-      lbl.style.cssText = 'font-size:10px;color:#6b7280;margin-top:3px';
+      lbl.style.cssText = 'font-size:10px;color:#6e6e76;margin-top:3px';
       lbl.textContent = 'spins since ';
       const lbl2 = document.createElement('span');
       lbl2.style.cssText = 'color:#22c55e;font-weight:700';
@@ -831,7 +831,7 @@ const RLGame = (function () {
       num.style.cssText = 'font-size:20px;font-weight:900;color:' + item.color + ';line-height:1';
       num.textContent = item.val;
       const lbl = document.createElement('div');
-      lbl.style.cssText = 'font-size:10px;color:#6b7280;margin-top:3px';
+      lbl.style.cssText = 'font-size:10px;color:#6e6e76;margin-top:3px';
       lbl.textContent = item.lbl;
       cell.appendChild(num); cell.appendChild(lbl);
       atWrap.appendChild(cell);

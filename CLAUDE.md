@@ -1,7 +1,7 @@
 # DailyJamm - Project Instructions
 
 ## What This Is
-DailyJamm (dailyjamm.com) is a daily games hub hosted on GitHub Pages. It features original custom-built games, curates links to external daily games, and lets players build their own "Your Favorite Games" list (star built-in games or add custom links; see Favorites System below). Dark-mode-only and mobile-first.
+DailyJamm (dailyjamm.com) is a daily games hub hosted on GitHub Pages. It features original custom-built games, curates links to external daily games, and lets players build their own ordered favorites list (heart any game or add custom links; see Favorites System below). Since v4.0.0 the home page is "today's mix" - see Home Page Structure. Dark-mode-only and mobile-first.
 
 **Playing needs no account and no network.** localStorage is still the working store and every game
 runs exactly as it always did signed out. Since v3.5.0 there is also a **Supabase backend** behind
@@ -44,12 +44,14 @@ Notes:
 - The test site is a full copy of the `tst` branch with its own localStorage (separate from prod), and Cloudflare serves it with `X-Robots-Tag: noindex` so it is not indexed.
 - Do not push half-finished work to `tst` while a playtest is in progress (half-finished work belongs on `dev` / game branches).
 
-## Branding & Theme
-- **Colors**: `--bg:#1a1a2e`, `--panel:#16213e`, `--brand:#2ecc71` (green), `--brand2:#45b7d1` (cyan), `--ink:#fff`, `--muted:#b8b8d1`
-- **Logo**: "DailyJamm" text with cyan→green gradient, extra-bold
-- **Font**: Segoe UI / Tahoma / Geneva / Verdana / sans-serif
-- **Style**: Dark mode only, rounded corners (8-16px), gradient accents, subtle box shadows
-- **Theme color meta**: `#1a1a2e` (matches background, prevents iOS toolbar color mismatch)
+## Branding & Theme (v4.0.0 "Mixtape")
+- **Tokens** live at the top of `styles.css` as `--dj-*`: `--dj-bg:#0a0a0b` (page), `--dj-bg-deep:#000` (desktop canvas), `--dj-panel:#121214`, `--dj-panel-2:#1a1a1d`, `--dj-panel-3:#1e1e22`, `--dj-line:#26262b`, `--dj-ink:#f2f2f2`, `--dj-muted:#8e8e95`, `--dj-muted-2:#b3b3ba`, `--dj-brand:#2ecc71` (the ONE key colour, ink `#062814`), `--dj-heart:#ff5e7e`, `--dj-new:#ffc93c`, plus `--sleeve-1..7` (+`-ink`) for record sleeves. The old `--panel/--brand/--muted/--line` names still resolve to these.
+- **No gradients anywhere.** Hard-stop patterns are fine (card-back stripes, a slider's filled/unfilled split) because they read as flat colour; anything that blends is not.
+- **Fonts are self-hosted** in `/assets/fonts/` (CSP `font-src 'self'`): **Syne 700-800** for display (`h1`, `h2`, logo, `--dj-font-display`) and **DM Sans 400-700** for everything else (`--dj-font-body`). Both are variable fonts, one woff2 each. Syne stops at 800, so `tw-config.js` maps Tailwind's `font-black` to 800 - a 900 would be faked wider by the browser.
+- **Logo**: "DailyJamm" in Syne, plain `--dj-ink`. No gradient.
+- **Game pages are restyled through `/assets/js/tw-config.js`**, loaded synchronously right after the Tailwind CDN tag. It redefines the six colour families the games use (gray, green, emerald, purple, yellow, red) onto the palette, so `bg-gray-800` everywhere becomes `--dj-panel-2` without touching a class. A new game page must load it.
+- **Theme color meta**: `#0a0a0b`.
+- **Album art**: `/assets/img/covers/<game-id>.svg`, one per original, flat illustrated style on a coloured square. Games on other sites never get art - they get a generic **record sleeve** (coloured square, first letter, a record peeking out) so nothing looks like it is ours.
 
 ## Writing Style
 - **No em dashes**: Never use em dashes (—) in any public-facing text (game pages, release notes, about, privacy, terms, etc.). Use a regular hyphen with spaces around it (` - `) instead.
@@ -92,9 +94,9 @@ Every game page MUST include all of these in the `<head>`:
 <meta property="og:image" content="/assets/img/favicon.png" />
 
 <!-- iOS / Theme -->
-<meta name="theme-color" content="#1a1a2e" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+<meta name="theme-color" content="#0a0a0b" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a0a0b" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
@@ -129,11 +131,11 @@ Every game page MUST include all of these in the `<head>`:
 
 > **Note on Themedle** (`media-src`): Themedle loads audio files from `/assets/audio/` so its CSP also needs `media-src 'self';` appended.
 
-### 3. Header + Hamburger Nav (must be identical on every page)
+### 3. Header + Drawer / Sidebar (must be identical on every page)
 
-**CRITICAL:** All header and hamburger/drawer CSS lives exclusively in `/assets/css/styles.css`. Never define `.site-header`, `.site-brand`, `.hamburger`, `.hamburger-box`, `.hamburger-line`, `.backdrop`, `.drawer`, `.menu-sec`, `.menu-title`, or `.menu-link` inline in any page's `<style>` block. Doing so creates inconsistency and was the source of past visual bugs.
+**CRITICAL:** All header and drawer CSS lives exclusively in `/assets/css/styles.css`. Never define `.site-header`, `.site-brand`, `.hamburger`, `.hamburger-box`, `.hamburger-line`, `.backdrop`, `.drawer`, `.drawer-*`, `.menu-sec`, `.menu-title`, `.menu-link` or `.fav-*` inline in any page's `<style>` block.
 
-Every page must use this exact header structure — no Tailwind classes on the `<header>` or brand link:
+Every page uses this header - no Tailwind classes on the `<header>` or brand link, and **no inner wrapper div**:
 
 ```html
 <header class="site-header">
@@ -148,47 +150,24 @@ Every page must use this exact header structure — no Tailwind classes on the `
   <div class="flex-1"></div>
   <!-- stats + help buttons go here (game pages only) -->
 </header>
-
 <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
-<nav id="drawer" class="drawer" aria-label="Site">
-  ...
-</nav>
+<nav id="drawer" class="drawer" aria-label="Site"></nav>   <!-- GENERATED, see below -->
 ```
 
-The `<header>` has **no inner wrapper div** — all children are direct flex children of `<header class="site-header">`. Do not add `<div class="px-5 py-3 flex items-center gap-3">` or any similar wrapper inside it.
+**One element, two layouts.** Under 1024px `#drawer` is an off-canvas drawer opened by the menu button (Escape, the close button and the backdrop close it; focus moves in and back). At 1024px and wider the same element is a **permanent left sidebar**: `--dj-side` becomes 306px, the menu button and backdrop are hidden, the header becomes the strip across the top of the main panel, and the logo in the header is hidden because the sidebar carries it. The main panel is painted by `body::before`, so no page needs a wrapper. **Every fixed game board reads `left: var(--dj-side)` and `top: 64px` on desktop from one rule in `styles.css`** - a new fixed board must be added to that selector list or the sidebar will cover it.
 
-**Add the new game** to the "Our Games" section of the drawer on ALL pages:
-- `index.html` (home)
-- `/themedle/index.html`
-- `/chainlink/index.html`
-- `/blackjackdle/index.html`
-- The new game's own page
-- Any other existing game pages
+**The drawer markup is GENERATED - never edit it by hand.** `python3 -I tools/drawer.py` rewrites `<nav id="drawer">` on every page from `/assets/js/catalog.js`; `--check` exits 1 if any page drifted (and `tests/curated.mjs` fails). Order:
 
-The nav structure:
-```html
-<div class="menu-sec">
-  <div class="menu-title">Our Games</div>
-  <a class="menu-link" href="/themedle/">Themedle</a>
-  <a class="menu-link" href="/chainlink/">Chain Link</a>
-  <a class="menu-link" href="/<new-game>/">New Game Name</a>  <!-- ADD THIS -->
-</div>
-```
+1. Logo + close button
+2. Home, Leaderboards
+3. **Your favorites** - NOT in the markup; `favorites.js` injects it here at runtime (it is per player), always, with an empty-state hint
+4. **DailyJamm originals** (each link has `data-game`, and `today.js` adds `data-status` so the sidebar shows Played / In progress)
+5. **Daily games we love** (each link has `data-linked`, so following it marks it played)
+6. **Info** (About / Releases / Terms / Privacy) - always last
 
-**Drawer section order (must be the same on every page):**
-1. Home link
-2. **Our Games** (hardcoded in each page's HTML)
-3. **Your Favorite Games** — do NOT hardcode this section; `favorites.js` injects it after "Our Games" at runtime, only when the player has favorites
-4. **Our Favorite Games** (hardcoded; the curated external games list)
-5. **Info** (About / Releases / Terms / Privacy) — always last
+`tools/` is excluded from both deploys (`.assetsignore`, `_config.yml`).
 
-Every page also loads the shared scripts (in this order, both `defer`):
-```html
-<script src="/assets/js/menu.js" defer></script>
-<script src="/assets/js/favorites.js" defer></script>
-```
-
-**Also add the new game to the `SITES` catalog in `/assets/js/favorites.js`** (id, title, url — internal games have no `ext` flag) so players can favorite it. See the Favorites section below.
+Every page loads the shared scripts in this order, all `defer`: `menu.js` -> `catalog.js` -> `favorites.js` -> `vendor/supabase.js` -> `dj-config.js` -> `account.js` -> (`globalstats.js`) -> `store.js` -> `today.js` -> (`home.js` on the home page) -> `notify.js`.
 
 ### 4. Header Buttons — Stats & Instructions (REQUIRED on every game page)
 
@@ -263,25 +242,24 @@ To wire the **See Stats** button, expose `showStats()` (or equivalent) on a glob
 window.XXGame = { showStats: showStats };
 ```
 
-### 6. Add to Home Page (`index.html`)
-Add a card in the "Our Games" section grid. Follow the existing card pattern. The `data-fav-id` attribute is **required** — it must match the game's id in the `SITES` catalog in `favorites.js`; `favorites.js` uses it to inject the favorite star button and to clone the card's icon/description into Your Favorite Games.
+### 6. Add to the Catalog (which is how it reaches the home page and every drawer)
 
-```html
-<article class="card our" data-fav-id="<game-slug>" onclick="goto('/<game-slug>/')" role="button" tabindex="0" aria-label="Play Game Name">
-  <span class="badge">New</span>
-  <div class="icon our">
-    <!-- SVG icon for the game -->
-    <svg viewBox="0 0 24 24" aria-hidden="true">...</svg>
-  </div>
-  <h3>Game Name</h3>
-  <p>Short one-line description of the game.</p>
-</article>
+Add the game to `originals` in `/assets/js/catalog.js` - release order, so new games go at the END (that order is Side A's track numbering and the order "Up next" walks):
+
+```json
+{ "id": "<game-slug>", "name": "Game Name", "genre": "Dice", "href": "/<game-slug>/", "isNew": true,
+  "desc": "Short one-line description of the game." }
 ```
 
-**Badge rules:**
-- New games get `<span class="badge">New</span>`
-- The flagship/oldest game gets `<span class="badge">Featured</span>`
-- After a newer game is added, change the previous "New" badge to nothing or "Featured" as appropriate
+The body of `catalog.js` is **strict JSON** (double quotes, no trailing commas) because `tools/drawer.py` parses it. Then:
+
+- add `/assets/img/covers/<game-slug>.svg` in the same flat style as the others (no scripts, no external refs)
+- move `"isNew": true` off the previous newest game
+- run `python3 -I tools/drawer.py` so every page's drawer lists it
+- add it to `RULES` in `/assets/js/today.js` (see "Today's status" below) or it will always read "Not played yet"
+- add it to `ORIGINALS` in `today.js`
+
+There is no hand-written card any more: `home.js` renders Side A from the catalog, and `favorites.js` builds its `SITES` map from it, so the heart works automatically.
 
 ### 7. Update the Sitemap (`sitemap.xml`)
 Add a new `<url>` entry:
@@ -296,20 +274,18 @@ Add a new `<url>` entry:
 **Sitemap rule (applies to ALL page work, not just new games):** Any time a page is added, renamed, or has significant content changes, verify `sitemap.xml` is up to date — correct URL, `lastmod` date, and appropriate `changefreq`/`priority`. This applies to info pages (about, releases, privacy, terms) and game pages alike. Never finish a page task without checking the sitemap.
 
 ### 8. Update the About Page (`/about/index.html`)
-Add a description paragraph in the "Our Games" section, following the same pattern:
+Add a description paragraph in the "DailyJamm originals" section, following the same pattern:
 ```html
 <p><strong style="color:#fff">Game Name</strong> - One sentence describing the game and what makes it fun to play.</p>
 ```
 
 ### 9. Update Home Page Copy - ALL FOUR PLACES
-The home page names the games in **four separate spots**, and they drift apart easily. Update every
-one of them, not just the meta tag:
+The home page names the games in **four separate spots**, and they drift apart easily:
 
 1. `<meta name="description">` - keep it under ~160 chars and lead with the newest game
 2. `<meta property="og:description">` - same text as above
 3. The JSON-LD `"description"` field in the `<script type="application/ld+json">` block
-4. **The visible hero paragraph** (`<p class="tag">`) - this one spells out every game by name, so a
-   new game is obvious by its absence. It has been the one missed most often.
+4. **The `<p class="home-about">` paragraph** under the hero - it spells out every game by name (it is there for search engines as much as players), so a new game is obvious by its absence.
 
 Search `index.html` for the previous newest game's name; every hit is a place that needs the new one.
 
@@ -335,7 +311,8 @@ The two should stay in sync with identical content. Release notes should be play
 
 ### 12. Game-Specific CSS
 - Add game-specific styles to `/assets/css/styles.css` under a clearly commented section (e.g., `/* ── New Game ── */`)
-- Use existing CSS variable names for colors
+- Use the `--dj-*` tokens, and no gradients (see Branding). Load `tw-config.js` after the Tailwind tag so Tailwind colours match.
+- If the board is `position:fixed` under the header, add its wrapper to the desktop selector list in the shell CSS (`left: var(--dj-side)`, `top: 64px`)
 - Follow existing animation patterns (shake for errors, fade-up for entrances, pulse-glow for active states)
 
 ### 13. Game-Specific JavaScript
@@ -393,78 +370,44 @@ all three cover every game automatically and will notice a missing one.
 
 ## Checklist: Adding an External Game Link
 
-When adding a new third-party game to the curated list:
+1. Add it to `linked` in `/assets/js/catalog.js`, **keeping alphabetical order by name**:
+   ```json
+   { "id": "<game-id>", "name": "Game Name", "genre": "Words", "site": "example.com",
+     "url": "https://example.com/", "desc": "Short description" }
+   ```
+2. Run `python3 -I tools/drawer.py` - that puts it in the drawer on every page.
+3. Run `node tests/curated.mjs`.
 
-### 1. Add to Home Page Card Grid
-Add in the "Our Favorite Games" section of `index.html` (formerly "Other Daily Games"), keeping **alphabetical order**. Include a `data-fav-id` matching the id you add to the `SITES` catalog:
-```html
-<article class="card" data-fav-id="<game-id>" onclick="openExternal('https://example.com/')" role="button" tabindex="0" aria-label="Game Name">
-  <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><!-- icon --></svg></div>
-  <h3>Game Name</h3>
-  <p>Short description</p>
-</article>
-```
-
-### 2. Add to Hamburger Nav on ALL Pages
-Add to the "Our Favorite Games" section of the drawer nav in **alphabetical order** on every page:
-```html
-<a class="menu-link" href="https://example.com/" target="_blank" rel="noopener">Game Name</a>
-```
-
-Pages to update:
-- `index.html`
-- All **10** game pages (`/themedle/`, `/chainlink/`, `/blackjackdle/`, `/spelldle/`,
-  `/roulettedle/`, `/holdle/`, `/liarsdice/`, `/netzero/`, `/shutthebox/`, `/yachtdle/`)
-- `/leaderboards/`
-- All info pages (`/about/`, `/releases/`, `/terms/`, `/privacy/`)
-
-### 3. Add to the Favorites Catalog
-Add an entry to the `SITES` catalog in `/assets/js/favorites.js` (with `ext: true` for external games) so players can favorite it:
-```javascript
-gameid: { title: 'Game Name', url: 'https://example.com/', ext: true },
-```
-
----
+That is all: Side B, the favorites catalog, the sleeve and the "played" mark all come from the catalog. No art - games on other sites get a generic sleeve on purpose.
 
 ## File Structure Reference
 ```
 /
-├── index.html                    # Home page hub (Our Games / Your Favorite Games / Our Favorite Games)
-├── 404.html                      # Not-found page
-├── CNAME                         # Domain (dailyjamm.com)
-├── sitemap.xml                   # SEO sitemap (update when adding pages)
-├── robots.txt                    # Allows all crawling
-├── server.py                     # Local dev server (port 8080, no-cache headers)
+├── index.html                    # Home: today's mix (hero, Side A, Side B, Up next) - rendered by home.js
+├── 404.html                      # Not-found page (no account.js, no drawer)
+├── sitemap.xml / robots.txt / CNAME
+├── server.py                     # Local dev server (port 8080, no-cache; single-threaded)
+├── tools/drawer.py               # Generates the drawer on every page from catalog.js (never deployed)
 ├── assets/
-│   ├── css/styles.css            # Shared styles (header, drawer, favorites modal, all game styles)
+│   ├── css/styles.css            # Tokens, shell (header/drawer/sidebar), home, favorites, every game
+│   ├── fonts/                    # Syne + DM Sans, self-hosted variable woff2
+│   ├── img/covers/<id>.svg       # Album art for each original, plus todays-mix.svg
 │   ├── js/
-│   │   ├── menu.js               # Hamburger drawer open/close (all pages)
-│   │   ├── favorites.js          # Favorites system + intro modal (all pages)
-│   │   ├── utils.js              # DJUtils shared helpers
-│   │   ├── main.js               # Themedle game logic
-│   │   ├── chainlink.js          # Chain Link game logic
-│   │   ├── blackjackdle.js       # BlackJackdle game logic
-│   │   ├── spelldle.js           # Spelldle game logic
-│   │   ├── roulettedle.js        # Roulettedle game logic
-│   │   ├── holdle.js             # Holdle game logic
-│   │   ├── liarsdice.js          # Liar's Dice game logic
-│   │   ├── netzero.js            # Net Zero game logic
-│   │   ├── shutthebox.js         # Shut the Box game logic
-│   │   └── yachtdle.js           # Yachtdle game logic
-│   ├── data/
-│   │   ├── chainlink-puzzles.json  # Chain Link puzzle data
-│   │   └── spelldle-spells.json    # Spelldle spell data
-│   ├── audio/                    # Themedle theme song MP3s
-│   └── img/
-│       └── favicon.png           # Site favicon
-├── themedle/index.html           # Game pages (also chainlink, blackjackdle,
-├── ...                           #   spelldle, roulettedle, holdle, liarsdice, netzero,
-├── ...                           #   shutthebox, yachtdle)
-├── leaderboards/index.html       # Leaderboards page (see Leaderboards below)
-├── about/index.html              # About page
-├── releases/index.html           # Release notes page
-├── terms/index.html              # Terms of Service page
-└── privacy/index.html            # Privacy Policy page
+│   │   ├── catalog.js            # THE list of games (originals + linked). Strict JSON body.
+│   │   ├── tw-config.js          # Tailwind palette for game pages (load right after the CDN tag)
+│   │   ├── menu.js               # Drawer open/close, trophy button, leaderboards intro
+│   │   ├── favorites.js          # Favorites list, hearts, sidebar list + drag reorder, dialogs
+│   │   ├── today.js              # Today's status for every game, linked marks, favorites sync
+│   │   ├── home.js               # Home page rendering
+│   │   ├── store.js / account.js / notify.js / leaderboards.js / globalstats.js / utils.js
+│   │   └── <game>.js             # main.js (Themedle), chainlink, blackjackdle, spelldle, roulettedle,
+│   │                             #   holdle, liarsdice, netzero, shutthebox, yachtdle
+│   ├── data/                     # chainlink-puzzles.json, spelldle-spells.json
+│   └── audio/                    # Themedle theme songs
+├── <game>/index.html             # ten game pages
+├── leaderboards/ about/ releases/ terms/ privacy/
+├── supabase/                     # migrations + Edge Function + run-sql.sh (never deployed)
+└── tests/                        # Playwright suites (never deployed)
 ```
 
 ## Tracking IDs (do not change)
@@ -481,25 +424,47 @@ gameid: { title: 'Game Name', url: 'https://example.com/', ext: true },
 - **Share buttons**: game-over result panels have two side-by-side buttons — **Share Results** (green, `bg-green-700`) and **See Stats** (purple, `bg-purple-600`). Stats modals have a separate **Share Stats** button (green).
 - **Streaks**: Track current streak, best streak, total games played
 - **localStorage key convention**: stats keys use a `_v2` suffix (`td_stats_v2`, `cl_stats_v2`, `spd_stats_v2`, `bj_stats_v2`, `bj_alltime_v2`, `rl_stats_v2`, `rl_alltime_v2`). Daily state keys have no suffix (`themedleDailyState`, `cl_today`, `spd_today`, `bj_today`, `rl_today`, `hd_today`, `bf_today`). Bump the suffix when resetting stats site-wide.
-- **Site-wide localStorage keys** (not game-specific): `dj_seen_boards_intro` (the one-time leaderboards spotlight has been dismissed), `dj_pre_signin` (the browser's own state, copied aside before an account overwrites it, and restored on sign-out), `dj_cookie_ok` (cookie consent), `dj_favorites` (favorites list), `dj_seen_favs_intro` (favorites intro modal dismissed), `dj_account` (cached username for fast header paint - not the session; supabase-js owns the auth token under its own project-scoped key), `dj_seen_release` (last release version the player acknowledged via the bell), `dj_score_queue` (leaderboard submissions awaiting a working network)
+- **Site-wide localStorage keys** (not game-specific): `dj_seen_boards_intro` (the one-time leaderboards spotlight has been dismissed), `dj_pre_signin` (the browser's own state, copied aside before an account overwrites it, and restored on sign-out), `dj_cookie_ok` (cookie consent), `dj_favorites` (favorites list), `dj_seen_favs_intro` (favorites intro modal dismissed), `dj_account` (cached username for fast header paint - not the session; supabase-js owns the auth token under its own project-scoped key), `dj_seen_release` (last release version the player acknowledged via the bell), `dj_score_queue` (leaderboard submissions awaiting a working network), `dj_linked_played` (games on other sites marked played today: `{ day, ids }`, local date)
 - **How to Play**: Show modal on first visit (check localStorage flag), include animated demo
 - **Mobile**: 16px minimum font on inputs (prevents iOS zoom), use `viewport-fit=cover` for notch support
 - **Accessibility**: ARIA labels on interactive elements, keyboard navigation (Enter activates role="button", ESC closes modals), screen-reader-only helper text via `.sr-only` class
 
 ---
 
-## Home Page Structure (`index.html`)
+## Home Page Structure (`index.html` + `home.js`, v4.0.0)
 
-Three sections, in this order (added in v3.0.0 "Your Games, Your Way"):
-1. **Our Games** — cards for the 6 original games
-2. **Your Favorite Games** — player-curated section, rendered entirely by `favorites.js` into `#yf-grid`; shows an empty-state hint (`#yf-empty`) plus a dashed "Add Your Own" card
-3. **Our Favorite Games** — curated external games (renamed from "Other Daily Games" in v3.0.0)
+The home page is **today's mix**. Top to bottom:
 
-**Section help popovers**: each section heading sits in a `.sec-head` with a `.sec-help` "?" button and a hidden `.sec-desc` popover (absolutely positioned, no layout shift). Behavior is device-aware via `matchMedia('(hover: hover) and (pointer: fine)')`: hover opens/closes on mouse devices; tap toggles on touch, and tapping elsewhere dismisses. Only one popover open at a time. Logic is inline in `index.html`.
+1. **Hero** - the cassette cover (inline SVG so its label can say `TUESDAY JAMM`), eyebrow "Your DailyJamm for today", `<h1>` "<Weekday> Jamm", today's progress, and when new puzzles arrive. **The weekday is the PUZZLE day (America/Chicago), not the player's**: at 10:30pm in California the puzzles on the page are already tomorrow's, and a heading naming today would sit over tomorrow's progress. What is local is the reset time - "New puzzles at 10:00 PM your time" (just "midnight" when the player is on Chicago time).
+2. **`home-about`** - the paragraph naming every game (SEO; see checklist step 9).
+3. **Your favorites strip** - mobile only (desktop shows favorites in the sidebar). The last tile opens the drawer to reorder, or the add-a-link dialog when the list is empty.
+4. **Side A, "DailyJamm originals"** - numbered rows in release order: cover, name (NEW badge from `isNew`), description, genre, today's status, heart.
+5. **Side B, "Daily games we love"** - sleeve, name, genre and site, heart. Following the link marks it played; a **Played** tag clears the mark. Mobile shows 8 then "Show all".
+6. **"Up next" bar** - sticky at the bottom: the first original not finished (an in-progress one counts, labelled "Keep going"), with a progress bar. All ten finished: "Today's mix complete", linking to Side B.
 
-**First-visit intro**: on the home page, `favorites.js` auto-shows the favorites intro modal 600ms after load if `dj_seen_favs_intro` is unset. Any dismissal sets the flag.
+Each section heading keeps its **"?" help popover** (`.sec-help` / `.sec-desc`, hover on mouse devices, tap on touch, Escape closes; logic inline in `index.html`).
 
----
+**First-visit intro**: `favorites.js` auto-shows the favorites intro 600ms after load on the home page (detected by `#side-a`) if `dj_seen_favs_intro` is unset.
+
+## Today's status (`/assets/js/today.js`, migration 0016)
+
+Answers "where is the player with each game today" for the home page and the sidebar.
+
+**Our games: `DJToday.status(id)` -> `'none' | 'in_progress' | 'complete'`. Nothing new is recorded.** It reads what each game already saves - its daily key locally, or, signed in, the account's `game_state` row via `get_home_state` - and applies one rule per game in `RULES` (`date` field, `done(blob)`, `started(blob)`). The same rule runs on the local copy and the server copy, so the two can never disagree about what a board means.
+
+**"Started" must mean the player acted.** Themedle, Liar's Dice, Net Zero and Shut the Box save a fresh board the moment the page opens, so "a save exists" is not "in progress". Each `started()` checks for a real move (a guess, a roll, a turn). If a game's saved shape changes, its rule changes with it - `tests/today.mjs` opens the real games to catch exactly this.
+
+**Signed in, the server wins** - it is the only thing that knows about the other device. Local is the fallback when `get_home_state` fails or times out (6s); the page never waits on it.
+
+**Games on other sites** have no state we can see, so the mark is the player's own: set when they follow any `a[data-linked]` link (click, cmd/ctrl-click or middle-click - one delegated listener in `today.js`), cleared with the Played tag. Stored in `dj_linked_played` as `{ day, ids }` keyed by the player's **local** date, because those sites reset at local midnight. Signed in, mirrored to `linked_marks` via `set_linked_mark`; rows older than 30 days are pruned on write.
+
+**Favorites sync** also lives here, because it rides the same `get_home_state` call: the account has none -> this browser's list seeds it (`save_favorites(..., p_merge => true)`); the account has one -> it replaces the browser's. Edits are debounced 500ms to `save_favorites`. Same contract as each game's lifetime stats.
+
+**Sign-out restores, as with games.** Before writing the account's favorites or marks, `today.js` calls `DJStore.snapshotExtra(key)`; `clearLocal()` puts those keys back. `snapshotExtra` returns true only on the first capture since sign-in, which is how signed-out marks are seeded up exactly once. **A favorites-only snapshot must not switch off `clearLocal()`'s "no snapshot, clear the games" fallback** - only a snapshot some game took counts there (`gameSnap`).
+
+**`DJAccount.rpc()` returns supabase-js's query builder: thenable, but no `.catch`.** A bare `.rpc(...).catch()` throws synchronously. `today.js` wraps every call in `call()`, which returns a real Promise - do the same anywhere new.
+
+Backend (migration 0016, all `authenticated` only, no client-writable policy): `user_prefs(favorites)`, `linked_marks(day, game)`, `get_home_state(p_local_day)`, `save_favorites(p_favorites, p_merge)`, `set_linked_mark(p_game, p_day, p_played)`. `save_favorites` re-validates every item (100 max, 16KB, ids `^[A-Za-z0-9_-]{1,40}$`, custom URLs http(s) and <= 500 chars); the client caps custom URLs at 500 to match. A local day is accepted only within one day of server UTC.
 
 ## Game State (`/assets/js/store.js`)
 
@@ -1016,7 +981,7 @@ game someone opened deliberately is worse than one they never see.
 
 | Intro | Key | Owner |
 |---|---|---|
-| Your Favorite Games | `dj_seen_favs_intro` | `favorites.js` |
+| Your favorites | `dj_seen_favs_intro` | `favorites.js` |
 | Leaderboards | `dj_seen_boards_intro` | `menu.js` (it injects the trophy) |
 
 **Never two at once.** The boards intro checks `dj_seen_favs_intro` and stands down if the
@@ -1079,30 +1044,22 @@ the seen flag so the bell returns - useful for testing from the console).
 
 ## Favorites System (`/assets/js/favorites.js`)
 
-Loaded on **every page** (after `menu.js`, both `defer`). Exposes `window.DJFav = { openModal, closeModal, showIntro }`.
+Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showIntro, refresh, list, isFav, toggle, heartButton, art, linkTo, onChange }`.
 
-**localStorage**: single key `dj_favorites` — an ordered array of items:
-- `{ type: 'site', id: '<catalog-id>' }` — a favorited built-in/curated game
-- `{ type: 'custom', id: 'c<timestamp><rand>', title, url, icon }` — a player-added link
+**localStorage**: `dj_favorites` - an ordered array of `{ type:'site', id }` (any catalog game) and `{ type:'custom', id:'c<timestamp><rand>', title, url, icon }`. `load()` validates every item on read (unknown ids, bad shapes, duplicates and non-http(s) URLs are dropped), so corrupt data cannot break boot. Signed in, `today.js` mirrors it to the account.
 
-`load()` validates every item on read (unknown site ids, bad shapes, and non-http(s) URLs are silently dropped), so corrupt data can never break boot.
-
-**`SITES` catalog**: id → `{ title, url, ext }` for all 6 our-games + all curated external games. Add every new game here (see checklists above). External entries set `ext: true` (open in new tab with `noopener,noreferrer`).
+**`SITES` is built from `DJ_CATALOG`** - never hand-kept. External entries open in a new tab with `noopener noreferrer` and carry `data-linked` so following them marks them played.
 
 **What it renders:**
-- **All pages**: injects a "Your Favorite Games" `.menu-sec` (id `fav-menu-sec`) into the drawer right after "Our Games", only when the list is non-empty. Re-rendered after every mutation.
-- **Home only** (detected by `#yf-grid` existing):
-  - Injects a `.fav-star` toggle button into every card with a `data-fav-id` attribute (star = top-LEFT of card; badges stay top-right)
-  - Renders the Your Favorite Games grid: each card has ‹ › reorder buttons (`.yf-ctrl`, disabled at the ends), an × remove button (`.yf-remove`), the game's cloned icon + description (site favorites) or preset icon + hostname (custom links), plus the dashed "Add Your Own" card last
-  - Wires the add-link modal (`#yf-modal-backdrop` markup lives in `index.html`): name (max 40 chars), URL, and a 6-icon picker (star, controller, globe, link, dice, trophy from the `ICONS` map)
+- **Hearts**: any `button[data-fav="<id>"]` anywhere. One delegated click handler toggles; `aria-pressed` and the label are repainted after every change. `DJFav.heartButton(id, name)` builds one.
+- **Your favorites** in the drawer / sidebar (`#fav-menu-sec`, after `.menu-main`): count, empty hint, and per row a **drag handle**, the art, name and tag, and a remove button, then "+ Add your own link".
+- **Drag to reorder** uses **pointer events on the handle** (`touch-action:none`), so mouse, touch and pen all work - HTML5 drag and drop does not work on touch. The row follows the pointer, neighbours move in the DOM as it crosses their midpoint, and the order on screen is saved on release. **Arrow Up/Down on the handle** does the same for keyboard users and keeps focus on the moved handle. The section is never rebuilt mid-drag.
+- **Add-a-link dialog** and **intro** are built on first use and appended to `<body>`, so both work on any page.
+- `DJFav.art(item, size)` draws album art for ours and a record sleeve for everyone else's (custom links get their chosen icon on the sleeve). The home page uses it so both places match.
 
-**URL safety**: `safeUrl()` accepts only `http:`/`https:` (parsed via `new URL`); schemeless input gets `https://` prepended; `javascript:` and other schemes are rejected with an inline error. All user text is rendered via `textContent` — never `innerHTML`. The only `innerHTML` uses are static strings (`ICONS`, `INTRO_HTML`).
+**URL safety**: `safeUrl()` accepts only `http:`/`https:` (parsed via `new URL`); schemeless input gets `https://`; `javascript:` and other schemes are rejected with an inline error. All user text is rendered via `textContent`. The only `innerHTML` is static strings (`ICONS`, `HEART`, `GRIP`, the dialog and intro markup).
 
-**Intro modal**: built lazily from the static `INTRO_HTML` string and appended to `<body>` on demand. Contains a pure-CSS animated demo (`.yf-demo` / `.yfd-*` classes, 8s keyframe loop showing a card being starred then two cards swapping; honors `prefers-reduced-motion`). `DJFav.showIntro()` opens it anywhere — used by the auto-show on home and the "View Instructions" button on the releases page. Closing sets `dj_seen_favs_intro`.
-
-**CSS locations**: shared modal + demo styles live in `styles.css` under `/* ── Favorites ── */` (they use literal brand colors `#2ecc71`/`#45b7d1`, not vars, because game pages define different `--brand` values). Home-only styles (`.fav-star`, `.yf-ctrl`, `.yf-card`, add-modal fields, `.sec-help`/`.sec-desc`) are inline in `index.html`.
-
----
+**CSS**: `styles.css` under `/* ── Favorites` (sidebar list, hearts, dialogs, intro demo - an 8s loop of a row being hearted then dragged; honours `prefers-reduced-motion`).
 
 ## Game-Specific Notes
 
@@ -1439,6 +1396,10 @@ one row per player per game per day, so it is one forged score per day, and `imp
 rank. Making this airtight means running the games server-side, which would break playing signed
 out - a trade deliberately not made.
 
+### Running SQL (`supabase/run-sql.sh`)
+
+`supabase/run-sql.sh nonprod <file | -q "SQL">` runs SQL through the Supabase Management API with the personal access token from the macOS Keychain (service `dailyjamm-supabase-token`; the token is never printed or passed on a command line). **That token is org-wide and can reach production**, so the script refuses `prod` without `--approved`, refuses a `.public.sql` file on nonprod and a nonprod file on prod. Use `--approved` only after gate-2 approval of that specific release. The claude.ai Supabase connector auto-declines destructive SQL in the VS Code session, which is why this exists. Apply a migration to `app_dev` first, `app_tst` at gate 1, `public` at gate 2.
+
 ### Privacy policy and terms are part of the release
 
 `/privacy/` and `/terms/` describe what is collected, what is stored, what is **public**, and how
@@ -1540,7 +1501,7 @@ All pages include `<meta name="referrer" content="strict-origin-when-cross-origi
   stayed perfectly `true` the whole time the button was on screen.
 
 - **Curly quotes**: Always use straight quotes in JS (`'` and `"`, never `'` `'` `"` `"`). Curly quotes in onclick handlers cause silent JS failures.
-- **Nav sync**: The hamburger nav is duplicated in every page's HTML. When adding a game, you must update ALL pages' nav or they'll be out of sync. (The "Your Favorite Games" drawer section is the exception — it is injected by `favorites.js` and must NOT be hardcoded anywhere.)
+- **Nav sync**: The drawer is generated on every page by `tools/drawer.py` from `catalog.js`. Never hand-edit a page's `<nav id="drawer">` - re-run the tool (`--check` and `tests/curated.mjs` catch drift). "Your favorites" is the exception: `favorites.js` injects it at runtime and it must NOT be in the markup.
 - **Inline header CSS**: Never define `.site-header`, `.site-brand`, `.hamburger`, `.backdrop`, `.drawer`, or `.menu-*` CSS inside a page's `<style>` block. All of that lives in `/assets/css/styles.css`. Duplicating it inline causes visual inconsistency across pages (different font sizes, colors, blur values) and was the root cause of the "DailyJamm moves and changes style" bug. Every page must link styles.css and use `class="site-header"` / `class="site-brand"` with no extra Tailwind classes on those elements.
 - **Header inner wrapper**: Do not add a wrapper `<div>` inside `<header class="site-header">`. The header is a flex container itself — all children (hamburger, brand link, spacer, buttons) are direct flex children.
 - **iOS safe areas**: Always include `viewport-fit=cover` and `apple-mobile-web-app-status-bar-style` metas.
