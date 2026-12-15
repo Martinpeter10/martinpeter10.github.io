@@ -50,6 +50,7 @@ Notes:
 - **Fonts are self-hosted** in `/assets/fonts/` (CSP `font-src 'self'`): **Syne 700-800** for display and **DM Sans 400-700** for everything else (`--dj-font-body`). **Syne is a WIDE face and is used ONLY where named explicitly** - the logo, the home hero, disc headings and badges, sleeve letters. It is NOT applied to `h1`/`h2` globally: in-game headings like Themedle's "Game Over" and every modal title read as stretched in it. Syne is preloaded on every page, and its fallback is the narrow system face, not Arial Black - a wide fallback pushed Holdle's account button off a 375px screen until the font arrived. Both are variable fonts, one woff2 each. Syne stops at 800, so `tw-config.js` maps Tailwind's `font-black` to 800 - a 900 would be faked wider by the browser.
 - **Logo**: "DailyJamm" in Syne, plain `--dj-ink`. No gradient.
 - **Game pages are restyled through `/assets/js/tw-config.js`**, loaded synchronously right after the Tailwind CDN tag. It redefines the six colour families the games use (gray, green, emerald, purple, yellow, red) onto the palette, so `bg-gray-800` everywhere becomes `--dj-panel-2` without touching a class. A new game page must load it.
+- **Favicon**: round headphones "dj" logo, green #2ECC71 on #0B1A22 with a green ring. Source: /assets/img/favicon.svg. Every page carries the four icon/manifest links (see the head template); `/site.webmanifest` points at the app icons.
 - **Theme color meta**: `#0a0a0b`.
 - **Game art is GENERATED, coloured by genre family**: `python3 -I tools/build.py` writes `/assets/img/covers/<game-id>.svg` for all 30 games from `tools/art.json` - a flat tile in the family colour with the game's icon (the icons from the v3 site, recoloured). Seven families: Music `#ff5e9a`, Words `#2f6bff`, Cards & casino `#2ec4b6`, Dice `#ffc93c`, Trivia `#c9a8ff`, Logic & numbers `#ff7a2e` (Logic, Prices, Sizes), Screen `#f2ead8` (Movies, Video games, Colors, Crafting); `genres` in art.json maps each catalog genre to one, and the build fails on an unmapped genre. **Ours are the illustrated album covers**, kept as sources in `tools/covers/<id>.svg`: the build swaps each one's own background and pattern colour (`covers` in art.json) for its family colour, and `swap` moves any part that would vanish on the new background. **Other sites' are icon tiles on record sleeves** (a record sliding out the right edge, `.dj-cover.is-sleeve`), so a game on someone else's site never looks like ours. Never hand-edit a cover - change art.json and rebuild. Custom links keep the CSS sleeve (`--sleeve-1..7`) with their chosen icon. Seven hues cannot all separate under colour blindness; the icon and the genre text beside every tile carry identity, so colour is never the only cue.
 
@@ -82,7 +83,10 @@ Every game page MUST include all of these in the `<head>`:
 <meta name="description" content="Play Game Name on DailyJamm - [game description].">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dailyjamm.com/<game-slug>/">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="icon" href="/assets/img/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/styles.css">
 
 <!-- Open Graph -->
@@ -388,13 +392,14 @@ That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all
 /
 ├── index.html                    # Home: today's mix (hero, Disc 1, Disc 3, Up next) - rendered by home.js
 ├── 404.html                      # Not-found page (no account.js, no drawer)
-├── sitemap.xml / robots.txt / CNAME
+├── sitemap.xml / robots.txt / CNAME / site.webmanifest
 ├── server.py                     # Local dev server (port 8080, no-cache; single-threaded)
 ├── tools/build.py + art.json     # Generates the drawer, home rows and every game's art (never deployed)
 ├── assets/
 │   ├── css/styles.css            # Tokens, shell (header/drawer/sidebar), home, favorites, every game
 │   ├── fonts/                    # Syne + DM Sans, self-hosted variable woff2
 │   ├── img/covers/<id>.svg       # Generated art for all 30 games, plus todays-mix.svg
+│   ├── img/favicon.svg/.ico/.png, apple-touch-icon.png, icon-192/512(-maskable).png  # favicon + app icons (svg is the source)
 │   ├── js/
 │   │   ├── catalog.js            # THE list of games (originals + linked). Strict JSON body.
 │   │   ├── tw-config.js          # Tailwind palette for game pages (load right after the CDN tag)
