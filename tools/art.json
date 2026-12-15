@@ -1,0 +1,87 @@
+{
+ "_about": "Game art for tools/build.py. Every game is a flat tile in its genre family's colour with its icon (24x24, the icons from the v3 site). Ours are album covers, other sites' are record sleeves. Icons may use the words white (-> ink) and the v3 accent hexes (-> tile colour); anything without a fill is ink.",
+ "families": {
+  "music": {
+   "label": "Music",
+   "bg": "#ff5e9a",
+   "ink": "#2a0614"
+  },
+  "words": {
+   "label": "Words",
+   "bg": "#2f6bff",
+   "ink": "#f2f6ff"
+  },
+  "cards": {
+   "label": "Cards & casino",
+   "bg": "#2ec4b6",
+   "ink": "#04211e"
+  },
+  "dice": {
+   "label": "Dice",
+   "bg": "#ffc93c",
+   "ink": "#2a1d00"
+  },
+  "trivia": {
+   "label": "Trivia",
+   "bg": "#c9a8ff",
+   "ink": "#1d1036"
+  },
+  "puzzles": {
+   "label": "Logic & numbers",
+   "bg": "#ff7a2e",
+   "ink": "#2a0e00"
+  },
+  "screen": {
+   "label": "Screen",
+   "bg": "#f2ead8",
+   "ink": "#1a1a1d"
+  }
+ },
+ "genres": {
+  "Music": "music",
+  "Words": "words",
+  "Cards": "cards",
+  "Casino": "cards",
+  "Dice": "dice",
+  "Trivia": "trivia",
+  "Logic": "puzzles",
+  "Prices": "puzzles",
+  "Sizes": "puzzles",
+  "Movies": "screen",
+  "Video games": "screen",
+  "Colors": "screen",
+  "Crafting": "screen"
+ },
+ "icons": {
+  "akari": "<path d=\"M12 4a6 6 0 0 0-6 6c0 2 .8 3.4 2 4.6.6.6 1 1.2 1 1.9V18h6v-1.5c0-.7.4-1.3 1-1.9 1.2-1.2 2-2.6 2-4.6a6 6 0 0 0-6-6z\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M9 19h6M9 21h6\" stroke=\"white\" stroke-width=\"2\"/>",
+  "bandle": "<path d=\"M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z\"/><circle cx=\"10\" cy=\"17\" r=\"2\"/>",
+  "blackjackdle": "<rect x=\"3\" y=\"4\" width=\"9\" height=\"13\" rx=\"2\" fill=\"white\" stroke=\"rgba(26,26,46,0.25)\" stroke-width=\"1.5\"/><text x=\"7.5\" y=\"14\" text-anchor=\"middle\" fill=\"#45b7d1\" font-size=\"9\" font-weight=\"800\" font-family=\"Georgia,serif\">A</text><rect x=\"12\" y=\"7\" width=\"9\" height=\"13\" rx=\"2\" fill=\"white\" stroke=\"rgba(26,26,46,0.25)\" stroke-width=\"1.5\"/><text x=\"16.5\" y=\"17\" text-anchor=\"middle\" fill=\"#45b7d1\" font-size=\"9\" font-weight=\"800\" font-family=\"Georgia,serif\">K</text>",
+  "chainlink": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" fill=\"none\" stroke=\"white\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+  "circuits": "<circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"12\" cy=\"18\" r=\"2\"/><path d=\"M8 6h8M7 7l4 9M17 7l-4 9\" stroke=\"white\" stroke-width=\"2\" fill=\"none\"/>",
+  "colortoon": "<path d=\"M12 3.2c-4.9 0-8.8 3.9-8.8 8.8s3.9 8.8 8.8 8.8c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.1 0-.9.8-1.7 1.7-1.7h2c2.9 0 5.2-2.3 5.2-5.2 0-3.9-4.3-6.7-9.6-6.7z\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"7.4\" cy=\"12.4\" r=\"1.2\"/><circle cx=\"9.6\" cy=\"8.4\" r=\"1.2\"/><circle cx=\"14.2\" cy=\"7.6\" r=\"1.2\"/><circle cx=\"17.4\" cy=\"10.6\" r=\"1.2\"/>",
+  "connections": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"1.5\"/><circle cx=\"16\" cy=\"12\" r=\"1.5\"/><circle cx=\"10\" cy=\"16\" r=\"1.5\"/><path d=\"M9.5 8h5M16 13.5v2M10 14.5v-4\" stroke=\"white\" stroke-width=\"2\" fill=\"none\"/>",
+  "costcodle": "<path d=\"M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 .001 4A2 2 0 0 0 17 18zM3 4h2l3.6 7.59c.17.33.52.41.8.41H19a1 1 0 0 1 0 2H9.4a2 2 0 0 1-1.8-1.09L5.1 6H3a1 1 0 1 1 0-2zM7 8h12a1 1 0 1 1 0 2H7a1 1 0 1 1 0-2z\"/>",
+  "crossword": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M9 3v18M15 3v18M3 9h18M3 15h18\" stroke=\"white\" stroke-width=\"2\"/><rect x=\"9\" y=\"3\" width=\"6\" height=\"6\"/><rect x=\"3\" y=\"15\" width=\"6\" height=\"6\"/><rect x=\"15\" y=\"9\" width=\"6\" height=\"6\"/>",
+  "dailydozen": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M3 9h18\" stroke=\"white\" stroke-width=\"2\" fill=\"none\"/><text x=\"7\" y=\"19\" font-size=\"10\" font-weight=\"700\" fill=\"white\">12</text>",
+  "framed": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><rect x=\"3\" y=\"11\" width=\"18\" height=\"8\" rx=\"2\" ry=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M5 7l3 4M9 7l3 4M13 7l3 4M17 7l3 4\" stroke=\"white\" stroke-width=\"2\"/>",
+  "guessthegame": "<path d=\"M6 7h12a4 4 0 0 1 4 4v2a3 3 0 0 1-3 3h-2l-2-2h-6l-2 2H5a3 3 0 0 1-3-3v-2a4 4 0 0 1 4-4zM8 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8-1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z\"/>",
+  "heardle": "<path d=\"M4 13a8 8 0 0 1 16 0\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><rect x=\"4\" y=\"13\" width=\"4\" height=\"6\" rx=\"2\"/><rect x=\"16\" y=\"13\" width=\"4\" height=\"6\" rx=\"2\"/>",
+  "holdle": "<g transform=\"rotate(-32, 12, 24)\"><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1.5\" fill=\"rgba(255,255,255,0.6)\" stroke=\"rgba(26,26,46,0.2)\" stroke-width=\"1\"/></g><g transform=\"rotate(-16, 12, 24)\"><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1.5\" fill=\"rgba(255,255,255,0.78)\" stroke=\"rgba(26,26,46,0.2)\" stroke-width=\"1\"/></g><g transform=\"rotate(32, 12, 24)\"><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1.5\" fill=\"rgba(255,255,255,0.6)\" stroke=\"rgba(26,26,46,0.2)\" stroke-width=\"1\"/></g><g transform=\"rotate(16, 12, 24)\"><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1.5\" fill=\"rgba(255,255,255,0.78)\" stroke=\"rgba(26,26,46,0.2)\" stroke-width=\"1\"/></g><rect x=\"8\" y=\"5\" width=\"8\" height=\"12\" rx=\"1.5\" fill=\"white\" stroke=\"rgba(26,26,46,0.2)\" stroke-width=\"1\"/><text x=\"12\" y=\"13.5\" text-anchor=\"middle\" fill=\"#45b7d1\" font-size=\"9\" font-weight=\"800\" font-family=\"Georgia,serif\">&#9824;</text>",
+  "krillion": "<path d=\"M10.38 1h3.88v0.65h-3.88zM8.44 1.65h1.94v0.65h-1.94zM7.79 2.29h1.29v0.65h-1.29zM7.15 2.94h0.65v0.65h-0.65zM6.5 3.59h0.65v0.65h-0.65zM5.85 4.24h0.65v0.65h-0.65zM11.03 4.24h5.82v0.65h-5.82zM5.85 4.88h0.65v0.65h-0.65zM9.09 4.88h1.94v0.65h-1.94zM5.21 5.53h0.65v0.65h-0.65zM7.79 5.53h1.29v0.65h-1.29zM5.21 6.18h0.65v0.65h-0.65zM7.15 6.18h1.29v0.65h-1.29zM5.21 6.82h0.65v0.65h-0.65zM7.15 6.82h0.65v0.65h-0.65zM5.21 7.47h0.65v0.65h-0.65zM6.5 7.47h0.65v0.65h-0.65zM5.21 8.12h0.65v0.65h-0.65zM6.5 8.12h0.65v0.65h-0.65zM5.21 8.76h0.65v0.65h-0.65zM6.5 8.76h0.65v0.65h-0.65zM10.38 8.76h4.53v0.65h-4.53zM5.21 9.41h11v0.65h-11zM5.85 10.06h12.29v0.65h-12.29zM3.91 10.71h1.29v0.65h-1.29zM5.85 10.71h2.59v0.65h-2.59zM10.38 10.71h8.41v0.65h-8.41zM4.56 11.35h3.88v0.65h-3.88zM10.38 11.35h8.41v0.65h-8.41zM5.85 12h2.59v0.65h-2.59zM10.38 12h8.41v0.65h-8.41zM6.5 12.65h12.94v0.65h-12.94zM8.44 13.29h11.65v0.65h-11.65zM9.74 13.94h10.35v0.65h-10.35zM9.74 14.59h10.35v0.65h-10.35zM7.79 15.24h1.94v0.65h-1.94zM11.03 15.24h9.06v0.65h-9.06zM10.38 15.88h1.29v0.65h-1.29zM12.32 15.88h0.65v0.65h-0.65zM13.62 15.88h6.47v0.65h-6.47zM6.5 16.53h0.65v0.65h-0.65zM10.38 16.53h0.65v0.65h-0.65zM11.68 16.53h2.59v0.65h-2.59zM14.91 16.53h5.18v0.65h-5.18zM5.85 17.18h2.59v0.65h-2.59zM10.38 17.18h0.65v0.65h-0.65zM11.68 17.18h0.65v0.65h-0.65zM12.97 17.18h0.65v0.65h-0.65zM14.91 17.18h4.53v0.65h-4.53zM5.85 17.82h3.24v0.65h-3.24zM14.91 17.82h5.18v0.65h-5.18zM6.5 18.47h2.59v0.65h-2.59zM14.91 18.47h4.53v0.65h-4.53zM7.15 19.12h2.59v0.65h-2.59zM14.26 19.12h5.18v0.65h-5.18zM6.5 19.76h3.88v0.65h-3.88zM12.97 19.76h5.82v0.65h-5.82zM6.5 20.41h11v0.65h-11zM7.15 21.06h9.71v0.65h-9.71zM8.44 21.71h7.76v0.65h-7.76zM11.03 22.35h4.53v0.65h-4.53z\"/>",
+  "liarsdice": "<path d=\"M1.4 7Q1.4 5.4 3 5.4L17.2 5.4Q18.8 5.4 18.8 7L18.8 21.2Q18.8 22.8 17.2 22.8L3 22.8Q1.4 22.8 1.4 21.2Z\" fill=\"none\" stroke=\"white\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M3 5.4Q1.4 5.4 2.53 4.27L4.47 2.33Q5.6 1.2 7.2 1.2L21.4 1.2Q23 1.2 21.87 2.33L19.93 4.27Q18.8 5.4 17.2 5.4Z\" fill=\"none\" stroke=\"white\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M18.8 7Q18.8 5.4 19.93 4.27L21.87 2.33Q23 1.2 23 2.8L23 17Q23 18.6 21.87 19.73L19.93 21.67Q18.8 22.8 18.8 21.2Z\" fill=\"none\" stroke=\"white\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"10.1\" y=\"16.5\" text-anchor=\"middle\" fill=\"white\" font-size=\"5.9\" font-weight=\"800\" textLength=\"14.2\" lengthAdjust=\"spacingAndGlyphs\">LIAR!</text><ellipse cx=\"8.4\" cy=\"4\" rx=\"1.1\" ry=\".65\" fill=\"white\"/><ellipse cx=\"16\" cy=\"2.6\" rx=\"1.1\" ry=\".65\" fill=\"white\"/><ellipse cx=\"20.9\" cy=\"7\" rx=\".65\" ry=\"1.1\" fill=\"white\"/><ellipse cx=\"20.9\" cy=\"12\" rx=\".65\" ry=\"1.1\" fill=\"white\"/><ellipse cx=\"20.9\" cy=\"17\" rx=\".65\" ry=\"1.1\" fill=\"white\"/>",
+  "magnitudle": "<rect x=\"2\" y=\"8\" width=\"20\" height=\"8\" rx=\"1\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M7 8v3M12 8v4M17 8v3\" stroke=\"white\" stroke-width=\"2\" fill=\"none\"/>",
+  "minecraftle": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><path d=\"M9 3v18M15 3v18M3 9h18M3 15h18\" stroke=\"white\" stroke-width=\"2\"/>",
+  "netzero": "<g transform=\"rotate(-12, 12, 14)\"><rect x=\"3.5\" y=\"5\" width=\"9\" height=\"13\" rx=\"1.5\" fill=\"white\" stroke=\"rgba(26,26,46,0.25)\" stroke-width=\"1.2\"/><text x=\"8\" y=\"13.6\" text-anchor=\"middle\" fill=\"#16a34a\" font-size=\"7\" font-weight=\"800\" font-family=\"Georgia,serif\">+</text></g><g transform=\"rotate(12, 12, 14)\"><rect x=\"11.5\" y=\"5\" width=\"9\" height=\"13\" rx=\"1.5\" fill=\"white\" stroke=\"rgba(26,26,46,0.25)\" stroke-width=\"1.2\"/><text x=\"16\" y=\"13.2\" text-anchor=\"middle\" fill=\"#c0392b\" font-size=\"8\" font-weight=\"800\" font-family=\"Georgia,serif\">−</text></g>",
+  "pips": "<rect x=\"6\" y=\"4\" width=\"12\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><line x1=\"6\" y1=\"12\" x2=\"18\" y2=\"12\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"8\" r=\"1.2\"/><circle cx=\"9\" cy=\"16\" r=\"1.2\"/><circle cx=\"15\" cy=\"16\" r=\"1.2\"/>",
+  "raddle": "<path d=\"M8 3v18M16 3v18M8 7h8M8 11h8M8 15h8\" stroke=\"white\" stroke-width=\"2\" fill=\"none\"/>",
+  "roulettedle": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"8\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"22\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"2\" y1=\"12\" x2=\"8\" y2=\"12\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"16\" y1=\"12\" x2=\"22\" y2=\"12\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"4.9\" y1=\"4.9\" x2=\"9.2\" y2=\"9.2\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"14.8\" y1=\"14.8\" x2=\"19.1\" y2=\"19.1\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"19.1\" y1=\"4.9\" x2=\"14.8\" y2=\"9.2\" stroke=\"white\" stroke-width=\"1.5\"/><line x1=\"9.2\" y1=\"14.8\" x2=\"4.9\" y2=\"19.1\" stroke=\"white\" stroke-width=\"1.5\"/>",
+  "shutthebox": "<rect x=\"2.2\" y=\"2.8\" width=\"6.2\" height=\"8.6\" rx=\"1.5\" fill=\"none\" stroke=\"white\" stroke-width=\"1.7\"/><text x=\"5.3\" y=\"9.6\" text-anchor=\"middle\" fill=\"white\" font-size=\"6.8\" font-weight=\"800\">1</text><rect x=\"8.9\" y=\"2.8\" width=\"6.2\" height=\"8.6\" rx=\"1.5\" fill=\"none\" stroke=\"white\" stroke-width=\"1.7\"/><text x=\"12\" y=\"9.6\" text-anchor=\"middle\" fill=\"white\" font-size=\"6.8\" font-weight=\"800\">2</text><rect x=\"15.6\" y=\"2.8\" width=\"6.2\" height=\"8.6\" rx=\"1.5\" fill=\"none\" stroke=\"white\" stroke-width=\"1.7\"/><text x=\"18.7\" y=\"9.6\" text-anchor=\"middle\" fill=\"white\" font-size=\"6.8\" font-weight=\"800\">3</text><rect x=\"7.8\" y=\"13.6\" width=\"8.4\" height=\"8.4\" rx=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"1.8\"/><circle cx=\"10.3\" cy=\"16.1\" r=\".9\" fill=\"white\"/><circle cx=\"12\" cy=\"17.8\" r=\".9\" fill=\"white\"/><circle cx=\"13.7\" cy=\"19.5\" r=\".9\" fill=\"white\"/>",
+  "songless": "<path d=\"M9 5.5 19 3v12.2a3 3 0 1 1-2-2.83V7.6l-6 1.5v8.1a3 3 0 1 1-2-2.83z\"/>",
+  "spelldle": "<path d=\"M12 2L5 18h14L12 2z\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M3 18.5c0 1.5 4 2.5 9 2.5s9-1 9-2.5H3z\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><line x1=\"12\" y1=\"5.7\" x2=\"12\" y2=\"7.3\" stroke=\"white\" stroke-width=\"0.85\" stroke-linecap=\"round\"/><line x1=\"11.2\" y1=\"6.5\" x2=\"12.8\" y2=\"6.5\" stroke=\"white\" stroke-width=\"0.85\" stroke-linecap=\"round\"/><line x1=\"10.5\" y1=\"9.8\" x2=\"10.5\" y2=\"12.2\" stroke=\"white\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"9.3\" y1=\"11\" x2=\"11.7\" y2=\"11\" stroke=\"white\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><line x1=\"13.5\" y1=\"13.6\" x2=\"13.5\" y2=\"15.4\" stroke=\"white\" stroke-width=\"0.9\" stroke-linecap=\"round\"/><line x1=\"12.6\" y1=\"14.5\" x2=\"14.4\" y2=\"14.5\" stroke=\"white\" stroke-width=\"0.9\" stroke-linecap=\"round\"/>",
+  "spotle": "<rect x=\"3\" y=\"16\" width=\"2\" height=\"4\"/><rect x=\"6\" y=\"10\" width=\"2\" height=\"10\"/><rect x=\"9\" y=\"12\" width=\"2\" height=\"8\"/><rect x=\"12\" y=\"6\" width=\"2\" height=\"14\"/><rect x=\"15\" y=\"14\" width=\"2\" height=\"6\"/><rect x=\"18\" y=\"8\" width=\"2\" height=\"12\"/>",
+  "themedle": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"2\" ry=\"2\" fill=\"none\" stroke=\"white\" stroke-width=\"2\"/><line x1=\"8\" y1=\"3\" x2=\"12\" y2=\"7\" stroke=\"white\" stroke-width=\"2\"/><line x1=\"16\" y1=\"3\" x2=\"12\" y2=\"7\" stroke=\"white\" stroke-width=\"2\"/>",
+  "tsheardle": "<text x=\"4\" y=\"17\" font-size=\"12\" font-weight=\"700\" fill=\"white\">TS</text>",
+  "wordle": "<rect x=\"1.5\" y=\"9\" width=\"3.5\" height=\"6\" rx=\"1\"/><rect x=\"6\" y=\"9\" width=\"3.5\" height=\"6\" rx=\"1\"/><rect x=\"10.5\" y=\"9\" width=\"3.5\" height=\"6\" rx=\"1\"/><rect x=\"15\" y=\"9\" width=\"3.5\" height=\"6\" rx=\"1\"/><rect x=\"19.5\" y=\"9\" width=\"3.5\" height=\"6\" rx=\"1\"/>",
+  "yachtdle": "<path d=\"M11.2 1.4 L11.2 10 L5.4 10 Z\" fill=\"white\"/><path d=\"M12.8 3.8 L12.8 10 L18.3 10 Z\" fill=\"white\" opacity=\".6\"/><path fill=\"white\" fill-rule=\"evenodd\" d=\"M5.3 11.4H9.6A1.9 1.9 0 0 1 11.5 13.3V17.6A1.9 1.9 0 0 1 9.6 19.5H5.3A1.9 1.9 0 0 1 3.4 17.6V13.3A1.9 1.9 0 0 1 5.3 11.4ZM5.05 13.9a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM8.15 17a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0Z\"/><path fill=\"white\" fill-rule=\"evenodd\" d=\"M14.4 11.4H18.7A1.9 1.9 0 0 1 20.6 13.3V17.6A1.9 1.9 0 0 1 18.7 19.5H14.4A1.9 1.9 0 0 1 12.5 17.6V13.3A1.9 1.9 0 0 1 14.4 11.4ZM14.15 13.9a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM15.7 15.45a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM17.25 17a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0Z\"/><path d=\"M1.8 21.5 q2.4 -1.6 4.8 0 t4.8 0 t4.8 0 t4.8 0\" fill=\"none\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>"
+ }
+}
