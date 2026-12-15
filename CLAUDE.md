@@ -51,7 +51,7 @@ Notes:
 - **Logo**: "DailyJamm" in Syne, plain `--dj-ink`. No gradient.
 - **Game pages are restyled through `/assets/js/tw-config.js`**, loaded synchronously right after the Tailwind CDN tag. It redefines the six colour families the games use (gray, green, emerald, purple, yellow, red) onto the palette, so `bg-gray-800` everywhere becomes `--dj-panel-2` without touching a class. A new game page must load it.
 - **Theme color meta**: `#0a0a0b`.
-- **Album art**: `/assets/img/covers/<game-id>.svg`, one per original, flat illustrated style on a coloured square. Games on other sites never get art - they get a generic **record sleeve** (coloured square, first letter, a record peeking out) so nothing looks like it is ours.
+- **Game art is GENERATED, coloured by genre family**: `python3 -I tools/build.py` writes `/assets/img/covers/<game-id>.svg` for all 30 games from `tools/art.json` - a flat tile in the family colour with the game's icon (the icons from the v3 site, recoloured). Seven families: Music `#ff5e9a`, Words `#2f6bff`, Cards & casino `#2ec4b6`, Dice `#ffc93c`, Trivia `#c9a8ff`, Logic & numbers `#ff7a2e` (Logic, Prices, Sizes), Screen `#f2ead8` (Movies, Video games, Colors, Crafting); `genres` in art.json maps each catalog genre to one, and the build fails on an unmapped genre. **Ours are album covers** (concentric rings), **other sites' are record sleeves** (a record sliding out the right edge, `.dj-cover.is-sleeve`), so a game on someone else's site never looks like ours. Never hand-edit a cover - change art.json and rebuild. Custom links keep the CSS sleeve (`--sleeve-1..7`) with their chosen icon. Seven hues cannot all separate under colour blindness; the icon and the genre text beside every tile carry identity, so colour is never the only cue.
 
 ## Writing Style
 - **No em dashes**: Never use em dashes (—) in any public-facing text (game pages, release notes, about, privacy, terms, etc.). Use a regular hyphen with spaces around it (` - `) instead.
@@ -255,7 +255,7 @@ Add the game to `originals` in `/assets/js/catalog.js` - release order, so new g
 
 The body of `catalog.js` is **strict JSON** (double quotes, no trailing commas) because `tools/build.py` parses it. Then:
 
-- add `/assets/img/covers/<game-slug>.svg` in the same flat style as the others (no scripts, no external refs)
+- add its 24x24 icon to `icons` in `/tools/art.json` (and its genre to `genres` if new); the build writes its cover
 - move `"isNew": true` off the previous newest game
 - run `python3 -I tools/build.py` so every page's drawer lists it
 - add it to `RULES` in `/assets/js/today.js` (see "Today's status" below) or it will always read "Not played yet"
@@ -377,10 +377,11 @@ all three cover every game automatically and will notice a missing one.
    { "id": "<game-id>", "name": "Game Name", "genre": "Words", "site": "example.com",
      "url": "https://example.com/", "desc": "Short description" }
    ```
-2. Run `python3 -I tools/build.py` - that puts it in the drawer on every page.
-3. Run `node tests/curated.mjs`.
+2. Add its 24x24 icon to `icons` in `/tools/art.json` (and its genre to `genres` if the genre is new).
+3. Run `python3 -I tools/build.py` - that writes its sleeve art and puts it in the drawer on every page.
+4. Run `node tests/curated.mjs`.
 
-That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all come from the catalog. No art - games on other sites get a generic sleeve on purpose.
+That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all come from the catalog.
 
 ## File Structure Reference
 ```
@@ -389,11 +390,11 @@ That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all
 ├── 404.html                      # Not-found page (no account.js, no drawer)
 ├── sitemap.xml / robots.txt / CNAME
 ├── server.py                     # Local dev server (port 8080, no-cache; single-threaded)
-├── tools/build.py               # Generates the drawer on every page from catalog.js (never deployed)
+├── tools/build.py + art.json     # Generates the drawer, home rows and every game's art (never deployed)
 ├── assets/
 │   ├── css/styles.css            # Tokens, shell (header/drawer/sidebar), home, favorites, every game
 │   ├── fonts/                    # Syne + DM Sans, self-hosted variable woff2
-│   ├── img/covers/<id>.svg       # Album art for each original, plus todays-mix.svg
+│   ├── img/covers/<id>.svg       # Generated art for all 30 games, plus todays-mix.svg
 │   ├── js/
 │   │   ├── catalog.js            # THE list of games (originals + linked). Strict JSON body.
 │   │   ├── tw-config.js          # Tailwind palette for game pages (load right after the CDN tag)

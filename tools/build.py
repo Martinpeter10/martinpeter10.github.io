@@ -133,15 +133,75 @@ def side_a(cat):
 def side_b(cat):
     rows = []
     for i, g in enumerate(cat['linked']):
-        n = (i % 7) + 1
         rows.append(
             f'<li class="row"><a class="row-link" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer" data-linked="{g["id"]}">'
-            f'<span class="dj-sleeve dj-s-48" aria-hidden="true" style="--sleeve-bg: var(--sleeve-{n}); --sleeve-ink: var(--sleeve-{n}-ink);">'
-            f'<span>{e(g["name"][0].upper())}</span></span>'
+            f'<span class="dj-cover is-sleeve dj-s-48"><img src="/assets/img/covers/{g["id"]}.svg" alt="" width="48" height="48" loading="lazy"></span>'
             f'<span class="row-text"><span class="row-title">{e(g["name"])}<span class="sr-only"> (opens {e(g["site"])} in a new tab)</span></span>'
             f'<span class="row-meta">{e(g["genre"])} &middot; {e(g["site"])} {OUT}</span></span></a>'
             f'{heart(g["id"], g["name"])}</li>')
     return '\n'.join('        ' + r for r in rows)
+
+
+# ── game art ──────────────────────────────────────────────────────────────
+# Every game gets a flat tile in its genre family's colour with its icon, from
+# tools/art.json. Ours are album covers (concentric rings); other sites' are
+# record sleeves (a record sliding out), so the two never look alike. Written
+# to /assets/img/covers/<id>.svg - static files, so every <img> and DJFav.art()
+# picks them up and the browser caches them.
+ART = json.loads((ROOT / 'tools/art.json').read_text())
+COVERS = ROOT / 'assets/img/covers'
+
+
+def family(g):
+    fid = ART['genres'].get(g['genre'])
+    if not fid:
+        sys.exit(f'tools/art.json: no colour family for genre {g["genre"]!r} ({g["id"]})')
+    return ART['families'][fid]
+
+
+def tint(hexc, amt):
+    """Mix a colour toward white by amt (0-1). Flat, never a gradient."""
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    return '#' + ''.join(f'{round(c + (255 - c) * amt):02x}' for c in (r, g, b))
+
+
+def icon(gid, bg, ink):
+    s = ART['icons'].get(gid)
+    if s is None:
+        sys.exit(f'tools/art.json: no icon for {gid}')
+    s = re.sub(r'(fill|stroke)="rgba\(255,255,255,([\d.]+)\)"', lambda m: f'{m[1]}="{ink}" {m[1]}-opacity="{m[2]}"', s)
+    s = re.sub(r'stroke="rgba\([^"]*\)"', f'stroke="{bg}"', s)
+    s = s.replace('"white"', f'"{ink}"')
+    for accent in ('#45b7d1', '#16a34a', '#c0392b'):
+        s = s.replace(f'"{accent}"', f'"{bg}"')
+    return s
+
+
+def art_svg(g, ours):
+    f = family(g)
+    bg, ink = f['bg'], f['ink']
+    head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">'
+            f'<rect width="100" height="100" fill="{bg}"/>')
+    font = 'font-family="Arial,Helvetica,sans-serif"'
+    if ours:
+        t = tint(bg, .22)
+        body = (f'<circle cx="50" cy="50" r="47" fill="{t}"/><circle cx="50" cy="50" r="35" fill="{bg}"/>'
+                f'<circle cx="50" cy="50" r="23" fill="{t}"/>'
+                f'<g transform="translate(19 19) scale(2.5833)" fill="{ink}" {font}>{icon(g["id"], bg, ink)}</g>')
+    else:
+        body = ('<circle cx="100" cy="50" r="34" fill="#0a0a0b"/>'
+                '<circle cx="100" cy="50" r="27" fill="none" stroke="#2a2a30" stroke-width="1.2"/>'
+                '<circle cx="100" cy="50" r="20" fill="none" stroke="#2a2a30" stroke-width="1.2"/>'
+                f'<circle cx="100" cy="50" r="10" fill="{bg}"/><circle cx="100" cy="50" r="2" fill="#0a0a0b"/>'
+                f'<g transform="translate(7 24) scale(2.1667)" fill="{ink}" {font}>{icon(g["id"], bg, ink)}</g>')
+    return head + body + '</svg>\n'
+
+
+def art_files(cat):
+    for g in cat['originals']:
+        yield COVERS / f'{g["id"]}.svg', art_svg(g, True)
+    for g in cat['linked']:
+        yield COVERS / f'{g["id"]}.svg', art_svg(g, False)
 
 
 def pages():
@@ -165,6 +225,11 @@ def main():
     stale = []
     nav = re.compile(r'<nav id="drawer".*?</nav>(?:\n  <script src="/assets/js/catalog\.js\?v=[^"]*"></script>\n  <script src="/assets/js/favorites\.js\?v=[^"]*"></script>)?', re.S)
     head_dup = re.compile(r'\n\s*<script src="/assets/js/(?:catalog|favorites)\.js\?v=[^"]*" defer></script>')
+    for path, body in art_files(cat):
+        if not path.exists() or path.read_text() != body:
+            stale.append(str(path.relative_to(ROOT)))
+            if not check:
+                path.write_text(body)
     for path, url in pages():
         src = path.read_text()
         out = src
@@ -188,7 +253,7 @@ def main():
             sys.exit(1)
         print('generated markup up to date on every page')
     else:
-        print('rewrote', len(stale), 'pages')
+        print('rewrote', len(stale), 'files')
 
 
 if __name__ == '__main__':

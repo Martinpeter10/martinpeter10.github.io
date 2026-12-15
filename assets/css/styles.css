@@ -157,6 +157,7 @@ html.overflow-hidden,html.overflow-hidden body{overflow:hidden}
 /* ── Covers and record sleeves (sidebar, home page, favorites) ── */
 .dj-cover{display:block;flex:none;border-radius:10px;overflow:hidden;background:var(--dj-panel-2)}
 .dj-cover img{display:block;width:100%;height:100%}
+.dj-cover.is-sleeve{border-radius:6px}
 .dj-sleeve{position:relative;display:block;flex:none;overflow:hidden;border-radius:6px;background:var(--sleeve-bg,var(--sleeve-1))}
 .dj-sleeve::before{content:'';position:absolute;right:-30%;top:14%;width:72%;height:72%;border-radius:50%;background:var(--dj-bg)}
 .dj-sleeve::after{content:'';position:absolute;right:-4%;top:40%;width:20%;height:20%;border-radius:50%;background:var(--sleeve-bg,var(--sleeve-1))}
