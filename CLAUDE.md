@@ -49,6 +49,7 @@ Notes:
 - **Logo**: "DailyJamm" text with cyan→green gradient, extra-bold
 - **Font**: Segoe UI / Tahoma / Geneva / Verdana / sans-serif
 - **Style**: Dark mode only, rounded corners (8-16px), gradient accents, subtle box shadows
+- **Favicon**: round headphones "dj" logo, green #2ECC71 on #0B1A22 with a green ring. Source: /assets/img/favicon.svg. Every page carries the four icon/manifest links (see the head template); `/site.webmanifest` points at the app icons.
 - **Theme color meta**: `#1a1a2e` (matches background, prevents iOS toolbar color mismatch)
 
 ## Writing Style
@@ -80,7 +81,10 @@ Every game page MUST include all of these in the `<head>`:
 <meta name="description" content="Play Game Name on DailyJamm - [game description].">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dailyjamm.com/<game-slug>/">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="icon" href="/assets/img/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/assets/css/styles.css">
 
 <!-- Open Graph -->
@@ -456,7 +460,9 @@ gameid: { title: 'Game Name', url: 'https://example.com/', ext: true },
 │   │   └── spelldle-spells.json    # Spelldle spell data
 │   ├── audio/                    # Themedle theme song MP3s
 │   └── img/
-│       └── favicon.png           # Site favicon
+│       ├── favicon.svg / .ico / favicon-16,32,48.png   # Site favicon (svg is the source)
+│       ├── favicon.png           # 512px logo, also og:image
+│       └── apple-touch-icon.png, icon-192/512(-maskable).png   # Home screen / web app icons
 ├── themedle/index.html           # Game pages (also chainlink, blackjackdle,
 ├── ...                           #   spelldle, roulettedle, holdle, liarsdice, netzero,
 ├── ...                           #   shutthebox, yachtdle)
