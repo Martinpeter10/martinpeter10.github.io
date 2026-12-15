@@ -206,8 +206,9 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 - **Put your favorites in your order.** Drag the handle on any favorite to move it - on the home page or in the menu, they stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.
 - **Your favorites follow you.** Signed in, your favorites list is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.
 - **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there, with your favorites at the top and a note beside each of our games you have already played today.
+- **Your year in DailyJamm.** Signed in, the leaderboards page now opens with your own year: how many daily games you have played (ever, and in the last 12 months), days played, games per day, your longest and current streaks, days you finished all ten of ours, your most-played games - ours and the ones you play elsewhere, together - a month-by-month chart, your busiest weekday, your favorite category, and your best result on each of our games. It is visible only to you.
 - **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
-- Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you).
+- Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year review.
 
 ### v3.5.1 - 2026-11-09
 

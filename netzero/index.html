@@ -68,8 +68,6 @@
   }
   </script>
   <script src="/assets/js/menu.js?v=20261214a" defer></script>
-  <script src="/assets/js/catalog.js?v=20261214a" defer></script>
-  <script src="/assets/js/favorites.js?v=20261214a" defer></script>
   <script src="/assets/js/vendor/supabase.js?v=20261214a" defer></script>
   <script src="/assets/js/dj-config.js?v=20261214a" defer></script>
   <script src="/assets/js/account.js?v=20261214a" defer></script>
@@ -118,6 +116,8 @@
     <a class="menu-link" href="/">Home</a>
     <a class="menu-link" href="/leaderboards/">Leaderboards</a>
     </div>
+    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>
+    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>
     <div class="menu-sec" data-sec="originals">
       <div class="menu-title">DailyJamm originals</div>
     <a class="menu-link" href="/themedle/" data-game="themedle">Themedle</a>
@@ -162,6 +162,8 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
+  <script src="/assets/js/catalog.js?v=20261214a"></script>
+  <script src="/assets/js/favorites.js?v=20261214a"></script>
 
   <!-- Game area -->
   <div class="sb-wrap">

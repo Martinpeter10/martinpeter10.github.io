@@ -66,12 +66,20 @@ reorder, remove; adding a custom link (a `javascript:` one is refused, and a
 name with markup is shown as text); the mobile drawer's Escape / backdrop /
 focus handling.
 
+## yearreview.mjs - "Your year in DailyJamm"
+
+Seeds a small known year for the autotest account (our games as `scores`,
+other sites as `linked_marks`, one play 400 days ago that must count only in
+the lifetime line) and checks the leaderboards page states it exactly:
+totals, streaks, most-played order, a highlight, 12 month bars. Also hidden
+signed out, and no sideways scroll on a phone. Needs `SB_TOKEN`.
+
 ## curated.mjs - the catalog and every drawer agree
 
 No browser. `assets/js/catalog.js` is the one list of games; this checks its
 shape (strict JSON, unique slugs, covers exist, alphabetical linked games,
 release-ordered originals) and that every page's generated drawer still
-matches it - i.e. nobody hand-edited a page or forgot `tools/drawer.py`.
+matches it - i.e. nobody hand-edited a page or forgot `tools/build.py`.
 
 ## games.mjs - plays each game, several ways
 

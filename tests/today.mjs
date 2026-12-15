@@ -217,9 +217,13 @@ if (process.argv.includes('--signed-in')) {
 
     // This browser has its own signed-out favorites and a Wordle mark.
     const localDay = new Date().toLocaleDateString('en-CA');
+    // ...and it played Shut the Box today while signed out.
+    const puzzleDay = new Intl.DateTimeFormat('en-CA', { timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+    const ownStb = JSON.stringify({ date: puzzleDay, open: [], rollIndex: 6, phase: 'done', outcome: { left: 0 } });
     const { ctx, p, errors } = await signedInPage({
       dj_favorites: JSON.stringify([{ type:'site', id:'wordle' }]),
       dj_linked_played: JSON.stringify({ day: localDay, ids:['wordle'] }),
+      stb_today: ownStb,
     });
     check('signed in: source is the server', await p.evaluate(() => DJToday.mode()) === 'server');
     check('played on another device -> played', await statusOf(p, 'chainlink') === 'complete');
@@ -248,6 +252,11 @@ if (process.argv.includes('--signed-in')) {
 
     // Sign-out hands back what this browser had before signing in.
     const back = await p.evaluate(() => { DJStore.clearLocal(); return localStorage.getItem('dj_favorites'); });
+    // The reported bug: sign in on the HOME page (no game page ever adopted
+    // anything), sign out - and the day played signed out was erased.
+    const stbBack = await p.evaluate(() => localStorage.getItem('stb_today'));
+    check('sign-out gives back a game played signed out, even when signing in on the home page', stbBack === ownStb, stbBack);
+    check('...so it reads played again (as the page reloaded after sign-out sees it)', await p.evaluate(() => DJToday.debug().games.shutthebox.local) === 'complete');
     check('sign-out restores this browser\'s own favorites', back === JSON.stringify([{ type:'site', id:'wordle' }]), back);
     check('no page errors signed in', errors.length === 0, errors.join(' | '));
     await ctx.close();

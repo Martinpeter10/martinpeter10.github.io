@@ -1,0 +1,109 @@
+// "Your year in DailyJamm" on the leaderboards page.
+//
+//   node yearreview.mjs                       # needs SB_TOKEN; dev by default
+//   node yearreview.mjs --base http://localhost:8080
+//
+// Seeds a small, KNOWN year for the autotest account - scores rows for our
+// games and linked_marks for other sites - then checks the page states it
+// exactly: totals, streaks, most-played order, a highlight, and the month
+// bucket. Also: hidden signed out, no sideways scroll on a phone. Touches
+// only the autotest account and removes what it adds.
+
+import { chromium } from 'playwright';
+import { mintSession } from './session.mjs';
+import { sql, SCHEMA } from './lib.mjs';
+const argOf = (n, d) => { const i = process.argv.indexOf('--' + n); return i === -1 ? d : process.argv[i + 1]; };
+const BASE = argOf('base', 'https://dev.dailyjamm.com');
+
+let pass = 0, fail = 0;
+const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
+  else { fail++; console.log(`  FAIL ${l}${d ? ' :: ' + d : ''}`); } };
+
+const S = await mintSession();
+const U = S.userId;
+const clean = () => sql(`delete from ${SCHEMA}.scores where user_id='${U}' and detail->>'seed'='yr';
+                         delete from ${SCHEMA}.linked_marks where user_id='${U}';`);
+console.log(`\nyear review  ${BASE}  as ${S.email}\n`);
+
+await clean();
+// Days 1-3 ago: Themedle each day (3 plays), a perfect Chain Link 1 day ago,
+// Wordle marked 1 and 2 days ago. 6 plays over 3 consecutive days ending
+// yesterday. Plus one Themedle 400 days ago: lifetime only, outside the 12 months.
+const T = `${SCHEMA}.dj_today()`;
+await sql(`insert into ${SCHEMA}.scores (user_id, game, day, score, detail) values
+  ('${U}','themedle', ${T} - 1, 2, '{"seed":"yr"}'),
+  ('${U}','themedle', ${T} - 2, 4, '{"seed":"yr"}'),
+  ('${U}','themedle', ${T} - 3, 1, '{"seed":"yr"}'),
+  ('${U}','themedle', ${T} - 400, 6, '{"seed":"yr"}'),
+  ('${U}','chainlink', ${T} - 1, 20, '{"seed":"yr"}')
+  on conflict do nothing;
+  insert into ${SCHEMA}.linked_marks (user_id, day, game) values
+  ('${U}', ${T} - 1, 'wordle'), ('${U}', ${T} - 2, 'wordle') on conflict do nothing;`);
+
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+async function open(width, signedIn) {
+  const ctx = await b.newContext({ viewport: { width, height: 900 } });
+  await ctx.addInitScript(([k, v]) => {
+    if (sessionStorage.getItem('x')) return;
+    localStorage.clear();
+    ['dj_cookie_ok', 'dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((x) => localStorage.setItem(x, '1'));
+    localStorage.setItem('dj_seen_release', '99.0.0');
+    if (k) localStorage.setItem(k, v);
+    sessionStorage.setItem('x', '1');
+  }, signedIn ? [S.key, S.value] : [null, null]);
+  const p = await ctx.newPage();
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(BASE + '/leaderboards/', { waitUntil: 'networkidle', timeout: 30000 });
+  await p.waitForTimeout(2500);
+  return { ctx, p, errors };
+}
+
+try {
+  {
+    const { ctx, p, errors } = await open(1440, true);
+    const r = await p.evaluate(() => {
+      const root = document.getElementById('lb-year');
+      const tiles = {};
+      root.querySelectorAll('.yr-tile').forEach((t) => { tiles[t.querySelector('.yr-tile-l').textContent] = t.querySelector('.yr-tile-v').textContent; });
+      return {
+        hidden: root.hidden,
+        life: root.querySelector('.yr-life')?.textContent,
+        tiles,
+        most: [...root.querySelectorAll('.yr-most-row')].map((li) => li.querySelector('.yr-most-name').textContent + '=' + li.querySelector('.yr-count').textContent),
+        chain: [...root.querySelectorAll('.yr-hl-card')].find((c) => /Chain Link/.test(c.textContent))?.textContent,
+        months: root.querySelectorAll('.yr-months .yr-col').length,
+      };
+    });
+    check('signed in: the review is shown', r.hidden === false);
+    check('lifetime counts every game ever recorded', /^7 daily games played since /.test(r.life || ''), r.life);
+    check('12 months: games played', r.tiles['Games played'] === '6', JSON.stringify(r.tiles));
+    check('12 months: days played', r.tiles['Days played'] === '3', r.tiles['Days played']);
+    check('games per day played', r.tiles['Games per day'] === '2', r.tiles['Games per day']);
+    check('longest streak', r.tiles['Longest streak'] === '3', r.tiles['Longest streak']);
+    check('a run that reached yesterday is still current', r.tiles['Current streak'] === '3', r.tiles['Current streak']);
+    check('most played, ours and other sites together, in order',
+      JSON.stringify(r.most) === JSON.stringify(['Themedle=3 games', 'Wordle=2 games', 'Chain Link=1 game']), JSON.stringify(r.most));
+    check('a highlight uses the game\'s own terms', /20 \/ 20/.test(r.chain || '') && /Perfect games\s*1/.test(r.chain || ''), r.chain);
+    check('exactly 12 month bars', r.months === 12, String(r.months));
+    check('no page errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await open(375, true);
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check('phone: no sideways scroll', over <= 1, `${over}px`);
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await open(1440, false);
+    check('signed out: no review (the sign-in bar is the page)', await p.evaluate(() => document.getElementById('lb-year').hidden));
+    await ctx.close();
+  }
+} finally {
+  await clean();
+  await b.close();
+}
+
+console.log(`\n${pass} passed, ${fail} failed\n`);
+process.exit(fail ? 1 : 0);

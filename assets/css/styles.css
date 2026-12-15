@@ -76,7 +76,11 @@ body{margin:0}
 html{background:var(--dj-bg)}
 body.bg-gray-900{background:var(--dj-surface)}
 body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-h1,h2,.dj-display{font-family:var(--dj-font-display)}
+/* Syne is a WIDE display face. It is used only where the design puts it -
+   the logo, the home hero and the disc headings and badges (each names it
+   explicitly). Every other heading - game titles, "Game Over", stats and
+   modal headings - is DM Sans, where Syne read as stretched. */
+.dj-display{font-family:var(--dj-font-display)}
 :focus-visible{outline:2px solid var(--dj-brand);outline-offset:2px}
 
 /* ── Site-wide fixed header (the mobile top bar; on desktop, the strip
@@ -99,7 +103,11 @@ h1,h2,.dj-display{font-family:var(--dj-font-display)}
 .hamburger-line{width:100%;height:2px;background:var(--dj-ink);border-radius:2px}
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:1002}
 .backdrop.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);transform:translateX(-102%);background:var(--dj-panel);transition:transform .22s ease;z-index:1003;padding:18px 14px 28px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;font-family:var(--dj-font-body)}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);transform:translateX(-102%);background:var(--dj-panel);transition:transform .22s ease;z-index:1003;padding:18px 14px 28px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;font-family:var(--dj-font-body);line-height:1.5}
+/* line-height is set here, not inherited: Tailwind pages inherit 1.5 and the
+   home page does not, which put the sidebar 8px higher on home than anywhere
+   else - it visibly hopped when moving between pages. */
+.drawer-head{min-height:36px}
 .drawer.open{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.5)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
 .drawer-logo{font-family:var(--dj-font-display);font-weight:700;font-size:1.45rem;color:var(--dj-ink);text-decoration:none;letter-spacing:-.01em}
@@ -132,7 +140,11 @@ html.overflow-hidden,html.overflow-hidden body{overflow:hidden}
   .drawer{top:8px;left:8px;bottom:8px;width:290px;transform:none;transition:none;border-radius:var(--dj-radius);padding:22px 14px 22px;z-index:999;box-shadow:none}
   .drawer.open{box-shadow:none}
   .backdrop,.hamburger,.drawer-close{display:none!important}
-  .site-header{top:8px;left:var(--dj-side);right:8px;width:auto;height:56px;background:var(--dj-panel);border-bottom-color:var(--dj-line);border-radius:var(--dj-radius) var(--dj-radius) 0 0;padding:0 24px;justify-content:flex-end}
+  /* Scrolls away with the page. Pinned, it left an empty band with three
+     icons floating over the content on every page that scrolls. Game
+     boards are fixed and never scroll, so their header (stats, help) stays
+     put anyway. */
+  .site-header{position:absolute;top:8px;left:var(--dj-side);right:8px;width:auto;height:56px;background:var(--dj-panel);border-bottom-color:var(--dj-line);border-radius:var(--dj-radius) var(--dj-radius) 0 0;padding:0 24px;justify-content:flex-end}
   /* The sidebar carries the logo; a second one in the top strip is noise. */
   .site-header .site-brand{display:none}
   /* Every game board that is pinned under the header. */
@@ -2373,9 +2385,13 @@ input[type=range].slider::-moz-range-thumb {
 /* ── Favorites (favorites.js, every page) ──────────────────────────────── */
 /* Sidebar / drawer list */
 .fav-sec .fav-count{font-variant-numeric:tabular-nums}
-.fav-empty{margin:0;padding:2px 12px 4px;font-size:.82rem;line-height:1.45;color:var(--dj-muted)}
+/* Every part of this section has a FIXED height, because tools/build.py
+   reserves the section's height before first paint from the saved count:
+   n=0 -> 118px, otherwise 74 + 50n. Change a height here, change it there. */
+.fav-sec .menu-title{height:26px;padding-bottom:6px;align-items:flex-end}
+.fav-empty{margin:0;height:40px;overflow:hidden;padding:2px 12px 0;font-size:.82rem;line-height:1.4;color:var(--dj-muted)}
 .fav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.fav-row{display:flex;align-items:center;gap:2px;border-radius:10px;background:transparent;position:relative}
+.fav-row{display:flex;align-items:center;gap:2px;height:48px;border-radius:10px;background:transparent;position:relative}
 .fav-row:hover{background:var(--dj-panel-2)}
 .fav-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55);transition:none}
 .fav-grip{flex:none;width:32px;height:44px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:grab;touch-action:none;border-radius:8px;padding:0}
@@ -2387,7 +2403,7 @@ input[type=range].slider::-moz-range-thumb {
 .fav-tag{font-size:.74rem;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-remove{flex:none;width:32px;height:44px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:pointer;border-radius:8px;opacity:.7}
 .fav-remove:hover{color:var(--dj-heart);opacity:1}
-.fav-add{margin:6px 6px 0;min-height:40px;border-radius:999px;border:1px dashed var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.fav-add{margin:6px 6px 0;height:40px;border-radius:999px;border:1px dashed var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .fav-add:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
 
 /* Heart toggle - any [data-fav] button */
@@ -2401,7 +2417,7 @@ input[type=range].slider::-moz-range-thumb {
 .yf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:1100;padding:1rem}
 .yf-modal-backdrop.open{display:flex}
 .yf-modal{background:var(--dj-panel-2);border:1px solid var(--dj-line);border-radius:16px;padding:1.5rem;max-width:400px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.55);font-family:var(--dj-font-body);color:var(--dj-ink);max-height:calc(100vh - 2rem);overflow-y:auto}
-.yf-modal h3{font-family:var(--dj-font-display);font-size:1.25rem;font-weight:700;margin:0 0 .3rem;color:var(--dj-ink)}
+.yf-modal h3{font-size:1.25rem;font-weight:800;margin:0 0 .3rem;color:var(--dj-ink)}
 .yf-modal-sub{color:var(--dj-muted-2);font-size:.88rem;margin:0}
 .yf-modal-btns{display:flex;gap:.6rem;margin-top:1.25rem}
 .yf-btn{flex:1;min-height:44px;padding:.65rem;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;font-family:inherit}
@@ -3119,7 +3135,6 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 /* Hover changes colour only, never size - a tag that shrinks on hover moves
    out from under the pointer and the click misses. */
 .played-tag:hover{border-color:var(--dj-line-2);color:var(--dj-ink)}
-.show-all{margin-top:8px;min-height:44px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-ink);font-family:inherit;font-weight:700;font-size:.875rem;cursor:pointer;width:100%}
 .home-foot{margin-top:8px;padding-top:20px;border-top:1px dashed #303036;text-align:center;font-size:.8rem;color:var(--dj-muted)}
 .home-foot p{margin:.25rem 0}
 .home-foot a{color:inherit}
@@ -3137,9 +3152,6 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 .progress>span{display:block;height:100%;width:0;background:var(--dj-brand);border-radius:2px;transition:width .3s ease}
 .home-page #dj-cookie-bar{bottom:0}
 
-@media (max-width:1023px){
-  .side-b .row.is-hidden-mobile{display:none}
-}
 @media (min-width:1024px){
   .home{padding:calc(var(--dj-top) + 24px) 24px 24px;gap:34px}
   .hero{gap:28px}
@@ -3165,7 +3177,6 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-a .row.is-played .row-status-col{color:var(--dj-brand)}
   .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
   .side-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
-  .side-b .show-all{display:none}
   .up-next{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;padding:12px 18px}
   .up-next-top{flex:1 1 240px}
   .up-next .count{display:none}
@@ -3176,3 +3187,66 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 @media (prefers-reduced-motion:reduce){
   .progress>span{transition:none}
 }
+
+/* ══ Your year in DailyJamm (leaderboards page, yearreview.js) ═════════════ */
+.yr{margin:0 0 2rem;padding:1.25rem;border-radius:16px;background:var(--dj-panel-2);border:1px solid var(--dj-line);display:flex;flex-direction:column;gap:1.5rem}
+.yr-head{display:flex;flex-direction:column;gap:4px}
+.yr-title{margin:0!important;padding:0!important;border:0!important;font-family:var(--dj-font-display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:var(--dj-ink)}
+.yr-life{margin:0;color:var(--dj-muted-2);font-size:.9rem}
+.yr-empty{margin:0;color:var(--dj-muted);font-size:.9rem;line-height:1.5}
+.yr-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.yr-tile{background:var(--dj-panel);border:1px solid var(--dj-line);border-radius:12px;padding:12px 14px;min-width:0}
+.yr-tile-v{font-size:1.6rem;font-weight:800;line-height:1.1;color:var(--dj-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.yr-tile-l{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dj-muted);margin-top:4px}
+.yr-tile-n{font-size:.78rem;color:var(--dj-muted);margin-top:2px}
+.yr-sec{display:flex;flex-direction:column;gap:10px}
+.yr-h{margin:0;font-size:1rem;font-weight:800;color:var(--dj-ink)}
+.yr-sub{margin:-6px 0 0;font-size:.82rem;color:var(--dj-muted)}
+.yr-most{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.yr-most-row{display:flex;align-items:center;gap:10px;min-height:44px}
+.yr-most-row.is-more{display:none}
+.yr-rank{width:22px;flex:none;text-align:right;font-weight:700;font-size:.85rem;color:var(--dj-dim);font-variant-numeric:tabular-nums}
+.yr-most-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.yr-most-name{font-weight:700;font-size:.92rem;color:var(--dj-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr-track{display:block;height:6px;border-radius:3px;background:var(--dj-panel-3);overflow:hidden}
+.yr-fill{display:block;height:100%;border-radius:0 3px 3px 0;background:var(--dj-brand)}
+.yr-count{flex:none;font-size:.82rem;color:var(--dj-muted-2);font-variant-numeric:tabular-nums}
+.yr-more{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-ink);font-family:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.yr-more:hover{border-color:var(--dj-brand)}
+/* Single-series bar charts: one hue, rounded at the data end, 2px gaps,
+   recessive labels; values on hover (and in a screen-reader table). */
+.yr-chart{margin:0;background:var(--dj-panel);border:1px solid var(--dj-line);border-radius:12px;padding:12px 12px 8px}
+.yr-cap{font-size:.82rem;font-weight:700;color:var(--dj-muted-2);margin-bottom:8px}
+.yr-bars{display:flex;align-items:flex-end;gap:2px;height:120px}
+.yr-col{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.yr-bar{width:100%;max-width:34px;background:var(--dj-brand);border-radius:4px 4px 0 0}
+.yr-bar.is-zero{height:2px!important;background:var(--dj-line-2);border-radius:1px}
+.yr-col-l{font-size:.68rem;color:var(--dj-muted);margin-top:4px;line-height:1}
+.yr-tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--dj-panel-3);border:1px solid var(--dj-line-2);color:var(--dj-ink);font-size:.75rem;font-weight:700;padding:4px 8px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:2}
+.yr-col:hover .yr-tip{opacity:1}
+/* Tooltips at either end anchor inward, so even invisible ones never push
+   the page wider than the screen (they gave the phone a sideways scroll). */
+.yr-col:nth-child(-n+3) .yr-tip{left:0;transform:none}
+.yr-col:nth-last-child(-n+3) .yr-tip{left:auto;right:0;transform:none}
+.yr-bars{overflow:visible}
+.yr-col:hover .yr-bar:not(.is-zero){background:#3ad97e}
+.yr-week .yr-bars{height:80px}
+.yr-facts{display:grid;gap:8px;align-items:start}
+.yr-fact-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.yr-fact-tiles .yr-tile-v{font-size:1.15rem}
+.yr-hl{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.yr-hl-card{background:var(--dj-panel);border:1px solid var(--dj-line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.yr-hl-top{display:flex;align-items:center;gap:10px}
+.yr-hl-name{display:flex;flex-direction:column;min-width:0}
+.yr-hl-name strong{font-size:.92rem;color:var(--dj-ink)}
+.yr-hl-name span{font-size:.75rem;color:var(--dj-muted)}
+.yr-hl-row{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--dj-muted-2)}
+.yr-hl-row strong{color:var(--dj-ink);text-align:right}
+@media (min-width:700px){
+  .yr{padding:1.5rem}
+  .yr-tiles{grid-template-columns:repeat(3,1fr)}
+  .yr-facts{grid-template-columns:2fr 1fr}
+  .yr-fact-tiles{grid-template-columns:1fr}
+}
+@media (min-width:1200px){ .yr-tiles{grid-template-columns:repeat(6,1fr)} }
+@media (prefers-reduced-motion:reduce){ .yr-tip{transition:none} }

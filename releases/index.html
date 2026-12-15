@@ -85,8 +85,6 @@
     footer a:hover { color: #fff; }
   </style>
   <script src="/assets/js/menu.js?v=20261214a" defer></script>
-  <script src="/assets/js/catalog.js?v=20261214a" defer></script>
-  <script src="/assets/js/favorites.js?v=20261214a" defer></script>
   <script src="/assets/js/vendor/supabase.js?v=20261214a" defer></script>
   <script src="/assets/js/dj-config.js?v=20261214a" defer></script>
   <script src="/assets/js/account.js?v=20261214a" defer></script>
@@ -118,6 +116,8 @@
     <a class="menu-link" href="/">Home</a>
     <a class="menu-link" href="/leaderboards/">Leaderboards</a>
     </div>
+    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>
+    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>
     <div class="menu-sec" data-sec="originals">
       <div class="menu-title">DailyJamm originals</div>
     <a class="menu-link" href="/themedle/" data-game="themedle">Themedle</a>
@@ -162,6 +162,8 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
+  <script src="/assets/js/catalog.js?v=20261214a"></script>
+  <script src="/assets/js/favorites.js?v=20261214a"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
@@ -182,12 +184,13 @@
         <li><strong>Put your favorites in your order.</strong> Drag the handle on any favorite to move it - on the home page or in the menu, they stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.</li>
         <li><strong>Your favorites follow you.</strong> Signed in, your favorites list is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.</li>
         <li><strong>A menu that stays put on bigger screens.</strong> On a laptop or desktop the menu is now a sidebar that is always there, with your favorites at the top and a note beside each of our games you have already played today.</li>
+        <li><strong>Your year in DailyJamm.</strong> Signed in, the leaderboards page now opens with your own year: how many daily games you have played (ever, and in the last 12 months), days played, games per day, your longest and current streaks, days you finished all ten of ours, your most-played games - ours and the ones you play elsewhere, together - a month-by-month chart, your busiest weekday, your favorite category, and your best result on each of our games. It is visible only to you.</li>
         <li><strong>New puzzles, in your time.</strong> The home page tells you when the next puzzles arrive in your own time zone.</li>
       </ul>
 
       <h3>Housekeeping</h3>
       <ul>
-        <li>Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you).</li>
+        <li>Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year review.</li>
       </ul>
     </div>
 
