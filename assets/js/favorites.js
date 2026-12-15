@@ -29,8 +29,9 @@ window.DJFav = (function () {
   CAT.originals.forEach(function (g) {
     SITES[g.id] = { title: g.name, url: g.href, ext: false, ours: true, cover: '/assets/img/covers/' + g.id + '.svg' };
   });
-  CAT.linked.forEach(function (g, i) {
-    SITES[g.id] = { title: g.name, url: g.url, ext: true, ours: false, site: g.site, sleeve: (i % 7) + 1 };
+  CAT.linked.forEach(function (g) {
+    SITES[g.id] = { title: g.name, url: g.url, ext: true, ours: false, site: g.site,
+                    cover: '/assets/img/covers/' + g.id + '.svg' };
   });
 
   // Preset icons for custom links. Static strings only - never interpolate
@@ -155,7 +156,7 @@ window.DJFav = (function () {
     if (it.type === 'site') {
       var s = SITES[it.id];
       return { id: it.id, title: s.title, url: s.url, ext: s.ext, ours: s.ours,
-               tag: s.ours ? 'DailyJamm original' : s.site, cover: s.cover, sleeve: s.sleeve };
+               tag: s.ours ? 'DailyJamm original' : s.site, cover: s.cover };
     }
     var host = '';
     try { host = new URL(it.url).hostname.replace(/^www\./, ''); } catch (e) {}
@@ -167,15 +168,17 @@ window.DJFav = (function () {
   }
 
   /**
-   * Album art (our games) or a record sleeve (everyone else's). Exported so
-   * the home page draws exactly the same thing.
+   * Every catalog game has generated art (tools/build.py): an album cover
+   * for ours, a record sleeve for everyone else's, coloured by genre. Custom
+   * links get a CSS sleeve with their chosen icon. Exported so the home page
+   * and the year review draw exactly the same thing.
    */
   function art(it, size) {
     var x = it.title ? it : info(it);
     var el;
     if (x.cover) {
       el = document.createElement('span');
-      el.className = 'dj-cover dj-s-' + size;
+      el.className = 'dj-cover' + (x.ours ? '' : ' is-sleeve') + ' dj-s-' + size;
       var img = document.createElement('img');
       img.src = x.cover; img.alt = ''; img.width = size; img.height = size; img.loading = 'lazy';
       el.appendChild(img);
