@@ -34,7 +34,7 @@ window.DJToday = (function () {
   var FETCH_TIMEOUT = 6000;
   var REFRESH_AFTER = 20000;             // refetch on tab return, at most this often
 
-  // Release order - the order Side A lists them and "Up next" walks them.
+  // Release order - the order Disc 1 lists them and "Up next" walks them.
   var ORIGINALS = ['themedle', 'chainlink', 'blackjackdle', 'spelldle', 'roulettedle',
                    'holdle', 'liarsdice', 'netzero', 'shutthebox', 'yachtdle'];
 

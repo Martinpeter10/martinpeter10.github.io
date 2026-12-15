@@ -1,13 +1,13 @@
 // DailyJamm game catalog - the ONE list of every game on the site (v4.0.0).
 //
-// favorites.js builds its SITES map from it, the home page renders Side A and
-// Side B from it, and tools/drawer.py generates the static drawer markup on
+// favorites.js builds its SITES map from it, the home page renders Disc 1 and
+// Disc 3 from it, and tools/drawer.py generates the static drawer markup on
 // all pages from it. Add a game here first.
 //
 // The body is strict JSON so tools/drawer.py can read it without a JS engine:
 // keep double quotes, no trailing commas, no comments inside the braces.
 //
-// originals: release order. That order is Side A's track numbering and the
+// originals: release order. That order is Disc 1's track numbering and the
 //            order "Up next" walks.
 // linked:    alphabetical, as the drawer has always listed them.
 window.DJ_CATALOG = {

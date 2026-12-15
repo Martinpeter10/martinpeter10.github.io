@@ -3,8 +3,8 @@
 //   node home.mjs
 //   node home.mjs --base http://localhost:8080
 //
-// Signed out. Covers: today's heading, Side A status and Up next, Side B
-// marks (set by following a link, cleared by the Played tag), hearts,
+// Signed out. Covers: today's heading, Disc 1 status and Up next, Disc 2
+// (favorites, and the renumbering when there are none), Disc 3 (set by following a link, cleared by the Played tag), hearts,
 // drag-to-reorder and keyboard reorder in the sidebar, removing, adding a
 // custom link (and refusing a javascript: one), and the mobile drawer.
 
@@ -125,6 +125,7 @@ console.log(`\nhome page  ${BASE}\n`);
 {
   const { ctx, p, errors } = await open(1440);
   check('no favorites: sidebar shows the hint', await p.evaluate(() => !!document.querySelector('#fav-menu-sec .fav-empty')));
+  check('no favorites: no Disc 2, games we love are Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
   for (const id of ['themedle', 'wordle', 'bandle']) await p.click(`[data-fav="${id}"]`);
   check('hearts add in the order tapped', JSON.stringify(await favIds(p)) === '["themedle","wordle","bandle"]', JSON.stringify(await favIds(p)));
   check('a tapped heart reads pressed', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'true');
@@ -172,7 +173,12 @@ console.log(`\nhome page  ${BASE}\n`);
 // ── mobile drawer + favorites strip ────────────────────────────────────────
 {
   const { ctx, p, errors } = await open(390, { dj_favorites: JSON.stringify([{ type:'site', id:'holdle' }]) });
-  check('mobile strip shows the favorite', await p.evaluate(() => [...document.querySelectorAll('#fav-row .fav-tile')].map((t) => t.textContent).join('|')).then((t) => /Holdle/.test(t)));
+  check('Disc 2 shows the favorite', await p.evaluate(() => !document.getElementById('side-fav').hidden && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
+  check('...and the games we love are Disc 3', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 3');
+  await p.click('#fav-reorder');
+  await p.waitForFunction(() => !!document.activeElement.closest('.fav-row'), null, { timeout: 3000 }).catch(() => {});
+  check('Reorder opens the drawer at the handles', await p.evaluate(() => document.getElementById('drawer').classList.contains('open') && !!document.activeElement.closest('.fav-row')));
+  await p.keyboard.press('Escape');
   await p.click('.hamburger');
   check('menu button opens the drawer', await p.evaluate(() => document.getElementById('drawer').classList.contains('open')));
   check('focus moves into the drawer', await p.evaluate(() => !!document.activeElement.closest('#drawer')));
@@ -181,8 +187,10 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.click('.hamburger');
   await p.click('#backdrop', { position: { x: 370, y: 400 } });
   check('tapping outside closes it', await p.evaluate(() => !document.getElementById('drawer').classList.contains('open')));
-  const desk = await p.evaluate(() => getComputedStyle(document.querySelector('.fav-strip')).display);
-  check('strip is shown on mobile', desk !== 'none');
+  await p.click('#side-fav-list .dj-heart');
+  await p.waitForTimeout(150);
+  check('un-hearting the last favorite hides Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden));
+  check('...and the games we love become Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
