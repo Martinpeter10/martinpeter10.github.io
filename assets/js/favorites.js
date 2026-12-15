@@ -275,6 +275,7 @@ window.DJFav = (function () {
 
     var ul = document.createElement('ul');
     ul.className = 'fav-list';
+    ul.id = 'fav-menu-list';
     ul.setAttribute('aria-label', 'Your favorites, in order');
     list.forEach(function (it, i) {
       var x = info(it);
@@ -283,22 +284,7 @@ window.DJFav = (function () {
       li.className = 'fav-row';
       li.setAttribute('data-id', x.id);
 
-      var grip = document.createElement('button');
-      grip.type = 'button';
-      grip.className = 'fav-grip';
-      grip.innerHTML = GRIP;   // static
-      grip.setAttribute('aria-label', 'Reorder ' + x.title + ', position ' + (i + 1) + ' of ' + list.length +
-                        '. Drag, or use the up and down arrow keys.');
-      grip.addEventListener('pointerdown', startDrag);
-      grip.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        if (moveItem(x.id, d)) {
-          var again = document.querySelector('#fav-menu-sec .fav-row[data-id="' + cssEsc(x.id) + '"] .fav-grip');
-          if (again) again.focus();
-        }
-      });
+      var grip = makeGrip(x, i, list.length, 'fav-menu-list');
 
       var a = document.createElement('a');
       a.className = 'fav-link';
@@ -336,6 +322,35 @@ window.DJFav = (function () {
     sec.appendChild(add);
   }
 
+  /**
+   * A drag handle for one favorite. Works in ANY list whose rows carry
+   * data-id - the sidebar and Disc 2 on the home page both use it, and both
+   * reorder the same dj_favorites list, so they always agree.
+   * listId: the id of the <ul>, used to put focus back after a keyboard move.
+   */
+  function makeGrip(x, i, n, listId) {
+    var grip = document.createElement('button');
+    grip.type = 'button';
+    grip.className = 'fav-grip';
+    grip.innerHTML = GRIP;   // static
+    grip.setAttribute('aria-label', 'Reorder ' + x.title + ', position ' + (i + 1) + ' of ' + n +
+                      '. Drag, or use the up and down arrow keys.');
+    grip.addEventListener('pointerdown', startDrag);
+    grip.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      if (moveItem(x.id, d)) {
+        // The list was rebuilt; find this item's handle again, in the same list.
+        setTimeout(function () {
+          var again = document.querySelector('#' + listId + ' [data-id="' + cssEsc(x.id) + '"] .fav-grip');
+          if (again) again.focus();
+        }, 0);
+      }
+    });
+    return grip;
+  }
+
   function cssEsc(s) { return String(s).replace(/["\\]/g, '\\$&'); }
 
   // ── drag to reorder (pointer events: mouse, touch and pen alike) ───────
@@ -348,7 +363,7 @@ window.DJFav = (function () {
 
   function startDrag(e) {
     if (e.button !== undefined && e.button !== 0) return;
-    var row = e.currentTarget.closest('.fav-row');
+    var row = e.currentTarget.closest('[data-id]');
     var ul = row && row.parentNode;
     if (!row || !ul) return;
     e.preventDefault();
@@ -356,6 +371,7 @@ window.DJFav = (function () {
     dragging = { row: row, ul: ul, grip: e.currentTarget, startY: e.clientY, offset: e.clientY - r.top, moved: false };
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
     row.classList.add('is-dragging');
+    document.documentElement.classList.add('dj-dragging');
     e.currentTarget.addEventListener('pointermove', onDrag);
     e.currentTarget.addEventListener('pointerup', endDrag);
     e.currentTarget.addEventListener('pointercancel', endDrag);
@@ -396,6 +412,7 @@ window.DJFav = (function () {
     d.grip.removeEventListener('pointerup', endDrag);
     d.grip.removeEventListener('pointercancel', endDrag);
     d.row.classList.remove('is-dragging');
+    document.documentElement.classList.remove('dj-dragging');
     d.row.style.transform = '';
     var ids = Array.prototype.map.call(d.ul.children, function (li) { return li.getAttribute('data-id'); });
     dragging = null;
@@ -601,6 +618,9 @@ window.DJFav = (function () {
     list: function () { return load().map(info).filter(function (x) { return !!x.url; }); },
     isFav: isFav,
     remove: removeItem,
+    makeGrip: makeGrip,
+    /** True while a row is being dragged - do not rebuild lists then. */
+    isDragging: function () { return !!dragging; },
     toggle: toggleSite,
     heartButton: heartButton,
     art: function (idOrItem, size) {
