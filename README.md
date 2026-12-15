@@ -203,7 +203,7 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 - **Up next.** A bar at the bottom of the home page points at the next game you have not finished, with today's progress. Finish all ten and it says so.
 - **Games on other sites get a Played mark.** Open Wordle, Bandle or any of the others from DailyJamm and we mark it played for today. Tapped one by mistake? Tap Played to clear it. These marks reset at your own midnight, the same as those sites.
 - **Hearts instead of stars.** Tap the heart on any game to add it to Your favorites.
-- **Put your favorites in your order.** Drag the handle on any favorite to move it, or use the arrow keys. You can still add a link to any daily game on the web, from any page now, not just the home page.
+- **Put your favorites in your order.** Drag the handle on any favorite to move it - on the home page or in the menu, they stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.
 - **Your favorites follow you.** Signed in, your favorites list is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.
 - **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there, with your favorites at the top and a note beside each of our games you have already played today.
 - **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.

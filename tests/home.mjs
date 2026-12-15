@@ -145,6 +145,7 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.focus('#fav-menu-sec .fav-row[data-id="bandle"] .fav-grip');
   await p.keyboard.press('ArrowDown');
   check('arrow keys on the handle reorder', JSON.stringify(await favIds(p)) === '["themedle","bandle","wordle"]', JSON.stringify(await favIds(p)));
+  await p.waitForTimeout(80);
   check('...and focus stays on the moved handle', await p.evaluate(() => document.activeElement.closest('.fav-row')?.dataset.id) === 'bandle');
 
   await p.click('#fav-menu-sec .fav-row[data-id="wordle"] .fav-remove');
@@ -170,15 +171,38 @@ console.log(`\nhome page  ${BASE}\n`);
   await ctx.close();
 }
 
+// ── Disc 2: drag to reorder, and it matches the sidebar ─────────────────────
+{
+  const { ctx, p, errors } = await open(1440, { dj_favorites: JSON.stringify(
+    [{ type:'site', id:'themedle' }, { type:'site', id:'wordle' }, { type:'site', id:'holdle' }]) });
+  await p.locator('#side-fav-list').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(150);
+  const grip = await p.locator('#side-fav-list [data-id="holdle"] .fav-grip').boundingBox();
+  const top = await p.locator('#side-fav-list [data-id="themedle"]').boundingBox();
+  await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+  await p.mouse.down();
+  for (let i = 1; i <= 14; i++) await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2 - (grip.y - top.y + 10) * i / 14);
+  await p.mouse.up();
+  await p.waitForTimeout(250);
+  check('dragging in Disc 2 reorders and saves', JSON.stringify(await favIds(p)) === '["holdle","themedle","wordle"]', JSON.stringify(await favIds(p)));
+  const orders = await p.evaluate(() => [
+    [...document.querySelectorAll('#side-fav-list [data-id]')].map((r) => r.dataset.id).join(),
+    [...document.querySelectorAll('#fav-menu-sec .fav-row')].map((r) => r.dataset.id).join()]);
+  check('...and the sidebar shows the same order', orders[0] === orders[1] && orders[0] === 'holdle,themedle,wordle', orders.join(' vs '));
+  await p.focus('#side-fav-list [data-id="holdle"] .fav-grip');
+  await p.keyboard.press('ArrowDown');
+  await p.waitForTimeout(80);
+  check('arrow keys work in Disc 2 too', JSON.stringify(await favIds(p)) === '["themedle","holdle","wordle"]', JSON.stringify(await favIds(p)));
+  check('...focus stays on the Disc 2 handle', await p.evaluate(() => !!document.activeElement.closest('#side-fav-list') && document.activeElement.closest('[data-id]').dataset.id === 'holdle'));
+  check('no page errors', errors.length === 0, errors.join(' | '));
+  await ctx.close();
+}
+
 // ── mobile drawer + favorites strip ────────────────────────────────────────
 {
   const { ctx, p, errors } = await open(390, { dj_favorites: JSON.stringify([{ type:'site', id:'holdle' }]) });
   check('Disc 2 shows the favorite', await p.evaluate(() => !document.getElementById('side-fav').hidden && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
   check('...and the games we love are Disc 3', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 3');
-  await p.click('#fav-reorder');
-  await p.waitForFunction(() => !!document.activeElement.closest('.fav-row'), null, { timeout: 3000 }).catch(() => {});
-  check('Reorder opens the drawer at the handles', await p.evaluate(() => document.getElementById('drawer').classList.contains('open') && !!document.activeElement.closest('.fav-row')));
-  await p.keyboard.press('Escape');
   await p.click('.hamburger');
   check('menu button opens the drawer', await p.evaluate(() => document.getElementById('drawer').classList.contains('open')));
   check('focus moves into the drawer', await p.evaluate(() => !!document.activeElement.closest('#drawer')));
@@ -187,9 +211,10 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.click('.hamburger');
   await p.click('#backdrop', { position: { x: 370, y: 400 } });
   check('tapping outside closes it', await p.evaluate(() => !document.getElementById('drawer').classList.contains('open')));
-  await p.click('#side-fav-list .dj-heart');
+  check('Disc 2 rows have no heart - they are favorites already', await p.evaluate(() => document.querySelectorAll('#side-fav-list .dj-heart').length === 0 && document.querySelectorAll('#side-fav-list .fav-disc-remove').length === 1));
+  await p.click('#side-fav-list .fav-disc-remove');
   await p.waitForTimeout(150);
-  check('un-hearting the last favorite hides Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden));
+  check('the red x on the last favorite hides Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden));
   check('...and the games we love become Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();

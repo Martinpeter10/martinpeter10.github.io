@@ -178,7 +178,8 @@
   // Same row shapes as the other discs, so a favorite reads the same here as
   // where it came from: our games show today's status, games on other sites
   // keep their Played mark, custom links show their site. The order is the
-  // player's own - it is changed with the drag handles in the menu.
+  // player's own, and it can be changed right here: the drag handles reorder
+  // the same list as the ones in the menu, so the two always match.
 
   var BYID = {};
   ORIG.forEach(function (g) { BYID[g.id] = { g: g, ours: true }; });
@@ -219,13 +220,6 @@
     t2.appendChild(m2);
     a2.appendChild(t2);
     li2.appendChild(a2);
-    var rm = el('button', 'dj-heart');
-    rm.type = 'button';
-    rm.setAttribute('aria-pressed', 'true');
-    rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your favorites');
-    svg(rm, '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
-    rm.addEventListener('click', function () { DJFav.remove(x.id); });
-    li2.appendChild(rm);
     return li2;
   }
 
@@ -241,20 +235,25 @@
     document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
     var ul = document.getElementById('side-fav-list');
     ul.textContent = '';
-    favs.forEach(function (x) { ul.appendChild(favRow(x)); });
+    var X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    favs.forEach(function (x, i) {
+      var li = favRow(x);
+      li.classList.add('fav-disc-row');
+      li.setAttribute('data-id', x.id);
+      // Already a favorite, so no heart here - a red x removes it instead.
+      li.querySelectorAll('.dj-heart').forEach(function (h) { h.remove(); });
+      li.insertBefore(DJFav.makeGrip(x, i, favs.length, 'side-fav-list'), li.firstChild);
+      var rm = el('button', 'fav-disc-remove');
+      rm.type = 'button';
+      svg(rm, X);
+      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your favorites');
+      rm.title = 'Remove from favorites';
+      rm.addEventListener('click', function () { DJFav.remove(x.id); });
+      li.appendChild(rm);
+      ul.appendChild(li);
+    });
   }
 
-  function openReorder() {
-    // Mobile: the handles live in the drawer. Desktop: in the sidebar, which
-    // is always there - just bring it into view and put focus on a handle.
-    if (window.matchMedia('(max-width: 1023px)').matches && window.toggleMenu) window.toggleMenu();
-    var sec = document.getElementById('fav-menu-sec');
-    if (!sec) return;
-    sec.scrollIntoView({ block: 'start' });
-    var grip = sec.querySelector('.fav-grip');
-    if (grip) setTimeout(function () { try { grip.focus({ preventScroll: true }); } catch (e) {} }, 60);
-  }
-  document.getElementById('fav-reorder').addEventListener('click', openReorder);
   document.getElementById('fav-add').addEventListener('click', function () { if (window.DJFav) DJFav.openModal(); });
 
   // ── up next ────────────────────────────────────────────────────────────
@@ -291,6 +290,9 @@
   // ── render ─────────────────────────────────────────────────────────────
 
   function render() {
+    // Never rebuild under a drag - the row under the finger would vanish.
+    // The drop itself triggers a render once the new order is saved.
+    if (window.DJFav && DJFav.isDragging && DJFav.isDragging()) return;
     // "Up next" is the first game not finished; one in progress counts, so
     // the bar points back at a game the player walked away from.
     var nextIdx = ORIG.findIndex(function (g) { return status(g.id) !== 'complete'; });
