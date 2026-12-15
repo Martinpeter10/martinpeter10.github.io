@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffc93c"/><circle cx="50" cy="50" r="47" fill="#ffd567"/><circle cx="50" cy="50" r="35" fill="#ffc93c"/><circle cx="50" cy="50" r="23" fill="#ffd567"/><g transform="translate(19 19) scale(2.5833)" fill="#2a1d00" font-family="Arial,Helvetica,sans-serif"><path d="M11.2 1.4 L11.2 10 L5.4 10 Z" fill="#2a1d00"/><path d="M12.8 3.8 L12.8 10 L18.3 10 Z" fill="#2a1d00" opacity=".6"/><path fill="#2a1d00" fill-rule="evenodd" d="M5.3 11.4H9.6A1.9 1.9 0 0 1 11.5 13.3V17.6A1.9 1.9 0 0 1 9.6 19.5H5.3A1.9 1.9 0 0 1 3.4 17.6V13.3A1.9 1.9 0 0 1 5.3 11.4ZM5.05 13.9a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM8.15 17a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0Z"/><path fill="#2a1d00" fill-rule="evenodd" d="M14.4 11.4H18.7A1.9 1.9 0 0 1 20.6 13.3V17.6A1.9 1.9 0 0 1 18.7 19.5H14.4A1.9 1.9 0 0 1 12.5 17.6V13.3A1.9 1.9 0 0 1 14.4 11.4ZM14.15 13.9a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM15.7 15.45a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0ZM17.25 17a.85.85 0 1 0 1.7 0 .85.85 0 1 0-1.7 0Z"/><path d="M1.8 21.5 q2.4 -1.6 4.8 0 t4.8 0 t4.8 0 t4.8 0" fill="none" stroke="#2a1d00" stroke-width="1.5" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Yachtdle cover: a sailboat on waves under a dice sun">
+  <rect width="200" height="200" fill="#ffc93c"/>
+  <g fill="#FFF1D6"><circle cx="24" cy="30" r="2.5"/><circle cx="70" cy="18" r="2"/><circle cx="40" cy="70" r="2"/><circle cx="110" cy="34" r="2.5"/></g>
+  <g transform="rotate(14 152 52)">
+    <rect x="128" y="28" width="48" height="48" rx="11" fill="#FFF1D6" stroke="#1B1033" stroke-width="4"/>
+    <g fill="#1B1033"><circle cx="140" cy="40" r="4.5"/><circle cx="164" cy="40" r="4.5"/><circle cx="140" cy="64" r="4.5"/><circle cx="164" cy="64" r="4.5"/></g>
+  </g>
+  <path d="M100 58 V138" stroke="#1B1033" stroke-width="4"/>
+  <path d="M100 52 l18 6 l-18 6z" fill="#2ECC71"/>
+  <path d="M104 66 L104 132 L156 132 Z" fill="#FFF1D6" stroke="#1B1033" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M96 78 L96 132 L56 132 Z" fill="#FF5E7E" stroke="#1B1033" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M44 140 H158 L142 162 H60 Z" fill="#FFF1D6" stroke="#1B1033" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M0 160 q12 -10 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V200 H0 Z" fill="#3D8BFF"/>
+  <path d="M0 178 q12 -10 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V200 H0 Z" fill="#2EC4B6"/>
+</svg>
