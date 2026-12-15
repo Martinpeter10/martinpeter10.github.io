@@ -1,13 +1,13 @@
 // DailyJamm home page (v4.0.0 Mixtape): today's mix.
 //
-// Side A  - our ten games in release order, each with today's status
+// Disc 1  - our ten games in release order, each with today's status
 //           (not played / in progress / played) from DJToday, which reads
 //           what the games themselves saved. Nothing here records anything.
-// Side B  - the daily games we love. Following a link marks it played
+// Disc 3  - the daily games we love. Following a link marks it played
 //           (today.js does that for every data-linked link); the Played
 //           tag clears it.
 // Up next - the first of our games not finished today.
-// Favorites strip - mobile only; desktop shows them in the sidebar.
+// Disc 2  - the player's favorites, in their order, when they have any.
 //
 // Everything is built with createElement/textContent from the static catalog
 // and the favorites list (whose user text never reaches innerHTML).
@@ -95,7 +95,7 @@
       'Made by us · new puzzles at ' + reset;
   }
 
-  // ── Side A ─────────────────────────────────────────────────────────────
+  // ── Disc 1 ─────────────────────────────────────────────────────────────
 
   var LABEL = { complete: 'Played', in_progress: 'In progress', next: 'Up next', none: 'Not played yet' };
 
@@ -136,7 +136,7 @@
     return li;
   }
 
-  // ── Side B ─────────────────────────────────────────────────────────────
+  // ── Disc 3 ─────────────────────────────────────────────────────────────
 
   function linkedRow(g, i) {
     var played = linkedPlayed(g.id);
@@ -173,42 +173,89 @@
     return li;
   }
 
-  // ── favorites strip (mobile) ───────────────────────────────────────────
+  // ── Disc 2: your favorites (only when there are any) ─────────────────
+  //
+  // Same row shapes as the other discs, so a favorite reads the same here as
+  // where it came from: our games show today's status, games on other sites
+  // keep their Played mark, custom links show their site. The order is the
+  // player's own - it is changed with the drag handles in the menu.
 
-  function renderStrip() {
-    var row = document.getElementById('fav-row');
-    if (!row) return;
-    row.textContent = '';
-    var favs = window.DJFav && DJFav.list ? DJFav.list() : [];
-    document.querySelectorAll('[data-fav-count]').forEach(function (e) { e.textContent = String(favs.length); });
-    if (!favs.length) {
-      row.appendChild(el('p', 'empty-note', 'Tap the heart on any game to pin it here.'));
+  var BYID = {};
+  ORIG.forEach(function (g) { BYID[g.id] = { g: g, ours: true }; });
+  LINKED.forEach(function (g) { BYID[g.id] = { g: g, ours: false }; });
+
+  function favRow(x) {
+    var hit = !x.custom && BYID[x.id];
+    if (hit && hit.ours) {
+      var s = status(x.id);
+      var key = s === 'complete' ? 'complete' : s === 'in_progress' ? 'in_progress' : 'none';
+      var li = el('li', 'row' + (s === 'complete' ? ' is-played' : '') + (s === 'in_progress' ? ' is-progress' : ''));
+      var a = el('a', 'row-link');
+      a.href = hit.g.href;
+      a.appendChild(cover(hit.g, 48));
+      var txt = el('span', 'row-text');
+      var title = el('span', 'row-title');
+      if (s === 'complete') svg(title, EQ);
+      title.appendChild(document.createTextNode(hit.g.name));
+      txt.appendChild(title);
+      txt.appendChild(el('span', 'row-meta', 'DailyJamm original · ' + LABEL[key]));
+      a.appendChild(txt);
+      li.appendChild(a);
+      li.appendChild(heart(hit.g));
+      return li;
     }
-    favs.forEach(function (x) {
-      var a = el('a', 'fav-tile');
-      DJFav.linkTo(a, x);
-      a.appendChild(DJFav.art(x, 84));
-      a.appendChild(el('span', null, x.title));
-      if (x.ext) a.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
-      row.appendChild(a);
-    });
-    var edit = el('button', 'fav-tile fav-tile-edit');
-    edit.type = 'button';
-    var box = el('span', 'fav-tile-plus', favs.length ? '☰' : '+');
-    box.setAttribute('aria-hidden', 'true');
-    edit.appendChild(box);
-    edit.appendChild(el('span', null, favs.length ? 'Reorder & add' : 'Add your own'));
-    edit.addEventListener('click', function () {
-      if (favs.length && window.toggleMenu) {
-        window.toggleMenu();
-        var sec = document.getElementById('fav-menu-sec');
-        if (sec) sec.scrollIntoView({ block: 'start' });
-      } else if (window.DJFav) {
-        DJFav.openModal();
-      }
-    });
-    row.appendChild(edit);
+    if (hit) return linkedRow(hit.g, 0);
+    // A link the player added themselves.
+    var li2 = el('li', 'row');
+    var a2 = el('a', 'row-link');
+    DJFav.linkTo(a2, x);
+    a2.appendChild(DJFav.art(x, 48));
+    var t2 = el('span', 'row-text');
+    var tt = el('span', 'row-title', x.title);
+    tt.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+    t2.appendChild(tt);
+    var m2 = el('span', 'row-meta', 'Your link · ' + x.tag + ' ');
+    svg(m2, OUT);
+    t2.appendChild(m2);
+    a2.appendChild(t2);
+    li2.appendChild(a2);
+    var rm = el('button', 'dj-heart');
+    rm.type = 'button';
+    rm.setAttribute('aria-pressed', 'true');
+    rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your favorites');
+    svg(rm, '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>');
+    rm.addEventListener('click', function () { DJFav.remove(x.id); });
+    li2.appendChild(rm);
+    return li2;
   }
+
+  function renderFavDisc() {
+    var sec = document.getElementById('side-fav');
+    var favs = window.DJFav && DJFav.list ? DJFav.list() : [];
+    sec.hidden = !favs.length;
+    // Disc numbers follow what is actually on the page: with no favorites
+    // there is no Disc 2, and the games we love become Disc 2 rather than
+    // leaving a gap.
+    document.querySelector('[data-disc="b"]').textContent = favs.length ? 'DISC 3' : 'DISC 2';
+    if (!favs.length) return;
+    document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
+    var ul = document.getElementById('side-fav-list');
+    ul.textContent = '';
+    favs.forEach(function (x) { ul.appendChild(favRow(x)); });
+  }
+
+  function openReorder() {
+    // Mobile: the handles live in the drawer. Desktop: in the sidebar, which
+    // is always there - just bring it into view and put focus on a handle.
+    if (window.matchMedia('(max-width: 1023px)').matches && window.toggleMenu) window.toggleMenu();
+    var sec = document.getElementById('fav-menu-sec');
+    if (!sec) return;
+    sec.scrollIntoView({ block: 'start' });
+    var grip = sec.querySelector('.fav-grip');
+    if (grip) setTimeout(function () { try { grip.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  document.getElementById('fav-reorder').addEventListener('click', openReorder);
+  document.getElementById('fav-add').addEventListener('click', function () { if (window.DJFav) DJFav.openModal(); });
 
   // ── up next ────────────────────────────────────────────────────────────
 
@@ -274,7 +321,7 @@
     btn.textContent = showAllB ? 'Show fewer' : 'Show all ' + LINKED.length + ' games';
     btn.setAttribute('aria-expanded', String(showAllB));
 
-    renderStrip();
+    renderFavDisc();
     renderUpNext(nextIdx, playedOrig);
   }
 
