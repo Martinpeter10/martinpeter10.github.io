@@ -288,6 +288,7 @@ window.DJToday = (function () {
       if (next !== lsGet(FAV_KEY)) {
         lsSet(FAV_KEY, next);
         if (window.DJFav && DJFav.refresh) DJFav.refresh();
+        emit();
       }
     }
     favDirty = false;
@@ -351,8 +352,32 @@ window.DJToday = (function () {
     }
   });
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  // Any link to a game on another site, anywhere on any page (home rows, the
+  // sidebar, favorites), carries data-linked="<id>". Using it marks that game
+  // played for today. Plain clicks, cmd/ctrl-clicks and middle-clicks all
+  // count; the browser still opens the link as usual.
+  function onLinkedUse(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target.closest && e.target.closest('a[data-linked]');
+    if (!a) return;
+    var id = a.getAttribute('data-linked');
+    if (!isLinkedPlayed(id)) setLinkedPlayed(id, true);
+  }
+  document.addEventListener('click', onLinkedUse);
+  document.addEventListener('auxclick', onLinkedUse);
+
+  // Show today's status beside each of our games in the drawer / sidebar.
+  function paintDrawer() {
+    document.querySelectorAll('#drawer a[data-game]').forEach(function (a) {
+      var s = status(a.getAttribute('data-game'));
+      if (s === 'none') a.removeAttribute('data-status');
+      else a.setAttribute('data-status', s);
+    });
+  }
+  listeners.push(paintDrawer);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { paintDrawer(); boot(); });
+  else { paintDrawer(); boot(); }
 
   return {
     ORIGINALS: ORIGINALS.slice(),

@@ -450,7 +450,7 @@ function updateCountdown() {
 
 // -------------------- Volume --------------------
 function updateSliderTrack(slider) {
-  slider.style.background = `linear-gradient(to right, var(--brand) ${slider.value}%, #4b5563 ${slider.value}%)`;
+  slider.style.background = `linear-gradient(to right, var(--brand) ${slider.value}%, #3a3a40 ${slider.value}%)`;
 }
 
 if (volumeSlider) {
@@ -825,7 +825,7 @@ function showGameOverModal(won) {
 
   // Subtitle
   const sub = document.createElement('p');
-  sub.style.cssText = 'font-size:0.75rem;color:#9ca3af;text-align:center;margin-bottom:14px';
+  sub.style.cssText = 'font-size:0.75rem;color:#8e8e95;text-align:center;margin-bottom:14px';
   sub.textContent = won
     ? 'Guess ' + dailyGameState.currentGuess + ' of 6'
     : 'All 6 guesses used — see you tomorrow!';
@@ -867,7 +867,7 @@ function showGameOverModal(won) {
   const ansBox = document.createElement('div');
   ansBox.style.cssText = 'background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;margin-bottom:12px';
   const ansLbl = document.createElement('p');
-  ansLbl.style.cssText = 'font-size:0.7rem;color:#6b7280;margin-bottom:3px';
+  ansLbl.style.cssText = 'font-size:0.7rem;color:#6e6e76;margin-bottom:3px';
   ansLbl.textContent = 'The answer was:';
   const ansName = document.createElement('p');
   ansName.style.cssText = 'font-size:1.05rem;font-weight:800;color:#fbbf24';
@@ -887,7 +887,7 @@ function showGameOverModal(won) {
   shareBtn.addEventListener('click', shareResults);
 
   const closeBtn = document.createElement('button');
-  closeBtn.style.cssText = 'flex:1;padding:10px 4px;background:#374151;color:#fff;border:none;border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer';
+  closeBtn.style.cssText = 'flex:1;padding:10px 4px;background:#2c2c32;color:#fff;border:none;border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer';
   closeBtn.textContent = 'Close';
   closeBtn.addEventListener('click', function () {
     modal.classList.remove('flex');
@@ -900,7 +900,7 @@ function showGameOverModal(won) {
 
   // Countdown
   const cdRow = document.createElement('p');
-  cdRow.style.cssText = 'font-size:0.7rem;color:#6b7280;text-align:center';
+  cdRow.style.cssText = 'font-size:0.7rem;color:#6e6e76;text-align:center';
   cdRow.textContent = 'Next theme song in ';
   const cdSpan = document.createElement('span');
   cdSpan.id = 'go-countdown';
