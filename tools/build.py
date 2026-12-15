@@ -177,7 +177,29 @@ def icon(gid, bg, ink):
     return s
 
 
+def cover_svg(g):
+    """An illustrated cover from tools/covers/, recoloured to the genre family."""
+    c = ART['covers'][g['id']]
+    f = family(g)
+    src = (ROOT / 'tools/covers' / f'{g["id"]}.svg').read_text()
+    # swap first, so a part that matched the new colour is moved before the
+    # background takes it
+    for old, new in c.get('swap', {}).items():
+        src = re.sub(re.escape(old), new, src, flags=re.I)
+    if c.get('tint'):
+        src = re.sub(re.escape(c['tint']), tint(f['bg'], .2), src, flags=re.I)
+    if c.get('bg_only'):
+        # this colour is also the illustration's (red suits): only the backdrop moves
+        src = src.replace(f'<rect width="200" height="200" fill="{c["bg"]}"/>',
+                          f'<rect width="200" height="200" fill="{f["bg"]}"/>', 1)
+    else:
+        src = re.sub(re.escape(c['bg']), f['bg'], src, flags=re.I)
+    return src
+
+
 def art_svg(g, ours):
+    if ours and g['id'] in ART['covers']:
+        return cover_svg(g)
     f = family(g)
     bg, ink = f['bg'], f['ink']
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">'
