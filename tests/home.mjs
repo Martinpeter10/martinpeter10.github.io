@@ -178,7 +178,9 @@ console.log(`\nhome page  ${BASE}\n`);
   const top = await p.locator('#side-fav-list [data-id="themedle"]').boundingBox();
   await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
   await p.mouse.down();
-  for (let i = 1; i <= 14; i++) await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2 - (grip.y - top.y + 10) * i / 14);
+  // Disc 2 is a grid on desktop (three across), so drag onto the target item, in both directions.
+  const sx = grip.x + grip.width / 2, sy = grip.y + grip.height / 2, tx = top.x + top.width / 2, ty = top.y + top.height / 2;
+  for (let i = 1; i <= 14; i++) await p.mouse.move(sx + (tx - sx) * i / 14, sy + (ty - sy) * i / 14);
   await p.mouse.up();
   await p.waitForTimeout(250);
   check('dragging in Disc 2 reorders and saves', JSON.stringify(await favIds(p)) === '["holdle","themedle","wordle"]', JSON.stringify(await favIds(p)));

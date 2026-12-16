@@ -3144,6 +3144,8 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 .row-meta{font-size:.75rem;color:var(--dj-muted);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.is-progress .row-meta{color:var(--dj-warn)}
 .row-desc,.row-genre-col,.row-status-col{display:none}
+/* Disc 3 keeps each game's one-line description at every width; Disc 2 (favorites) never shows it. */
+.side-b .row-desc{display:block;font-size:.8rem;line-height:1.4;color:var(--dj-muted-2)}
 .badge-new{font-size:.625rem;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--dj-new);color:var(--dj-new-ink)}
 .played-tag{display:flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;font-family:inherit;font-size:.75rem;font-weight:700;color:var(--dj-brand);white-space:nowrap;cursor:pointer}
 /* Hover changes colour only, never size - a tag that shrinks on hover moves
@@ -3190,7 +3192,8 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-a .row.is-progress .row-status-col{color:var(--dj-warn)}
   .side-a .row.is-played .row-status-col{color:var(--dj-brand)}
   .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
-  .side-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
+  /* Disc 2 shares Disc 3's grid: row by row, 1-2-3 then 4-5-6. Dragging works in both directions. */
+  .side-b .list,.side-fav .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
   .up-next{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;padding:12px 18px}
   .up-next-top{flex:1 1 240px}
   .up-next .count{display:none}

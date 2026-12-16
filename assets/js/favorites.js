@@ -338,10 +338,11 @@ window.DJFav = (function () {
     grip.className = 'fav-grip';
     grip.innerHTML = GRIP;   // static
     grip.setAttribute('aria-label', 'Reorder ' + x.title + ', position ' + (i + 1) + ' of ' + n +
-                      '. Drag, or use the up and down arrow keys.');
+                      '. Drag, or use the arrow keys.');
     grip.addEventListener('pointerdown', startDrag);
     grip.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      // Left/right too: on the home page the same list is a grid.
+      var d = (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : 0;
       if (!d) return;
       e.preventDefault();
       if (moveItem(x.id, d)) {
@@ -359,9 +360,13 @@ window.DJFav = (function () {
 
   // ── drag to reorder (pointer events: mouse, touch and pen alike) ───────
   //
-  // The row follows the pointer; as it crosses a neighbour's midpoint the
-  // neighbour moves out of the way in the DOM. On release the order on screen
-  // is saved. No HTML5 drag and drop - it does not work with touch.
+  // The item follows the pointer in both directions, so the same code serves
+  // the sidebar's single column and the home page's grid. When the pointer
+  // is over another item, the dragged one takes that item's place in the DOM
+  // (the grid reflows row by row, 1-2-3 then 4-5-6). Items in one list are
+  // the same size, so after the move the pointer is over the dragged item's
+  // new slot and nothing flickers. On release the order on screen is saved.
+  // No HTML5 drag and drop - it does not work with touch.
 
   var dragging = null;
 
@@ -371,50 +376,52 @@ window.DJFav = (function () {
     var ul = row && row.parentNode;
     if (!row || !ul) return;
     e.preventDefault();
-    var r = row.getBoundingClientRect();
-    dragging = { row: row, ul: ul, grip: e.currentTarget, startY: e.clientY, offset: e.clientY - r.top, moved: false };
-    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    dragging = { row: row, ul: ul, grip: e.currentTarget, startX: e.clientX, startY: e.clientY, moved: false };
+    // Listen on the window, not the handle. Moving the item in the DOM
+    // releases pointer capture, so handle listeners went quiet after the
+    // first swap and the drop was never saved.
     row.classList.add('is-dragging');
     document.documentElement.classList.add('dj-dragging');
-    e.currentTarget.addEventListener('pointermove', onDrag);
-    e.currentTarget.addEventListener('pointerup', endDrag);
-    e.currentTarget.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointermove', onDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+  }
+
+  function follow(d, e) {
+    d.row.style.transform = 'translate(' + (e.clientX - d.startX) + 'px,' + (e.clientY - d.startY) + 'px)';
   }
 
   function onDrag(e) {
     if (!dragging) return;
     var d = dragging;
-    var dy = e.clientY - d.startY;
-    if (Math.abs(dy) > 3) d.moved = true;
-    d.row.style.transform = 'translateY(' + dy + 'px)';
-    var rows = Array.prototype.slice.call(d.ul.children).filter(function (x) { return x !== d.row; });
-    var y = e.clientY;
+    if (Math.abs(e.clientX - d.startX) > 3 || Math.abs(e.clientY - d.startY) > 3) d.moved = true;
+    follow(d, e);
+    var rows = Array.prototype.slice.call(d.ul.children);
     for (var i = 0; i < rows.length; i++) {
-      var rr = rows[i].getBoundingClientRect();
-      var mid = rr.top + rr.height / 2;
-      var before = d.row.compareDocumentPosition(rows[i]) & Node.DOCUMENT_POSITION_PRECEDING;
-      if (before && y < mid) {
-        var oldTop = d.row.getBoundingClientRect().top;
-        d.ul.insertBefore(d.row, rows[i]);
-        d.startY += d.row.getBoundingClientRect().top - oldTop;
-        d.row.style.transform = 'translateY(' + (e.clientY - d.startY) + 'px)';
-        break;
-      }
-      if (!before && y > mid) {
-        var oldTop2 = d.row.getBoundingClientRect().top;
-        d.ul.insertBefore(d.row, rows[i].nextSibling);
-        d.startY += d.row.getBoundingClientRect().top - oldTop2;
-        d.row.style.transform = 'translateY(' + (e.clientY - d.startY) + 'px)';
-      }
+      var t = rows[i];
+      if (t === d.row) continue;
+      var rr = t.getBoundingClientRect();
+      if (e.clientX < rr.left || e.clientX > rr.right || e.clientY < rr.top || e.clientY > rr.bottom) continue;
+      // Measure the slot without the drag offset, move, and carry the offset
+      // over so the item stays under the pointer.
+      d.row.style.transform = '';
+      var old = d.row.getBoundingClientRect();
+      var before = d.row.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_PRECEDING;
+      d.ul.insertBefore(d.row, before ? t : t.nextSibling);
+      var now = d.row.getBoundingClientRect();
+      d.startX += now.left - old.left;
+      d.startY += now.top - old.top;
+      follow(d, e);
+      break;
     }
   }
 
   function endDrag() {
     if (!dragging) return;
     var d = dragging;
-    d.grip.removeEventListener('pointermove', onDrag);
-    d.grip.removeEventListener('pointerup', endDrag);
-    d.grip.removeEventListener('pointercancel', endDrag);
+    window.removeEventListener('pointermove', onDrag);
+    window.removeEventListener('pointerup', endDrag);
+    window.removeEventListener('pointercancel', endDrag);
     d.row.classList.remove('is-dragging');
     document.documentElement.classList.remove('dj-dragging');
     d.row.style.transform = '';
