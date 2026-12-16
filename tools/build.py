@@ -72,16 +72,18 @@ def drawer(cat, page_path, ver):
            link('/', 'Home', page_path == '/'),
            link('/leaderboards/', 'Leaderboards', page_path == '/leaderboards/'),
            '    </div>',
-           '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
-           # Reserve the slot's exact height from the saved count, in case the
-           # browser paints before favorites.js arrives (it does on slow
-           # loads). Heights are fixed in styles.css: 118px empty, 74 + 50n.
-           '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>',
            '    <div class="menu-sec" data-sec="originals">',
            '      <div class="menu-title">DailyJamm originals</div>']
     for g in cat['originals']:
         out.append(link(g['href'], e(g['name']), page_path == g['href'], f' data-game="{g["id"]}"'))
     out += ['    </div>',
+            # Your favorites sits between our games and everyone else's, as
+            # the sidebar always had it.
+            '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
+            # Reserve the slot's exact height from the saved count, in case the
+            # browser paints before favorites.js arrives (it does on slow
+            # loads). Heights are fixed in styles.css: 118px empty, 74 + 50n.
+            '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>',
             '    <div class="menu-sec" data-sec="linked">',
             '      <div class="menu-title">Daily games we love</div>']
     for g in cat['linked']:
