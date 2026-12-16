@@ -3263,3 +3263,9 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 }
 @media (min-width:1200px){ .yr-tiles{grid-template-columns:repeat(6,1fr)} }
 @media (prefers-reduced-motion:reduce){ .yr-tip{transition:none} }
+
+/* ── One-line text that clips (ellipsis) ──
+   overflow:hidden clips to the line box, and with line-height "normal" the
+   DM Sans descenders (g, p, y) hang below it - Safari cut them off ("Video
+   games", "Not played yet"). A real line-height keeps them inside. */
+.row-meta,.fav-name,.fav-tag,.lb-stat-label,.lb-name,.up-next .title,.yr-most-name{line-height:1.45}
