@@ -3207,6 +3207,9 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 
 /* ══ Your year in DailyJamm (leaderboards page, yearreview.js) ═════════════ */
 .yr{margin:0 0 2rem;padding:1.25rem;border-radius:16px;background:var(--dj-panel-2);border:1px solid var(--dj-line);display:flex;flex-direction:column;gap:1.5rem}
+/* Between seasons: one quiet line, not a panel. */
+.yr.yr-teaser{padding:.85rem 1.1rem;gap:0;background:transparent;border-style:dashed}
+.yr-teaser-line{margin:0;font-size:.9rem;color:var(--dj-muted-2)}
 .yr-head{display:flex;flex-direction:column;gap:4px}
 .yr-title{margin:0!important;padding:0!important;border:0!important;font-family:var(--dj-font-display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:var(--dj-ink)}
 .yr-life{margin:0;color:var(--dj-muted-2);font-size:.9rem}

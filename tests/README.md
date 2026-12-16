@@ -66,13 +66,17 @@ reorder, remove; adding a custom link (a `javascript:` one is refused, and a
 name with markup is shown as text); the mobile drawer's Escape / backdrop /
 focus handling.
 
-## yearreview.mjs - "Your year in DailyJamm"
+## yearreview.mjs - "Your <year> in DailyJamm"
 
 Seeds a small known year for the autotest account (our games as `scores`,
 other sites as `linked_marks`, one play 400 days ago that must count only in
-the lifetime line) and checks the leaderboards page states it exactly:
-totals, streaks, most-played order, a highlight, 12 month bars. Also hidden
-signed out, and no sideways scroll on a phone. Needs `SB_TOKEN`.
+the lifetime line) and opens the dev preview (`?yearreview=<this year>`) to
+check the page states it exactly: the title's year, totals, streaks,
+most-played order, a highlight, January-to-December month bars. Then, with
+no preview, the real season: the one-line teaser between seasons, the
+season dates (Dec 1 - Jan 15, never before 2027) and the year the teaser
+promises. Also hidden signed out, and no sideways scroll on a phone. Needs
+`SB_TOKEN`; the preview only works on dev and localhost.
 
 ## curated.mjs - the catalog and every drawer agree
 

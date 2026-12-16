@@ -1,9 +1,18 @@
-// "Your year in DailyJamm" - the top of the leaderboards page (v4.0.0).
+// "Your <year> in DailyJamm" - a once-a-year review at the top of the
+// leaderboards page (v4.0.0, first shown December 2027).
 //
-// One RPC, get_year_review (migration 0018), signed in only. Lifetime is just
-// the running total of daily games; everything else is the rolling last 12
-// months, so the section is worth coming back to all year rather than once in
-// December.
+// It is SEASONAL, like a music app's year-end recap: shown Dec 1 - Jan 15 for
+// that calendar year, and the rest of the year signed-in players see a
+// one-line teaser instead. FIRST_YEAR is 2027 - production only has our games
+// from Oct 17 2026 (accounts launched) and no other-site plays at all before
+// v4, so 2026 would be a thin first impression.
+//
+// Preview: on DEV only (DJConfig.env === 'dev', which includes localhost),
+// add ?yearreview to the leaderboards URL to see it now, or ?yearreview=2026
+// for a given year. Nowhere else does the parameter do anything.
+//
+// One RPC, get_year_review(p_year) (migration 0018), signed in only. Lifetime
+// is just the running total of daily games; everything else is that year.
 //
 // "Played" means: one of our games FINISHED (a scores row), or a game on
 // another site marked played (followed from DailyJamm, or marked by hand).
@@ -27,6 +36,36 @@
   var MONTH_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
                     'September', 'October', 'November', 'December'];
   var TOP = 10;   // most-played rows before "Show all"
+  var FIRST_YEAR = 2027;
+  var OPEN = { month: 12, day: 1 }, CLOSE = { month: 1, day: 15 };   // Dec 1 - Jan 15
+
+  /** Today's puzzle date (America/Chicago) as [y, m, d]. */
+  function today() {
+    var iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    return iso.split('-').map(Number);
+  }
+
+  /** Which year's review is open today, or null between seasons. */
+  function openYear(t) {
+    if (t[1] === OPEN.month && t[2] >= OPEN.day) return t[0];
+    if (t[1] === CLOSE.month && t[2] <= CLOSE.day) return t[0] - 1;
+    return null;
+  }
+
+  /** The year the teaser promises next. */
+  function nextYear(t) {
+    var y = t[1] === 12 ? t[0] + 1 : t[0];
+    return Math.max(FIRST_YEAR, y);
+  }
+
+  /** Dev-only preview: ?yearreview or ?yearreview=YYYY. null when not previewing. */
+  function preview() {
+    if (!(window.DJConfig && DJConfig.env === 'dev')) return null;
+    var q = new URLSearchParams(location.search);
+    if (!q.has('yearreview')) return null;
+    var y = parseInt(q.get('yearreview'), 10);
+    return { year: y >= 2026 && y <= 2100 ? y : null };
+  }
   var showAll = false;
   var data = null;
 
@@ -116,9 +155,10 @@
     var d = data;
     root.textContent = '';
 
+    var Y = d.year;
     var head = el('div', 'yr-head');
-    head.appendChild(el('span', 'eyebrow', 'Last 12 months'));
-    var h2 = el('h2', 'yr-title', 'Your year in DailyJamm');
+    head.appendChild(el('span', 'eyebrow', (previewing ? 'Preview \u00b7 ' : '') + 'Year in review'));
+    var h2 = el('h2', 'yr-title', 'Your ' + Y + ' in DailyJamm');
     h2.id = 'yr-title-h';
     head.appendChild(h2);
     var life = d.lifetime || {};
@@ -127,11 +167,12 @@
         new Date(life.since + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }) +
         ', across ' + plural(life.days, 'day', 'days')
       : 'Your year starts with your first game.'));
+    if (d.current) head.appendChild(el('p', 'yr-sub', 'So far: January 1 to today. It keeps counting until the year is out.'));
     root.appendChild(head);
 
     var t = d.totals || {};
     if (!t.plays) {
-      root.appendChild(el('p', 'yr-empty', 'Nothing in the last 12 months yet. Finish one of our games, or follow a link to one of the daily games we love, and it counts here.'));
+      root.appendChild(el('p', 'yr-empty', 'Nothing in ' + Y + ' yet. Finish one of our games, or follow a link to one of the daily games we love, and it counts here.'));
       return;
     }
 
@@ -143,7 +184,10 @@
     tiles.appendChild(tile(n(t.days), 'Days played'));
     tiles.appendChild(tile(String(t.per_day), 'Games per day', 'on days you played'));
     tiles.appendChild(tile(n(s.longest), 'Longest streak', s.longest === 1 ? 'day in a row' : 'days in a row'));
-    tiles.appendChild(tile(n(s.current), 'Current streak', s.current ? 'keep it going today' : 'play today to start one'));
+    // Only a year still in progress has a current streak (null otherwise).
+    if (s.current !== null && s.current !== undefined) {
+      tiles.appendChild(tile(n(s.current), 'Current streak', s.current ? 'keep it going today' : 'play today to start one'));
+    }
     tiles.appendChild(tile(n(s.full_mix_days), 'Full mix days', 'every one of our games'));
     root.appendChild(tiles);
 
@@ -184,7 +228,7 @@
       var parts = m.month.split('-');
       return { plays: m.plays, m: Number(parts[1]) - 1, y: parts[0] };
     });
-    var mfig = bars(months, 'Games played each month, last 12 months',
+    var mfig = bars(months, 'Games played each month, ' + Y,
       function (x) { return MONTH[x.m]; }, function (x) { return MONTH_LONG[x.m] + ' ' + x.y; }, 'yr-months');
     mfig.insertBefore(el('figcaption', 'yr-cap', 'Games each month'), mfig.firstChild);
     pat.appendChild(mfig);
@@ -205,7 +249,7 @@
     facts.appendChild(wfig);
     var side = el('div', 'yr-fact-tiles');
     if (favGenre) side.appendChild(tile(favGenre, 'Favorite category', plural(genres[favGenre], 'game', 'games')));
-    if (d.first) side.appendChild(tile(nameOf(d.first.game), 'First game of the 12 months', niceDate(d.first.day)));
+    if (d.first) side.appendChild(tile(nameOf(d.first.game), 'First game of ' + Y, niceDate(d.first.day)));
     facts.appendChild(side);
     pat.appendChild(facts);
     root.appendChild(pat);
@@ -239,13 +283,32 @@
     }
   }
 
+  var previewing = false;
+
+  function teaser(t) {
+    var y = nextYear(t);
+    root.textContent = '';
+    root.className = 'yr yr-teaser';
+    root.appendChild(el('p', 'yr-teaser-line',
+      'Your ' + y + ' in DailyJamm arrives ' + (y > t[0] ? 'next December' : 'in December') + '. Keep playing!'));
+    root.hidden = false;
+  }
+
   function load() {
     if (!(window.DJAccount && DJAccount.isReady && DJAccount.isReady())) { root.hidden = true; return; }
-    Promise.resolve().then(function () { return DJAccount.rpc('get_year_review'); })
+    var t = today();
+    var pv = preview();
+    var year = pv ? (pv.year || null) : openYear(t);
+    previewing = !!pv;
+    // Between seasons (and every season before FIRST_YEAR), no RPC at all.
+    if (!pv && (year === null || year < FIRST_YEAR)) { teaser(t); return; }
+    root.className = 'yr';
+    var args = year ? { p_year: year } : {};
+    Promise.resolve().then(function () { return DJAccount.rpc('get_year_review', args); })
       .then(function (res) {
         if (res && res.error) throw res.error;
         var d = res && res.data;
-        if (!d || !d.signed_in) { root.hidden = true; return; }
+        if (!d || !d.signed_in || d.error) { root.hidden = true; return; }
         data = d;
         root.hidden = false;
         render();
@@ -263,5 +326,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.DJYear = { reload: load };
+  window.DJYear = { reload: load, openYear: openYear, nextYear: nextYear };
 })();
