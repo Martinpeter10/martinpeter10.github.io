@@ -17,6 +17,15 @@
 #
 # No secrets needed: these are the publishable keys, which already ship in
 # every page of the site by design.
+#
+# WHAT IT CALLS: dj_today(), as anon. It used to call get_site_stats, until
+# migration 0015 made the leaderboard functions signed-in only - from then on
+# every run failed with 401 "permission denied for function get_site_stats"
+# on each schema 0015 had reached (dev first, Dec 2026), and GitHub emailed
+# about it every night. dj_today keeps anon on purpose (0015 says so), returns
+# only the Chicago date, and is still a real database query, which is what
+# keeps a project from pausing. If you ever revoke anon from dj_today, change
+# this ping in the same commit.
 name: Supabase keepalive
 
 on:
@@ -38,12 +47,12 @@ jobs:
             for attempt in 1 2 3 4 5 6; do
               if [ -n "$profile" ]; then
                 code=$(curl -s -o /tmp/out.json -w '%{http_code}' --max-time 30 \
-                  -X POST "$url/rest/v1/rpc/get_site_stats" \
+                  -X POST "$url/rest/v1/rpc/dj_today" \
                   -H "apikey: $key" -H "Content-Profile: $profile" \
                   -H 'content-type: application/json' -d '{}')
               else
                 code=$(curl -s -o /tmp/out.json -w '%{http_code}' --max-time 30 \
-                  -X POST "$url/rest/v1/rpc/get_site_stats" \
+                  -X POST "$url/rest/v1/rpc/dj_today" \
                   -H "apikey: $key" -H 'content-type: application/json' -d '{}')
               fi
               if [ "$code" = "200" ]; then
