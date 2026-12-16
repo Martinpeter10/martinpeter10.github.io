@@ -169,6 +169,8 @@
     var meta = el('span', 'row-meta', g.genre + ' · ' + g.site + ' ');
     svg(meta, OUT);
     txt.appendChild(meta);
+    // Shown on Disc 3 only (CSS); a favorite needs no introduction.
+    if (g.desc) txt.appendChild(el('span', 'row-desc', g.desc));
     a.appendChild(txt);
     li.appendChild(a);
 

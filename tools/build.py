@@ -140,7 +140,8 @@ def side_b(cat):
             f'<li class="row"><a class="row-link" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer" data-linked="{g["id"]}">'
             f'<span class="dj-cover is-sleeve dj-s-48"><img src="/assets/img/covers/{g["id"]}.svg" alt="" width="48" height="48" loading="lazy"></span>'
             f'<span class="row-text"><span class="row-title">{e(g["name"])}<span class="sr-only"> (opens {e(g["site"])} in a new tab)</span></span>'
-            f'<span class="row-meta">{e(g["genre"])} &middot; {e(g["site"])} {OUT}</span></span></a>'
+            f'<span class="row-meta">{e(g["genre"])} &middot; {e(g["site"])} {OUT}</span>'
+            f'<span class="row-desc">{e(g["desc"])}</span></span></a>'
             f'{heart(g["id"], g["name"])}</li>')
     return '\n'.join('        ' + r for r in rows)
 
