@@ -1435,6 +1435,8 @@ which bypasses RLS. **Do not "fix" it by adding a policy.**
 out. Everything else is `authenticated` only, and `get_game_global` is deliberately among them so
 the Everyone tab is a real sign-in incentive rather than a cosmetic one.
 
+**`dj_today` must keep `anon`: the nightly keepalive (`.github/workflows/supabase-keepalive.yml`) pings it, signed out, to stop free-tier projects pausing.** It pinged `get_site_stats` until migration 0015 made that signed-in only, and every run then failed (401) on each schema 0015 had reached - GitHub emails the repo owner about each failed run. Revoke anon from `dj_today` and the keepalive must change in the same commit.
+
 **Four functions are dead and should be dropped** when a hand-run SQL session is available:
 `get_leaderboard`, the 3-arg `get_game_board`, and in `app_dev` only `get_period_summary` and
 `get_my_lifetime`. Nothing in `/assets/js` calls them. `DROP` is refused through the MCP tooling,
