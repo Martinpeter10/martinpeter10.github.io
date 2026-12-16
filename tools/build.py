@@ -39,6 +39,7 @@ HERO_INIT = '''<script>(function(){try{
   var day=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   var wd=new Date(day+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"long",timeZone:"UTC"});
   document.getElementById("mix-title").textContent=wd+" Jamm";
+  var st=document.getElementById("mix-stripe");if(st)st.setAttribute("fill",["#FF5E7E","#FF7A3D","#FFC93C","#2EC4B6","#3D8BFF","#8B6CFF","#E8443A"][new Date(day+"T12:00:00Z").getUTCDay()]);
   var c=document.getElementById("mix-cassette");c.textContent=wd.toUpperCase()+" JAMM";
   c.setAttribute("font-size","14");if(c.getComputedTextLength&&c.getComputedTextLength()>124){c.setAttribute("textLength","124");c.setAttribute("lengthAdjust","spacingAndGlyphs")}
   var p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
