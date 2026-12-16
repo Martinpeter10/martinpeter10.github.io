@@ -1,24 +1,26 @@
--- GENERATED FROM 0018_year_review.sql - DO NOT EDIT BY HAND.
--- Target schema: app_tst
--- Regenerate with ./generate.sh after changing the template.
-
 -- ═══════════════════════════════════════════════════════════════════════════
--- DailyJamm v4.0.0 - "Your year in DailyJamm" on the leaderboards page.
+-- DailyJamm v4.0.0 - "Your <year> in DailyJamm" (a Wrapped) on the leaderboards page.
 -- Template; app_tst must be substituted. Regenerate with ./generate.sh
 --
--- One call, signed in only, returns the player's own review:
+-- One call, signed in only, returns the player's own review of ONE CALENDAR
+-- YEAR (Jan 1 - Dec 31, ending today if the year is not over):
 --
 --   lifetime   - every daily game ever recorded (ours + other sites)
---   rolling 12 months (the last 365 puzzle days, ending today):
+--   the year:
 --     totals      games played, days active, average per active day
 --     games       most played, ours and other sites mixed, in order
---     streaks     longest and current run of days playing anything;
---                 days every one of our games was finished
---     months      12 month buckets, empty months included
+--     streaks     longest run of days playing anything; the current run
+--                 (current year only); days every one of our games was finished
+--     months      Jan..Dec buckets of that year, empty months included
 --     weekdays    plays by weekday
 --     highlights  per our game: plays, best result, the game's own
 --                 "notable" count (perfect Chain Links, boxes shut...)
---     first       the first game in the window
+--     first       the first game of the year
+--
+-- WHICH YEAR. get_year_review(p_year). Omitted, it is the year a Wrapped
+-- opened today would show: in January the year just ended, otherwise this
+-- year. The client decides WHEN to show it (Dec 1 - Jan 15, first in 2027,
+-- see yearreview.js); the server only bounds p_year to 2026..this year.
 --
 -- WHAT COUNTS AS PLAYED. Our games: a `scores` row, which submit_score writes
 -- once per player per game per day when the game is FINISHED (signed-out
@@ -27,8 +29,8 @@
 --
 -- RETENTION CHANGE. linked_marks used to be pruned after 30 days, which made
 -- a year of other-site games impossible. They are now kept 400 days (13
--- months and a bit, so the rolling year is always whole). The privacy policy
--- says so. scores were never pruned.
+-- months and a bit, so a whole calendar year is always there in January).
+-- The privacy policy says so. scores were never pruned.
 --
 -- Nothing here ranks anyone and nothing is public: it reads only auth.uid()'s
 -- rows. Granted to `authenticated` alone.
@@ -73,7 +75,11 @@ $$;
 
 
 -- ── the review ───────────────────────────────────────────────────────────
-create or replace function get_year_review()
+-- The zero-argument version from the first draft of this migration (dev only)
+-- must go: two candidates for a call with no arguments is PGRST203.
+drop function if exists get_year_review();
+
+create or replace function get_year_review(p_year int default null)
 returns jsonb
 language plpgsql
 security definer
@@ -82,14 +88,25 @@ stable
 as $$
 declare
   v_user   uuid := auth.uid();
-  v_end    date := dj_today();
-  v_start  date := dj_today() - 364;
+  v_today  date := dj_today();
+  v_year   int;
+  v_start  date;
+  v_end    date;
   v_ours   int  := (select count(*) from game_defs);
   v_out    jsonb;
 begin
   if v_user is null then
     return jsonb_build_object('signed_in', false);
   end if;
+
+  v_year := coalesce(p_year,
+    case when extract(month from v_today) = 1 then extract(year from v_today)::int - 1
+         else extract(year from v_today)::int end);
+  if v_year < 2026 or v_year > extract(year from v_today)::int then
+    return jsonb_build_object('signed_in', true, 'error', 'bad_year');
+  end if;
+  v_start := make_date(v_year, 1, 1);
+  v_end   := least(make_date(v_year, 12, 31), v_today);
 
   with plays as (
     select 'ours'::text as src, s.game, s.day, s.score, s.created_at
@@ -115,11 +132,8 @@ begin
   months as (
     select to_char(m, 'YYYY-MM') as month,
            (select count(*) from win w where date_trunc('month', w.day) = m) as plays
-      -- Exactly 12 buckets ending this month. (From v_start's month it was 13,
-      -- with two Decembers.) Plays older than the oldest bucket still count
-      -- everywhere else; they just have no bar.
-      from generate_series(date_trunc('month', v_end::timestamp) - interval '11 months',
-                           date_trunc('month', v_end::timestamp), interval '1 month') m
+      from generate_series(make_date(v_year, 1, 1)::timestamp,
+                           make_date(v_year, 12, 1)::timestamp, interval '1 month') m
   ),
   weekdays as (
     select d as dow, (select count(*) from win w where extract(isodow from w.day) = d) as plays
@@ -153,6 +167,8 @@ begin
   )
   select jsonb_build_object(
     'signed_in', true,
+    'year', v_year,
+    'current', v_end = v_today,
     'from', v_start,
     'to', v_end,
     'lifetime', jsonb_build_object(
@@ -169,9 +185,11 @@ begin
                     else round((select count(*) from win)::numeric / count(*), 1) end from days)),
     'streaks', jsonb_build_object(
       'longest', coalesce((select max(len) from islands), 0),
-      -- A run still counts as current if it reached yesterday: today is not over.
-      'current', coalesce((select len from islands where last_day >= v_end - 1
-                            order by last_day desc limit 1), 0),
+      -- Only a year still in progress has a current run. A run that reached
+      -- yesterday still counts: today is not over.
+      'current', case when v_end = v_today then
+                   coalesce((select len from islands where last_day >= v_today - 1
+                              order by last_day desc limit 1), 0) end,
       'full_mix_days', (select count(*) from full_mix)),
     'games', coalesce((select jsonb_agg(jsonb_build_object(
                 'src', src, 'game', game, 'plays', plays, 'last', last_day)
@@ -190,12 +208,12 @@ begin
 end;
 $$;
 
-revoke all on function get_year_review() from public, anon;
-grant execute on function get_year_review() to authenticated;
+revoke all on function get_year_review(int) from public, anon;
+grant execute on function get_year_review(int) to authenticated;
 
 do $$
 begin
-  if has_function_privilege('anon', 'app_tst.get_year_review()', 'execute') then
+  if has_function_privilege('anon', 'app_tst.get_year_review(int)', 'execute') then
     raise exception '0018: get_year_review is executable by anon';
   end if;
 end $$;
