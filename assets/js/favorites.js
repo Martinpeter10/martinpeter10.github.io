@@ -253,7 +253,7 @@ window.DJFav = (function () {
       sec = document.createElement('div');
       sec.className = 'menu-sec fav-sec';
       sec.id = 'fav-menu-sec';
-      var anchor = drawer.querySelector('.menu-main');
+      var anchor = drawer.querySelector('[data-sec="originals"]') || drawer.querySelector('.menu-main');
       if (anchor) anchor.insertAdjacentElement('afterend', sec);
       else drawer.appendChild(sec);
     }

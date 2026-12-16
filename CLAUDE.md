@@ -166,8 +166,8 @@ Every page uses this header - no Tailwind classes on the `<header>` or brand lin
 
 1. Logo + close button
 2. Home, Leaderboards
-3. **Your favorites** - NOT in the markup; `favorites.js` injects it here at runtime (it is per player), always, with an empty-state hint
-4. **DailyJamm originals** (each link has `data-game`, and `today.js` adds `data-status` so the sidebar shows Played / In progress)
+3. **DailyJamm originals** (each link has `data-game`, and `today.js` adds `data-status` so the sidebar shows Played / In progress)
+4. **Your favorites** - NOT in the markup; `favorites.js` fills the empty `#fav-menu-sec` slot here at runtime (it is per player), always, with an empty-state hint. Same order as the home page's discs: ours, yours, everyone else's
 5. **Daily games we love** (each link has `data-linked`, so following it marks it played)
 6. **Info** (About / Releases / Terms / Privacy) - always last
 
