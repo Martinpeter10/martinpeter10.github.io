@@ -4,7 +4,6 @@
   <g fill="#FFF1D6"><circle cx="30" cy="30" r="2.5"/><circle cx="60" cy="56" r="2"/><circle cx="110" cy="22" r="2.5"/><circle cx="180" cy="110" r="2"/><circle cx="22" cy="140" r="2.5"/></g>
   <path d="M40 80 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#FFE27A"/>
   <path d="M168 140 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#FF5E7E"/>
-  <path d="M150 180 C 120 150, 170 130, 140 104 S 120 70, 150 62" stroke="#FF5E7E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
   <path d="M62 164 L98 38 Q102 30 106 40 L120 92 Q140 96 132 110 L140 164 Z" fill="#1B1033"/>
   <rect x="66" y="140" width="72" height="12" fill="#FFC93C"/>
   <ellipse cx="100" cy="166" rx="64" ry="14" fill="#1B1033"/>
