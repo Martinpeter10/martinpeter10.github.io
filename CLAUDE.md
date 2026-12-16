@@ -167,6 +167,8 @@ Every page uses this header - no Tailwind classes on the `<header>` or brand lin
 5. **Daily games we love** (each link has `data-linked`, so following it marks it played)
 6. **Info** (About / Releases / Terms / Privacy) - always last
 
+Each section heading is coloured with a small ring before it (`--menu-accent`): originals green, favorites pink, games we love yellow, Info grey, with a hairline between sections. **The home page's disc badges use the same three colours** (Disc 1 green, Disc 2 pink, Disc 3 yellow), so a section reads the same in both places. The ring and hairline are drawn so they add no height - the favorites slot's reserved height must stay exact.
+
 `tools/` is excluded from both deploys (`.assetsignore`, `_config.yml`).
 
 Every page loads the shared scripts in this order, all `defer`: `menu.js` -> `catalog.js` -> `favorites.js` -> `vendor/supabase.js` -> `dj-config.js` -> `account.js` -> (`globalstats.js`) -> `store.js` -> `today.js` -> (`home.js` on the home page) -> `notify.js`.
@@ -438,11 +440,11 @@ That is all: Disc 3, the favorites catalog, the sleeve and the "played" mark all
 
 The home page is **today's mix**. Top to bottom:
 
-1. **Hero** - the cassette cover (inline SVG so its label can say `TUESDAY JAMM`), eyebrow "Your DailyJamm for today", `<h1>` "<Weekday> Jamm", today's progress, and when new puzzles arrive. **The weekday is the PUZZLE day (America/Chicago), not the player's**: at 10:30pm in California the puzzles on the page are already tomorrow's, and a heading naming today would sit over tomorrow's progress. What is local is the reset time - "New puzzles at 10:00 PM your time" (just "midnight" when the player is on Chicago time).
+1. **Hero** - the cassette cover (inline SVG so its label can say `TUESDAY JAMM`), eyebrow "Your DailyJamm for today", `<h1>` "<Weekday> Jamm", today's progress, and when new puzzles arrive. **The weekday is the PUZZLE day (America/Chicago), not the player's**: at 10:30pm in California the puzzles on the page are already tomorrow's, and a heading naming today would sit over tomorrow's progress. What is local is the reset time - "New puzzles at 10:00 PM your time" (just "midnight" when the player is on Chicago time). **Each weekday has its own colour** on the cassette label's stripe (`#mix-stripe`), Sunday first: pink, orange, yellow, teal, blue, violet, red. The list is in two places that must match - `DAY_COLORS` in `home.js` and the first-paint script `tools/build.py` writes into `index.html`.
 2. **`home-about`** - the paragraph naming every game (SEO; see checklist step 9).
-3. **Disc 1, "DailyJamm originals"** (`#side-a`) - numbered rows in release order: cover, name (NEW badge from `isNew`), description, genre, today's status, heart.
+3. **Disc 1, "DailyJamm originals"** (`#side-a`) - numbered rows in release order: cover, name (NEW badge from `isNew`), description (desktop), genre, status (the desktop column is headed **Status**), heart.
 4. **Disc 2, "Your favorites"** (`#side-fav`) - only when the player has favorites; their order, same row shapes as the disc each game comes from (status for ours, Played mark for theirs, site for custom links). Each row has the same **drag handle** as the sidebar (`DJFav.makeGrip`) and a **red x** instead of a heart - it is a favorite already. Both lists reorder the one `dj_favorites` list, so they always match; `home.js` skips re-rendering while `DJFav.isDragging()`. On desktop Disc 2 is a grid like Disc 3, filled row by row (1-2-3, then 4-5-6); dragging follows the pointer in both directions and the item takes whichever slot it is over, so the same code serves the sidebar's column. Arrow keys move one place (left/up back, right/down forward). **+ Add your own** opens the dialog.
-5. **Disc 3, "Daily games we love"** (`#side-b`) - sleeve, name, genre and site, heart. Following the link marks it played; a **Played** tag clears the mark. All 20 show on mobile too - there is no "Show all". **The disc numbers follow what is on the page**: with no favorites there is no Disc 2 and this one is labelled Disc 2 (`data-disc` badges, set by `home.js`).
+5. **Disc 3, "Daily games we love"** (`#side-b`) - sleeve, name, genre and site, the game's one-line description (at every width; Disc 2 never shows descriptions - a favorite needs no introduction), heart. Following the link marks it played; a **Played** tag clears the mark. All 20 show on mobile too - there is no "Show all". **The disc numbers follow what is on the page**: with no favorites there is no Disc 2 and this one is labelled Disc 2 (`data-disc` badges, set by `home.js`).
 6. **"Up next" bar** - sticky at the bottom: the first original not finished (an in-progress one counts, labelled "Keep going"), with a progress bar. All ten finished: "Today's mix complete", linking to Disc 3.
 
 Each section heading keeps its **"?" help popover** (`.sec-help` / `.sec-desc`, hover on mouse devices, tap on touch, Escape closes; logic inline in `index.html`).
@@ -624,7 +626,7 @@ through `dj_score_queue` anyway, and `submit_score` keeps one row per player per
 
 ## Leaderboards (`/leaderboards/`, `/assets/js/leaderboards.js`)
 
-A page, not a modal. **Per-game stats modals are unchanged** and stay the place for your own
+A page, not a modal. Its top slot holds the seasonal **year in review** (see that section) - a one-line teaser most of the year. **Per-game stats modals are unchanged** and stay the place for your own
 numbers; the leaderboards page is for comparing against other players.
 
 **The trophy button is injected by `menu.js`**, not hardcoded - same reasoning as the account
@@ -700,23 +702,42 @@ came from a browser and cannot be verified.
 
 ---
 
-## Your year in DailyJamm (`/assets/js/yearreview.js`, migration 0018)
+## Year in review - "Your <year> in DailyJamm" (`/assets/js/yearreview.js`, migration 0018)
 
-The top of the leaderboards page, signed in only, hidden otherwise. One RPC, `get_year_review()`,
-reading only `auth.uid()`'s rows; `authenticated` only.
+A **once-a-year** look back, like a music app's year-end recap, at the top of the leaderboards
+page. Signed in only; signed out the section is hidden.
+
+**Seasonal, on purpose.** It covers one **calendar year** and is shown **Dec 1 - Jan 15** (in
+January, the year just ended). The rest of the year signed-in players see a **one-line teaser**
+("Your 2027 in DailyJamm arrives in December. Keep playing!") and no RPC is made. **The first
+one is 2027** (`FIRST_YEAR`): production has our games only from Oct 17 2026, when accounts
+launched, and no other-site plays at all before v4.0.0, so a 2026 one would be a thin first
+impression. The window and the first year are constants at the top of `yearreview.js`.
+
+**Previewing it any time: dev only.** On dev (`DJConfig.env === 'dev'`, which includes localhost)
+add `?yearreview` to `/leaderboards/` for the current year, or `?yearreview=2026` for a given one.
+The parameter does nothing on tst or prod. The panel says "Preview" when it is one.
+`tests/yearreview.mjs` uses it.
+
+**One RPC, `get_year_review(p_year int default null)`**, reading only `auth.uid()`'s rows;
+`authenticated` only. Omitted, `p_year` is the year a review opened today would show; the server
+only bounds it to 2026..this year (`bad_year` otherwise). The zero-argument draft of the function
+is dropped by the migration - two candidates for a no-argument call is `PGRST203`.
 
 **Lifetime is only the running total** of daily games played (and days, and since when).
-**Everything else is a rolling 12 months** - the last 365 puzzle days - so the section is worth
-checking all year rather than once in December: totals (games, days played, games per day played),
-streaks (longest and current run of days playing anything - a run that reached yesterday is still
-current; days every one of our games was finished), most played (ours and other sites' together,
-in order), 12 month buckets ending this month (empty months included), weekdays, favorite category
-(summed client-side from catalog genres), first game in the window, and per-game highlights: best
+**Everything else is that year**, Jan 1 to Dec 31 (to today while it is still running): totals
+(games, days played, games per day played), streaks (longest run of days playing anything; the
+**current** run only for the year in progress - `null` otherwise, and the tile is left out; days
+every one of our games was finished), most played (ours and other sites' together, in order),
+**January-to-December** month buckets (empty months included), weekdays, favorite category
+(summed client-side from catalog genres), first game of the year, and per-game highlights: best
 result in that game's own terms and the game's own `notable_*` count from `game_defs`.
 
 **"Played" = our game FINISHED** (a `scores` row) **or another site's game marked** (`linked_marks`).
-That is why migration 0018 changed `linked_marks` pruning from 30 days to **400** - a rolling year
-of other-site plays needs them - and the privacy policy says 13 months. `scores` was never pruned.
+That is why migration 0018 changed `linked_marks` pruning from 30 days to **400** - a whole
+calendar year of other-site plays must still be there in January - and the privacy policy says 13
+months. **The retention change has to ship with v4.0.0** even though the first review is 2027,
+or early-2027 marks are gone by December. `scores` was never pruned.
 
 The month and weekday charts are single-series bars (one hue, no legend) with a hover tooltip per bar
 and a visually hidden table. **Tooltips at either end anchor inward** - centred, the invisible ones
@@ -1074,7 +1095,7 @@ the seen flag so the bell returns - useful for testing from the console).
 
 ## Favorites System (`/assets/js/favorites.js`)
 
-Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showIntro, refresh, list, isFav, toggle, heartButton, art, linkTo, onChange }`.
+Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showIntro, refresh, list, isFav, remove, makeGrip, isDragging, toggle, heartButton, art, linkTo, onChange }`.
 
 **localStorage**: `dj_favorites` - an ordered array of `{ type:'site', id }` (any catalog game) and `{ type:'custom', id:'c<timestamp><rand>', title, url, icon }`. `load()` validates every item on read (unknown ids, bad shapes, duplicates and non-http(s) URLs are dropped), so corrupt data cannot break boot. Signed in, `today.js` mirrors it to the account.
 
@@ -1082,10 +1103,11 @@ Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showI
 
 **What it renders:**
 - **Hearts**: any `button[data-fav="<id>"]` anywhere. One delegated click handler toggles; `aria-pressed` and the label are repainted after every change. `DJFav.heartButton(id, name)` builds one.
-- **Your favorites** in the drawer / sidebar (`#fav-menu-sec`, after `.menu-main`): count, empty hint, and per row a **drag handle**, the art, name and tag, and a remove button, then "+ Add your own link".
-- **Drag to reorder** uses **pointer events on the handle** (`touch-action:none`), so mouse, touch and pen all work - HTML5 drag and drop does not work on touch. The item follows the pointer in both directions and takes the slot of whatever item it is over (the home page's Disc 2 is a grid), and the order on screen is saved on release. **The arrow keys on the handle** does the same for keyboard users and keeps focus on the moved handle. The section is never rebuilt mid-drag.
+- **Your favorites** in the drawer / sidebar (`#fav-menu-sec`, after DailyJamm originals): count, empty hint, and per row a **drag handle**, the art, name and tag, and a remove button, then "+ Add your own link".
+- **Drag to reorder** uses **pointer events on the handle** (`touch-action:none`), so mouse, touch and pen all work - HTML5 drag and drop does not work on touch. The item follows the pointer in both directions and takes the slot of whatever item it is over (the home page's Disc 2 is a grid), and the order on screen is saved on release. **The arrow keys on the handle** do the same for keyboard users and keeps focus on the moved handle. The section is never rebuilt mid-drag.
 - **Add-a-link dialog** and **intro** are built on first use and appended to `<body>`, so both work on any page.
-- `DJFav.art(item, size)` draws album art for ours and a record sleeve for everyone else's (custom links get their chosen icon on the sleeve). The home page uses it so both places match.
+- `DJFav.art(item, size)` returns the generated cover for any catalog game (`/assets/img/covers/<id>.svg` - see Branding) and a CSS record sleeve with the chosen icon for a custom link. The home page and the year in review use it so every place matches.
+- **Drag listens on the window, not the handle.** Moving the dragged item in the DOM releases pointer capture, so listeners on the handle went silent after the first swap and the drop was never saved (found in v4.0.0 testing; it had been broken in the one-column version too). `pointermove`/`pointerup`/`pointercancel` go on `window` and come off in `endDrag`.
 
 **URL safety**: `safeUrl()` accepts only `http:`/`https:` (parsed via `new URL`); schemeless input gets `https://`; `javascript:` and other schemes are rejected with an inline error. All user text is rendered via `textContent`. The only `innerHTML` is static strings (`ICONS`, `HEART`, `GRIP`, the dialog and intro markup).
 
@@ -1530,6 +1552,7 @@ All pages include `<meta name="referrer" content="strict-origin-when-cross-origi
   CSS baselines - and assert on rendered height or computed display, never on `el.hidden`, which
   stayed perfectly `true` the whole time the button was on screen.
 
+- **One-line ellipsis text needs a real line-height**: `overflow:hidden` clips to the line box, and with `line-height:normal` DM Sans descenders (g, p, y) hang below it - Safari cut them off. Every `white-space:nowrap;overflow:hidden;text-overflow:ellipsis` element sets `line-height:1.45` (one rule near the end of `styles.css`); add new ones to it.
 - **Curly quotes**: Always use straight quotes in JS (`'` and `"`, never `'` `'` `"` `"`). Curly quotes in onclick handlers cause silent JS failures.
 - **Nav sync**: The drawer is generated on every page by `tools/build.py` from `catalog.js`. Never hand-edit a page's `<nav id="drawer">` - re-run the tool (`--check` and `tests/curated.mjs` catch drift). "Your favorites" is the exception: `favorites.js` injects it at runtime and it must NOT be in the markup.
 - **Inline header CSS**: Never define `.site-header`, `.site-brand`, `.hamburger`, `.backdrop`, `.drawer`, or `.menu-*` CSS inside a page's `<style>` block. All of that lives in `/assets/css/styles.css`. Duplicating it inline causes visual inconsistency across pages (different font sizes, colors, blur values) and was the root cause of the "DailyJamm moves and changes style" bug. Every page must link styles.css and use `class="site-header"` / `class="site-brand"` with no extra Tailwind classes on those elements.

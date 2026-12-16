@@ -197,18 +197,18 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 
 **A whole new look: your DailyJamm for today**
 
-- **A whole new look.** DailyJamm has been redesigned from top to bottom - every page, every game, every pop-up - with a darker, cleaner style, new fonts and album art for all ten of our games.
-- **Your DailyJamm for today.** The home page is now today's mix, named for the day ("Tuesday Jamm"). Disc 1 is our ten games in order, with whether you have played each one today; Disc 2 is your own favorites, in your order, whenever you have some; and the last disc is the daily games we love from around the web.
+- **A whole new look.** DailyJamm has been redesigned from top to bottom - every page, every game, every pop-up - with a darker, cleaner style, new fonts and new art for every game: illustrated covers for our ten, and an icon on a record sleeve for each game we love elsewhere, coloured by kind of game - pink for music, blue for words, teal for cards and casino, yellow for dice and so on.
+- **Your DailyJamm for today.** The home page is now today's mix, named for the day ("Tuesday Jamm"). Disc 1 is our ten games in order, with whether you have played each one today; Disc 2 is your own favorites, in your order, whenever you have some; and the last disc is the daily games we love from around the web, each with a short description. Each day of the week gets its own colour on the cassette.
 - **See where you are at a glance.** Every one of our games shows Not played yet, In progress or Played. A game you only opened does not count - you have to make a move. Signed in, a game you played on another device shows as played here too.
 - **Up next.** A bar at the bottom of the home page points at the next game you have not finished, with today's progress. Finish all ten and it says so.
 - **Games on other sites get a Played mark.** Open Wordle, Bandle or any of the others from DailyJamm and we mark it played for today. Tapped one by mistake? Tap Played to clear it. These marks reset at your own midnight, the same as those sites.
 - **Hearts instead of stars.** Tap the heart on any game to add it to Your favorites.
-- **Put your favorites in your order.** Drag the handle on any favorite to move it - on the home page or in the menu, they stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.
+- **Put your favorites in your order.** Drag the handle on any favorite to move it - on the home page, where they sit in a grid, or in the menu; the two stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.
 - **Your favorites follow you.** Signed in, your favorites list is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.
-- **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there, with your favorites at the top and a note beside each of our games you have already played today.
-- **Your year in DailyJamm.** Signed in, the leaderboards page now opens with your own year: how many daily games you have played (ever, and in the last 12 months), days played, games per day, your longest and current streaks, days you finished all ten of ours, your most-played games - ours and the ones you play elsewhere, together - a month-by-month chart, your busiest weekday, your favorite category, and your best result on each of our games. It is visible only to you.
+- **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there: our games, then your favorites, then the games we love, each section in its own colour, with a note beside each of our games you have already played today.
+- **Your year in review is coming.** From now on, every game you finish - ours, and the ones you open elsewhere from DailyJamm - counts toward "Your 2027 in DailyJamm", a look back at your whole year that opens on the leaderboards page in December 2027. It is visible only to you.
 - **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
-- Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year review.
+- Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year in review.
 
 ### v3.5.1 - 2026-11-09
 
