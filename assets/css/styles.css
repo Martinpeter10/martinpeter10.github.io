@@ -3111,7 +3111,7 @@ input[type=range].slider::-moz-range-thumb {
 .side-badge::before{content:'';width:.9em;height:.9em;border-radius:50%;border:.32em solid currentColor;box-sizing:border-box;flex:none}
 .side-badge.a{background:var(--dj-brand);color:var(--dj-brand-ink)}
 .side-badge.fav{background:var(--dj-heart);color:#2a0610}
-.side-badge.b{border:2px solid var(--dj-ink)}
+.side-badge.b{background:var(--dj-new);color:var(--dj-new-ink)}
 .side-actions{display:flex;gap:6px;margin-left:auto}
 .side-action{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 .side-action:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
