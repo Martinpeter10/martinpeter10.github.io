@@ -3159,6 +3159,19 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 .row-desc,.row-genre-col,.row-status-col{display:none}
 /* Disc 3 keeps each game's one-line description at every width; Disc 2 (favorites) never shows it. */
 .side-b .row-desc{display:block;font-size:.8rem;line-height:1.4;color:var(--dj-muted-2)}
+/* Every Disc 3 box is the same shape, so titles, sites and descriptions line
+   up across each grid row: everything top-aligned, one-line title, and the
+   description always takes exactly two lines (clamped, and reserved when it
+   needs only one). Heart and Played tag sit centred on the 48px sleeve. */
+.side-b .row,.side-b .row-link,.side-b .game-cell{align-items:flex-start}
+.side-b .row-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.side-b .row-desc{height:2.8em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.side-b .row .dj-heart{margin-top:2px}
+/* The Played tag rides on the title line (only the title gives way), so a
+   played game's description keeps the same width as every other box. */
+.side-b .row{position:relative}
+.side-b .row .played-tag{position:absolute;top:5px;right:54px;min-height:30px;padding:0 8px}
+.side-b .row.is-played .row-title{padding-right:84px}
 .badge-new{font-size:.625rem;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--dj-new);color:var(--dj-new-ink)}
 .played-tag{display:flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;font-family:inherit;font-size:.75rem;font-weight:700;color:var(--dj-brand);white-space:nowrap;cursor:pointer}
 /* Hover changes colour only, never size - a tag that shrinks on hover moves
