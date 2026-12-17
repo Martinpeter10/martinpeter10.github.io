@@ -228,7 +228,7 @@ window.DJFav = (function () {
     var name = b.getAttribute('data-fav-name') || (SITES[id] && SITES[id].title) || id;
     var on = isFav(id);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + name + (on ? ' from' : ' to') + ' your favorites');
+    b.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + name + (on ? ' from' : ' to') + ' your playlist');
   }
 
   function refreshHearts() {
@@ -264,7 +264,7 @@ window.DJFav = (function () {
     var list = load();
     var title = document.createElement('div');
     title.className = 'menu-title';
-    var t = document.createElement('span'); t.textContent = 'Your favorites';
+    var t = document.createElement('span'); t.textContent = 'Your playlist';
     var n = document.createElement('span'); n.className = 'fav-count'; n.textContent = String(list.length);
     title.appendChild(t); title.appendChild(n);
     sec.appendChild(title);
@@ -279,7 +279,7 @@ window.DJFav = (function () {
     var ul = document.createElement('ul');
     ul.className = 'fav-list';
     ul.id = 'fav-menu-list';
-    ul.setAttribute('aria-label', 'Your favorites, in order');
+    ul.setAttribute('aria-label', 'Your playlist, in order');
     list.forEach(function (it, i) {
       var x = info(it);
       if (!x.url) return;
@@ -309,7 +309,7 @@ window.DJFav = (function () {
       rm.type = 'button';
       rm.className = 'fav-remove';
       rm.innerHTML = CLOSE;   // static
-      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your favorites');
+      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your playlist');
       rm.addEventListener('click', function () { removeItem(x.id); });
 
       li.appendChild(grip); li.appendChild(a); li.appendChild(rm);
@@ -437,7 +437,7 @@ window.DJFav = (function () {
   var MODAL_HTML =
     '<div class="yf-modal" role="dialog" aria-modal="true" aria-labelledby="yf-modal-title">' +
       '<h3 id="yf-modal-title">Add your own game</h3>' +
-      '<p class="yf-modal-sub">Link any daily game on the web and it joins your favorites.</p>' +
+      '<p class="yf-modal-sub">Link any daily game on the web and it joins your playlist.</p>' +
       '<label class="yf-label" for="yf-name">Name</label>' +
       '<input id="yf-name" class="yf-input" maxlength="40" placeholder="My favorite game" autocomplete="off">' +
       '<label class="yf-label" for="yf-url">Link</label>' +
@@ -542,15 +542,15 @@ window.DJFav = (function () {
   // Static markup only - never interpolate user data into this.
   var INTRO_HTML =
     '<div class="yf-modal" role="dialog" aria-modal="true" aria-labelledby="yf-intro-title">' +
-      '<h3 id="yf-intro-title">Your favorites, your order</h3>' +
-      '<p class="yf-modal-sub">Pin the games you play every day and keep them one tap away.</p>' +
+      '<h3 id="yf-intro-title">Your playlist, your order</h3>' +
+      '<p class="yf-modal-sub">Build a playlist of the games you play every day, at the top of the home page and one tap away.</p>' +
       '<div class="yf-demo" aria-hidden="true">' +
         '<div class="yfd-row" id="yfd-a"><span class="yfd-grip"></span><span class="yfd-art"></span><span class="yfd-bar"></span><span class="yfd-heart"></span></div>' +
         '<div class="yfd-row" id="yfd-b"><span class="yfd-grip"></span><span class="yfd-art b"></span><span class="yfd-bar"></span><span class="yfd-heart on"></span></div>' +
         '<div class="yfd-pointer"></div>' +
       '</div>' +
       '<ul class="yf-intro-list">' +
-        '<li><strong>Tap the heart</strong> on any game to add it to Your favorites</li>' +
+        '<li><strong>Tap the heart</strong> on any game to add it to Your playlist</li>' +
         '<li><strong>Drag the &#9776; handle</strong> to put them in your order (or use the arrow keys)</li>' +
         '<li><strong>Add your own links</strong> to any daily game on the web</li>' +
         '<li>Signed in, your list <strong>follows you to every device</strong></li>' +

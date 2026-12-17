@@ -181,7 +181,7 @@ for (const [id, path] of [['themedle','/themedle/'], ['liarsdice','/liarsdice/']
   const favs = await p.evaluate(() => localStorage.getItem('dj_favorites'));
   check('starring a game still saves it', /themedle/.test(favs || ''), favs);
   const drawer = await p.evaluate(() => !!document.getElementById('fav-menu-sec'));
-  check('drawer shows Your favorites', drawer);
+  check('drawer shows Your playlist', drawer);
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

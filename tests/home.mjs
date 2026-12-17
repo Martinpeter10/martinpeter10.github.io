@@ -123,7 +123,7 @@ console.log(`\nhome page  ${BASE}\n`);
 {
   const { ctx, p, errors } = await open(1440);
   check('no favorites: sidebar shows the hint', await p.evaluate(() => !!document.querySelector('#fav-menu-sec .fav-empty')));
-  check('no favorites: no Disc 2, games we love are Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
+  check('no favorites: no playlist, and the games we love are Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
   for (const id of ['themedle', 'wordle', 'bandle']) await p.click(`[data-fav="${id}"]`);
   check('hearts add in the order tapped', JSON.stringify(await favIds(p)) === '["themedle","wordle","bandle"]', JSON.stringify(await favIds(p)));
   check('a tapped heart reads pressed', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'true');
@@ -169,7 +169,7 @@ console.log(`\nhome page  ${BASE}\n`);
   await ctx.close();
 }
 
-// ── Disc 2: a played favorite looks the same whoever made it ───────────────
+// ── Playlist: a played track looks the same whoever made it ────────────────
 {
   const local = new Date(); const ld = local.getFullYear() + '-' + String(local.getMonth() + 1).padStart(2, '0') + '-' + String(local.getDate()).padStart(2, '0');
   for (const w of [1440, 375]) {
@@ -179,18 +179,21 @@ console.log(`\nhome page  ${BASE}\n`);
       dj_linked_played: JSON.stringify({ day: ld, ids: ['guessthegame'] }) });
     const r = await p.evaluate(() => [...document.querySelectorAll('#side-fav-list .row')].map((li) => {
       const t = li.querySelector('.row-title');
-      return { played: li.classList.contains('is-played'), mark: !!t.querySelector('svg'), tag: !!li.querySelector('.played-tag'),
-               oneLine: t.getBoundingClientRect().height < 30, meta: li.querySelector('.row-meta').textContent.trim() };
+      // The status is in ONE place: the Status column on desktop, the meta line on a phone.
+      const st = li.querySelector(innerWidth >= 1024 ? '.row-status-col .st' : '.row-meta .st');
+      return { played: li.classList.contains('is-played'), titleMark: !!t.querySelector('svg'), tag: !!li.querySelector('.played-tag'),
+               oneLine: t.getBoundingClientRect().height < 34, status: st && st.className, statusMark: !!(st && st.querySelector('svg')),
+               shown: !!st && st.getBoundingClientRect().width > 0 };
     }));
-    check(`${w}px: our played favorite and theirs both read green with the mark`, r.length === 2 && r.every((x) => x.played && x.mark), JSON.stringify(r));
-    check(`${w}px: ...status in the meta line, no Played tag squeezing the title`, /· Played$/.test(r[0].meta) && /guessthe\.game.*· Played$/.test(r[1].meta) && !r[1].tag, JSON.stringify(r.map((x) => x.meta)));
-    check(`${w}px: ...and every Disc 2 title stays on one line`, r.every((x) => x.oneLine), JSON.stringify(r));
+    check(`${w}px: our played track and theirs both read played, the mark beside the word`, r.length === 2 && r.every((x) => x.played && x.shown && x.statusMark && /st-complete/.test(x.status)), JSON.stringify(r));
+    check(`${w}px: ...no mark before the title, no Played tag`, r.every((x) => !x.titleMark && !x.tag), JSON.stringify(r));
+    check(`${w}px: ...and every playlist title stays on one line`, r.every((x) => x.oneLine), JSON.stringify(r));
     check('no page errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
 }
 
-// ── Disc 2: drag to reorder, and it matches the sidebar ─────────────────────
+// ── Playlist: drag to reorder, and it matches the sidebar ───────────────────
 {
   const { ctx, p, errors } = await open(1440, { dj_favorites: JSON.stringify(
     [{ type:'site', id:'themedle' }, { type:'site', id:'wordle' }, { type:'site', id:'holdle' }]) });
@@ -200,12 +203,12 @@ console.log(`\nhome page  ${BASE}\n`);
   const top = await p.locator('#side-fav-list [data-id="themedle"]').boundingBox();
   await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
   await p.mouse.down();
-  // Disc 2 is a grid on desktop (three across), so drag onto the target item, in both directions.
+  // One track per row; drag onto the target track.
   const sx = grip.x + grip.width / 2, sy = grip.y + grip.height / 2, tx = top.x + top.width / 2, ty = top.y + top.height / 2;
   for (let i = 1; i <= 14; i++) await p.mouse.move(sx + (tx - sx) * i / 14, sy + (ty - sy) * i / 14);
   await p.mouse.up();
   await p.waitForTimeout(250);
-  check('dragging in Disc 2 reorders and saves', JSON.stringify(await favIds(p)) === '["holdle","themedle","wordle"]', JSON.stringify(await favIds(p)));
+  check('dragging in the playlist reorders and saves', JSON.stringify(await favIds(p)) === '["holdle","themedle","wordle"]', JSON.stringify(await favIds(p)));
   const orders = await p.evaluate(() => [
     [...document.querySelectorAll('#side-fav-list [data-id]')].map((r) => r.dataset.id).join(),
     [...document.querySelectorAll('#fav-menu-sec .fav-row')].map((r) => r.dataset.id).join()]);
@@ -213,8 +216,8 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.focus('#side-fav-list [data-id="holdle"] .fav-grip');
   await p.keyboard.press('ArrowDown');
   await p.waitForTimeout(80);
-  check('arrow keys work in Disc 2 too', JSON.stringify(await favIds(p)) === '["themedle","holdle","wordle"]', JSON.stringify(await favIds(p)));
-  check('...focus stays on the Disc 2 handle', await p.evaluate(() => !!document.activeElement.closest('#side-fav-list') && document.activeElement.closest('[data-id]').dataset.id === 'holdle'));
+  check('arrow keys work in the playlist too', JSON.stringify(await favIds(p)) === '["themedle","holdle","wordle"]', JSON.stringify(await favIds(p)));
+  check('...focus stays on the playlist handle', await p.evaluate(() => !!document.activeElement.closest('#side-fav-list') && document.activeElement.closest('[data-id]').dataset.id === 'holdle'));
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }
@@ -222,8 +225,9 @@ console.log(`\nhome page  ${BASE}\n`);
 // ── mobile drawer + favorites strip ────────────────────────────────────────
 {
   const { ctx, p, errors } = await open(390, { dj_favorites: JSON.stringify([{ type:'site', id:'holdle' }]) });
-  check('Disc 2 shows the favorite', await p.evaluate(() => !document.getElementById('side-fav').hidden && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
-  check('...and the games we love are Disc 3', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 3');
+  check('the playlist shows the favorite', await p.evaluate(() => !document.getElementById('side-fav').hidden && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
+  check('...first on the page, above Disc 1', await p.evaluate(() => !!(document.getElementById('side-fav').compareDocumentPosition(document.getElementById('side-a')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+  check('...and the discs never renumber: games we love stay Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   await p.click('.hamburger');
   check('menu button opens the drawer', await p.evaluate(() => document.getElementById('drawer').classList.contains('open')));
   check('focus moves into the drawer', await p.evaluate(() => !!document.activeElement.closest('#drawer')));
@@ -232,11 +236,11 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.click('.hamburger');
   await p.click('#backdrop', { position: { x: 370, y: 400 } });
   check('tapping outside closes it', await p.evaluate(() => !document.getElementById('drawer').classList.contains('open')));
-  check('Disc 2 rows have no heart - they are favorites already', await p.evaluate(() => document.querySelectorAll('#side-fav-list .dj-heart').length === 0 && document.querySelectorAll('#side-fav-list .fav-disc-remove').length === 1));
+  check('playlist rows have no heart - they are on it already', await p.evaluate(() => document.querySelectorAll('#side-fav-list .dj-heart').length === 0 && document.querySelectorAll('#side-fav-list .fav-disc-remove').length === 1));
   await p.click('#side-fav-list .fav-disc-remove');
   await p.waitForTimeout(150);
-  check('the red x on the last favorite hides Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden));
-  check('...and the games we love become Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
+  check('the red x on the last track hides the playlist', await p.evaluate(() => document.getElementById('side-fav').hidden));
+  check('...and the games we love are still Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
 }

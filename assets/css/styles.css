@@ -3136,14 +3136,21 @@ input[type=range].slider::-moz-range-thumb {
 .side-actions{display:flex;gap:6px;margin-left:auto}
 .side-action{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 .side-action:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
-.side-fav{border-top:1px dashed #303036;padding-top:24px}
+/* Your playlist comes first, right under the hero; the dashed rule moves to
+   the top of Disc 1 when the playlist is there. */
+/* On a phone the drag handle already says where a track sits; the number
+   would only crowd the title. Desktop shows it, like Disc 1. */
+.side-fav .row-num{display:none}
+.side-fav:not([hidden]) + .side-a{border-top:1px dashed #303036;padding-top:24px}
+.st{display:inline-flex;align-items:center;gap:5px}
+.side-fav .meta-from{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
+.row-meta .st,.row-meta .st-sep{flex:none}
 .fav-disc-row{position:relative;gap:2px}
 .fav-disc-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .fav-disc-row .fav-grip{height:48px}
 /* Disc 2 titles never wrap: every kind of favorite keeps one title line and
    one meta line, so a played row is the same shape as an unplayed one. */
 .side-fav .row-title{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
-.side-fav .row-title svg{vertical-align:-1px;margin-right:6px}
 .fav-disc-remove{width:44px;height:44px;flex:none;border:none;border-radius:999px;background:transparent;color:#ef4444;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s}
 .fav-disc-remove:hover{background:rgba(239,68,68,.14);color:#ff6b6b}
 html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
@@ -3166,11 +3173,13 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 .row-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:1rem}
 .row.is-played .row-title{color:var(--dj-brand)}
 .row-meta{font-size:.75rem;color:var(--dj-muted);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row.is-progress .row-meta{color:var(--dj-warn)}
+/* Only the status is coloured, never where the game is from. */
+.row.is-progress .row-meta .st{color:var(--dj-warn)}
+.row.is-played .row-meta .st{color:var(--dj-brand)}
 .st-empty{flex:none;color:#7a7a82;vertical-align:-2px}
 .row-status-col .st-empty{width:16px;height:16px}
 .row-desc,.row-genre-col,.row-status-col{display:none}
-/* Disc 3 keeps each game's one-line description at every width; Disc 2 (favorites) never shows it. */
+/* Disc 2 (games we love) keeps each game's one-line description at every width; the playlist never shows it. */
 .side-b .row-desc{display:block;font-size:.8rem;line-height:1.4;color:var(--dj-muted-2)}
 /* Every Disc 3 box is the same shape, so titles, sites and descriptions line
    up across each grid row: everything top-aligned, one-line title, and the
@@ -3215,23 +3224,37 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-head h2{font-size:1.75rem}
   .side-badge{font-size:.875rem;padding:6px 12px}
   .side-note{font-size:.875rem}
-  .side-a .list-head{display:flex}
-  .side-a .row{gap:16px;padding:10px 12px;border-radius:12px}
-  .side-a .row-link{gap:16px}
-  .side-a .row-num{width:40px;font-size:1.06rem}
-  .side-a .game-cell{gap:16px}
-  .side-a .dj-cover.dj-s-60{width:72px;height:72px}
-  .side-a .row-title{font-size:1.125rem}
+  /* The playlist is laid out exactly like Disc 1: one track per row with
+     Category and Status columns (plus its drag handle and remove button). */
+  .side-a .list-head,.side-fav .list-head{display:flex}
+  .side-a .row,.side-fav .row{gap:16px;padding:10px 12px;border-radius:12px}
+  .side-fav .row{gap:8px}
+  .side-a .row-link,.side-fav .row-link{gap:16px}
+  .side-a .row-num,.side-fav .row-num{width:40px;font-size:1.06rem}
+  .side-a .game-cell,.side-fav .game-cell{gap:16px}
+  .side-a .dj-cover.dj-s-60,.side-fav .dj-cover.dj-s-60,.side-fav .dj-sleeve.dj-s-60{width:72px;height:72px}
+  .side-a .row-title,.side-fav .row-title{font-size:1.125rem}
   .side-a .row-meta{display:none}
+  .side-fav .row-meta .st,.side-fav .row-meta .st-sep{display:none}
   .side-a .row-desc{display:block;font-size:.875rem;color:var(--dj-muted)}
-  .side-a .row-genre-col{display:block;width:120px;flex:none;font-size:.875rem;color:var(--dj-muted-2)}
-  .side-a .row-status-col{display:flex;width:110px;flex:none;align-items:center;gap:6px;font-size:.875rem;font-weight:700;color:#6e6e76}
+  .side-a .row-genre-col,.side-fav .row-genre-col{display:block;width:120px;flex:none;font-size:.875rem;color:var(--dj-muted-2)}
+  .side-a .row-status-col,.side-fav .row-status-col{display:flex;width:110px;flex:none;align-items:center;gap:6px;font-size:.875rem;font-weight:700;color:#6e6e76}
   .side-a .row.is-next .row-status-col{color:var(--dj-ink)}
-  .side-a .row.is-progress .row-status-col{color:var(--dj-warn)}
-  .side-a .row.is-played .row-status-col{color:var(--dj-brand)}
+  .side-a .row.is-progress .row-status-col,.side-fav .row.is-progress .row-status-col{color:var(--dj-warn)}
+  .side-a .row.is-played .row-status-col,.side-fav .row.is-played .row-status-col{color:var(--dj-brand)}
+  /* Header cells follow the row: grip 32 | 8 | # 40 | 16 | game | 16 | 120 | 16 | 110 | 8 | x 44 */
+  .side-fav .list-head{gap:0;padding-left:12px;padding-right:12px}
+  .side-fav .list-head span{flex:none}
+  .side-fav .row-num{display:block}
+  .side-fav .list-head span:nth-child(1){width:32px}
+  .side-fav .list-head span:nth-child(2){width:40px;text-align:center;margin-left:8px}
+  .side-fav .list-head span:nth-child(3){flex:1;margin-left:16px}
+  .side-fav .list-head span:nth-child(4){width:120px;margin-left:16px}
+  .side-fav .list-head span:nth-child(5){width:110px;margin-left:16px}
+  .side-fav .list-head span:nth-child(6){width:44px;margin-left:8px}
   .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
-  /* Disc 2 shares Disc 3's grid: row by row, 1-2-3 then 4-5-6. Dragging works in both directions. */
-  .side-b .list,.side-fav .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
+  /* Disc 2 (games we love) is a grid, row by row. */
+  .side-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
   .up-next{flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px;padding:12px 18px}
   .up-next-top{flex:1 1 240px}
   .up-next .count{display:none}

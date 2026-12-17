@@ -14,7 +14,7 @@ window.DJNotify = (function () {
   var RELEASE = {
     version: '4.0.0',
     title: 'A whole new look: your DailyJamm for today',
-    summary: 'A redesign of every page and game, a home page that shows what you have played today, hearts for favorites you can drag into your own order, and - signed in - favorites on every device, counting toward your 2027 year in review.'
+    summary: 'A redesign of every page and game, a home page that shows what you have played today, your own playlist of games at the top of the page, in your order, and - signed in - your playlist on every device, counting toward your 2027 year in review.'
   };
 
   var SEEN_KEY = 'dj_seen_release';

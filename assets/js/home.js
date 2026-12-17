@@ -113,16 +113,23 @@
   // circle, the words kept for screen readers. Same markup tools/build.py
   // writes for the first paint.
   var EMPTY = '<svg class="st-empty" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.6 3.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>';
-  // Appends a status to a node: the dotted circle for 'none', else the word.
-  // sep is what goes before it (' · ' in a meta line).
+  // Appends a status to a node, mark and word together, so a status is always
+  // in ONE place (never a mark before the title and the word somewhere else):
+  // check + Played, half circle + In progress, Up next as a word, and for
+  // not played just the dotted circle (the words for screen readers).
+  // sep goes before it (' · ' in a meta line).
   function putStatus(node, key, sep) {
+    var wrap = el('span', 'st st-' + key);
     if (key === 'none') {
-      node.appendChild(document.createTextNode(sep ? ' ' : ''));
-      svg(node, EMPTY);
-      node.appendChild(el('span', 'sr-only', LABEL.none));
+      svg(wrap, EMPTY);
+      wrap.appendChild(el('span', 'sr-only', LABEL.none));
     } else {
-      node.appendChild(document.createTextNode((sep || '') + LABEL[key]));
+      if (key === 'complete') svg(wrap, DONE);
+      if (key === 'in_progress') svg(wrap, HALF);
+      wrap.appendChild(document.createTextNode(LABEL[key]));
     }
+    if (sep) node.appendChild(el('span', 'st-sep', key === 'none' ? ' ' : sep));
+    node.appendChild(wrap);
     return node;
   }
 
@@ -141,7 +148,6 @@
     cell.appendChild(cover(g, 60));
     var txt = el('span', 'row-text');
     var title = el('span', 'row-title');
-    if (s === 'complete') svg(title, DONE);
     title.appendChild(document.createTextNode(g.name));
     if (g.isNew) title.appendChild(el('span', 'badge-new', 'NEW'));
     txt.appendChild(title);
@@ -152,8 +158,6 @@
 
     a.appendChild(el('span', 'row-genre-col', g.genre));
     var st = el('span', 'row-status-col');
-    if (s === 'complete') svg(st, DONE);
-    if (s === 'in_progress') svg(st, HALF);
     putStatus(st, key);
     a.appendChild(st);
     a.setAttribute('aria-label', g.name + ', ' + g.genre + ', ' + LABEL[key]);
@@ -213,80 +217,59 @@
   ORIG.forEach(function (g) { BYID[g.id] = { g: g, ours: true }; });
   LINKED.forEach(function (g) { BYID[g.id] = { g: g, ours: false }; });
 
-  function favRow(x) {
+  // One shape for every track, whoever made the game - the same as a Disc 1
+  // row: number, cover, title, a meta line (where it is from, then today's
+  // status on a phone), and on desktop Category and Status columns.
+  function favRow(x, i) {
     var hit = !x.custom && BYID[x.id];
+    var g = hit && hit.g;
+    var key = null;                       // custom links have no status
     if (hit && hit.ours) {
       var s = status(x.id);
-      var key = s === 'complete' ? 'complete' : s === 'in_progress' ? 'in_progress' : 'none';
-      var li = el('li', 'row' + (s === 'complete' ? ' is-played' : '') + (s === 'in_progress' ? ' is-progress' : ''));
-      var a = el('a', 'row-link');
-      a.href = hit.g.href;
-      a.appendChild(cover(hit.g, 48));
-      var txt = el('span', 'row-text');
-      var title = el('span', 'row-title');
-      if (s === 'complete') svg(title, DONE);
-      title.appendChild(document.createTextNode(hit.g.name));
-      txt.appendChild(title);
-      txt.appendChild(putStatus(el('span', 'row-meta', 'DailyJamm original'), key, ' · '));
-      a.appendChild(txt);
-      li.appendChild(a);
-      li.appendChild(heart(hit.g));
-      return li;
+      key = s === 'complete' ? 'complete' : s === 'in_progress' ? 'in_progress' : 'none';
+    } else if (hit) {
+      key = linkedPlayed(g.id) ? 'complete' : 'none';
     }
-    if (hit) {
-      // Another site's game, drawn exactly like ours above: played turns the
-      // title green with the same mark, and the status sits in the meta line
-      // ("nytimes.com · Played"). No Played tag here - beside a grip, a title
-      // and a remove button it squeezed the title onto two lines. The tag that
-      // clears a mark is on the same game's Disc 3 row, just below.
-      var g = hit.g, played = linkedPlayed(g.id);
-      var li3 = el('li', 'row' + (played ? ' is-played' : ''));
-      var a3 = el('a', 'row-link');
-      a3.href = g.url;
-      a3.target = '_blank';
-      a3.rel = 'noopener noreferrer';
-      a3.setAttribute('data-linked', g.id);
-      a3.appendChild(cover(g, 48));
-      var t3 = el('span', 'row-text');
-      var ti3 = el('span', 'row-title');
-      if (played) svg(ti3, DONE);
-      ti3.appendChild(document.createTextNode(g.name));
-      ti3.appendChild(el('span', 'sr-only', ' (opens ' + g.site + ' in a new tab)'));
-      t3.appendChild(ti3);
-      var m3 = el('span', 'row-meta', g.site + ' ');
-      svg(m3, OUT);
-      putStatus(m3, played ? 'complete' : 'none', ' · ');
-      t3.appendChild(m3);
-      a3.appendChild(t3);
-      li3.appendChild(a3);
-      li3.appendChild(heart(g));   // removed below like every favorite's heart
-      return li3;
+    var li = el('li', 'row' + (key === 'complete' ? ' is-played' : '') + (key === 'in_progress' ? ' is-progress' : ''));
+    var a = el('a', 'row-link');
+    if (hit && hit.ours) {
+      a.href = g.href;
+    } else if (hit) {
+      a.href = g.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('data-linked', g.id);
+    } else {
+      DJFav.linkTo(a, x);
     }
-    // A link the player added themselves.
-    var li2 = el('li', 'row');
-    var a2 = el('a', 'row-link');
-    DJFav.linkTo(a2, x);
-    a2.appendChild(DJFav.art(x, 48));
-    var t2 = el('span', 'row-text');
-    var tt = el('span', 'row-title', x.title);
-    tt.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
-    t2.appendChild(tt);
-    var m2 = el('span', 'row-meta', 'Your link · ' + x.tag + ' ');
-    svg(m2, OUT);
-    t2.appendChild(m2);
-    a2.appendChild(t2);
-    li2.appendChild(a2);
-    return li2;
+    a.appendChild(el('span', 'row-num', pad(i + 1)));
+    var cell = el('span', 'game-cell');
+    cell.appendChild(g ? cover(g, 60) : DJFav.art(x, 60));
+    var txt = el('span', 'row-text');
+    var title = el('span', 'row-title', g ? g.name : x.title);
+    if (!(hit && hit.ours)) title.appendChild(el('span', 'sr-only', g ? ' (opens ' + g.site + ' in a new tab)' : ' (opens in a new tab)'));
+    txt.appendChild(title);
+    var meta = el('span', 'row-meta');
+    var from = el('span', 'meta-from', hit && hit.ours ? 'DailyJamm' : (g ? g.site : 'Your link · ' + x.tag) + ' ');
+    if (!(hit && hit.ours)) svg(from, OUT);
+    meta.appendChild(from);
+    if (key) putStatus(meta, key, ' · ');
+    txt.appendChild(meta);
+    cell.appendChild(txt);
+    a.appendChild(cell);
+    a.appendChild(el('span', 'row-genre-col', g ? g.genre : 'Your link'));
+    var st = el('span', 'row-status-col');
+    if (key) putStatus(st, key);
+    a.appendChild(st);
+    li.appendChild(a);
+    return li;
   }
 
   function renderFavDisc() {
     var sec = document.getElementById('side-fav');
     var favs = window.DJFav && DJFav.list ? DJFav.list() : [];
     sec.hidden = !favs.length;
-    // Disc numbers follow what is actually on the page: with no favorites
-    // there is no Disc 2, and the games we love become Disc 2 rather than
-    // leaving a gap.
-    document.querySelector('[data-disc="b"]').textContent = favs.length ? 'DISC 3' : 'DISC 2';
+    // The playlist sits above the discs, so Disc 1 and Disc 2 never renumber.
     if (!favs.length) return;
     document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
     var tracked = favs.filter(function (x) { return !x.custom && BYID[x.id]; });
@@ -297,17 +280,16 @@
     ul.textContent = '';
     var X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     favs.forEach(function (x, i) {
-      var li = favRow(x);
+      var li = favRow(x, i);
       li.classList.add('fav-disc-row');
       li.setAttribute('data-id', x.id);
-      // Already a favorite, so no heart here - a red x removes it instead.
-      li.querySelectorAll('.dj-heart').forEach(function (h) { h.remove(); });
+      // Already on the playlist, so no heart here - a red x removes it instead.
       li.insertBefore(DJFav.makeGrip(x, i, favs.length, 'side-fav-list'), li.firstChild);
       var rm = el('button', 'fav-disc-remove');
       rm.type = 'button';
       svg(rm, X);
-      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your favorites');
-      rm.title = 'Remove from favorites';
+      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your playlist');
+      rm.title = 'Remove from playlist';
       rm.addEventListener('click', function () { DJFav.remove(x.id); });
       li.appendChild(rm);
       ul.appendChild(li);
