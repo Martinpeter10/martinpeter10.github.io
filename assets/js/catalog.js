@@ -54,8 +54,6 @@ window.DJ_CATALOG = {
       "url": "https://framed.wtf/", "desc": "Identify the movie from a single frame at a time" },
     { "id": "guessthegame", "name": "Guess the Game", "genre": "Video games", "site": "guessthe.game",
       "url": "https://guessthe.game/", "desc": "Name the video game from hints" },
-    { "id": "heardle", "name": "Heardle", "genre": "Music", "site": "heardlewordle.io",
-      "url": "https://heardlewordle.io/", "desc": "Guess the song from short clips" },
     { "id": "krillion", "name": "Krillion", "genre": "Trivia", "site": "krillion.io",
       "url": "https://krillion.io/", "desc": "The rarer your answer, the deeper you dive" },
     { "id": "magnitudle", "name": "Magnitudle", "genre": "Sizes", "site": "magnitudle.com",
@@ -70,8 +68,8 @@ window.DJ_CATALOG = {
       "url": "https://lessgames.com/songless", "desc": "Guess the song in short clips" },
     { "id": "spotle", "name": "Spotle", "genre": "Music", "site": "spotle.io",
       "url": "https://spotle.io/", "desc": "Guess the artist using Spotify-style clues" },
-    { "id": "tsheardle", "name": "Taylor Swift Heardle", "genre": "Music", "site": "heardlewordle.io",
-      "url": "https://heardlewordle.io/taylor-swift-heardle", "desc": "Guess the Taylor Swift song" },
+    { "id": "tsheardle", "name": "Swiftle", "genre": "Music", "site": "techyonic.co",
+      "url": "https://www.techyonic.co/swiftle", "desc": "Guess the Taylor Swift song" },
     { "id": "wordle", "name": "Wordle", "genre": "Words", "site": "nytimes.com",
       "url": "https://www.nytimes.com/games/wordle/index.html", "desc": "The OG word-guessing game" }
   ]

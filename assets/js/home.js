@@ -63,14 +63,12 @@
     return d.toLocaleDateString('en-US', { weekday: 'long', timeZone: day ? 'UTC' : undefined });
   }
 
-  // Each weekday has its own colour on the cassette label's stripe, Sunday
-  // first. Same list as the first-paint script tools/build.py writes into
-  // index.html - change both together.
-  var DAY_COLORS = ['#FF5E7E', '#FF7A3D', '#FFC93C', '#2EC4B6', '#3D8BFF', '#8B6CFF', '#E8443A'];
-  function dayColor() {
+  // Each weekday has its own cassette colours (cover, pattern, dots, label
+  // stripe). The colours live in styles.css under #mix-cover[data-wd]; this
+  // and the first-paint script tools/build.py writes only set the weekday.
+  function weekdayIndex() {
     var day = window.DJToday ? DJToday.puzzleDay() : null;
-    var d = day ? new Date(day + 'T12:00:00Z') : new Date();
-    return DAY_COLORS[day ? d.getUTCDay() : d.getDay()];
+    return day ? new Date(day + 'T12:00:00Z').getUTCDay() : new Date().getDay();
   }
 
   function resetPhrase() {
@@ -84,8 +82,8 @@
     var wd = weekday();
     document.getElementById('mix-title').textContent = wd + ' Jamm';
     document.title = wd + ' Jamm | DailyJamm';
-    var stripe = document.getElementById('mix-stripe');
-    if (stripe) stripe.setAttribute('fill', dayColor());
+    var cover = document.getElementById('mix-cover');
+    if (cover) cover.setAttribute('data-wd', String(weekdayIndex()));
     var cas = document.getElementById('mix-cassette');
     if (cas) {
       cas.textContent = wd.toUpperCase() + ' JAMM';
