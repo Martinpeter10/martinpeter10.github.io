@@ -18,7 +18,8 @@
   if (!CAT || !document.getElementById('side-a')) return;
   var ORIG = CAT.originals, LINKED = CAT.linked;
 
-  var EQ = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="5" width="3" height="8" fill="currentColor"/><rect x="5.5" y="1" width="3" height="12" fill="currentColor"/><rect x="10" y="7" width="3" height="6" fill="currentColor"/></svg>';
+  // The played mark: a check, in the row's green (currentColor).
+  var DONE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
   var CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
   var OUT = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   var HALF = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>';
@@ -124,7 +125,7 @@
     cell.appendChild(cover(g, 60));
     var txt = el('span', 'row-text');
     var title = el('span', 'row-title');
-    if (s === 'complete') svg(title, EQ);
+    if (s === 'complete') svg(title, DONE);
     title.appendChild(document.createTextNode(g.name));
     if (g.isNew) title.appendChild(el('span', 'badge-new', 'NEW'));
     txt.appendChild(title);
@@ -135,7 +136,7 @@
 
     a.appendChild(el('span', 'row-genre-col', g.genre));
     var st = el('span', 'row-status-col');
-    if (s === 'complete') svg(st, EQ);
+    if (s === 'complete') svg(st, DONE);
     if (s === 'in_progress') svg(st, HALF);
     st.appendChild(document.createTextNode(LABEL[key]));
     a.appendChild(st);
@@ -207,7 +208,7 @@
       a.appendChild(cover(hit.g, 48));
       var txt = el('span', 'row-text');
       var title = el('span', 'row-title');
-      if (s === 'complete') svg(title, EQ);
+      if (s === 'complete') svg(title, DONE);
       title.appendChild(document.createTextNode(hit.g.name));
       txt.appendChild(title);
       txt.appendChild(el('span', 'row-meta', 'DailyJamm original · ' + LABEL[key]));
@@ -232,7 +233,7 @@
       a3.appendChild(cover(g, 48));
       var t3 = el('span', 'row-text');
       var ti3 = el('span', 'row-title');
-      if (played) svg(ti3, EQ);
+      if (played) svg(ti3, DONE);
       ti3.appendChild(document.createTextNode(g.name));
       ti3.appendChild(el('span', 'sr-only', ' (opens ' + g.site + ' in a new tab)'));
       t3.appendChild(ti3);
