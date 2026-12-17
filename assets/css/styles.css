@@ -3105,8 +3105,15 @@ input[type=range].slider::-moz-range-thumb {
 #mix-cover[data-wd="6"]{--mx-bg:#FF7A3D;--mx-pat:#E8652A;--mx-a:#FFC93C;--mx-b:#8B6CFF;--mx-spark:#FFF1D6;--mx-stripe:#E8443A} /* Sat */
 .hero-text{display:flex;flex-direction:column;gap:6px;flex:1 1 170px;min-width:0}
 .hero h1{margin:0;font-family:var(--dj-font-display);font-weight:700;font-size:1.75rem;line-height:1.02;letter-spacing:-.02em}
-.hero-sub{margin:0;font-size:.9rem;color:var(--dj-muted-2)}
 .hero-reset{margin:0;font-size:.8rem;color:var(--dj-muted)}
+/* Per-disc progress: replaces the split "x of 10 originals / y games we love"
+   line the hero used to carry. Colour follows the disc badge. */
+.disc-progress{display:flex;align-items:center;gap:10px;margin:-6px 0 4px;max-width:420px}
+.disc-bar{flex:1;height:4px;border-radius:2px;background:#2c2c32;overflow:hidden}
+.disc-bar>span{display:block;height:100%;width:0;border-radius:2px;background:var(--disc-c,var(--dj-brand));transition:width .3s ease}
+.disc-count{flex:none;font-size:.75rem;font-weight:700;color:var(--dj-muted-2);font-variant-numeric:tabular-nums}
+.disc-progress.a{--disc-c:var(--dj-brand)}.disc-progress.fav{--disc-c:var(--dj-heart)}.disc-progress.b{--disc-c:var(--dj-new)}
+.disc-progress.is-done .disc-count{color:var(--disc-c)}
 .home-about{margin:-8px 0 0;font-size:.88rem;line-height:1.55;color:var(--dj-muted)}
 .home-about strong{color:var(--dj-muted-2);font-weight:700}
 
@@ -3199,7 +3206,6 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .hero{gap:28px}
   .hero-cover{width:240px;height:240px;border-radius:var(--dj-radius);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .hero h1{font-size:4.25rem;line-height:.98}
-  .hero-sub{font-size:1rem}
   .side-head h2{font-size:1.75rem}
   .side-badge{font-size:.875rem;padding:6px 12px}
   .side-note{font-size:.875rem}
