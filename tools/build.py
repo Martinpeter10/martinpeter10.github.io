@@ -110,7 +110,7 @@ def drawer(cat, page_path, ver):
 
 def heart(gid, name):
     return (f'<button type="button" class="dj-heart" data-fav="{gid}" data-fav-name="{e(name)}" '
-            f'aria-pressed="false" aria-label="Add {e(name)} to your favorites">{HEART}</button>')
+            f'aria-pressed="false" aria-label="Add {e(name)} to your playlist">{HEART}</button>')
 
 
 EMPTY_MARK = ('<svg class="st-empty" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
