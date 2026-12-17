@@ -77,13 +77,15 @@ def drawer(cat, page_path, ver):
     for g in cat['originals']:
         out.append(link(g['href'], e(g['name']), page_path == g['href'], f' data-game="{g["id"]}"'))
     out += ['    </div>',
-            # Your favorites sits between our games and everyone else's, as
-            # the sidebar always had it.
+            # Your playlist (favorites). Written here, after our games, where
+            # its empty-state hint lives; with anything on it, the script
+            # below moves it ABOVE our games before first paint (the home page
+            # puts the playlist first too). It also reserves the slot's exact
+            # height from the saved count, because a browser can paint before
+            # favorites.js arrives. Heights are fixed in styles.css: 118px
+            # empty, 74 + 42n. favorites.js keeps the same placement.
             '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
-            # Reserve the slot's exact height from the saved count, in case the
-            # browser paints before favorites.js arrives (it does on slow
-            # loads). Heights are fixed in styles.css: 118px empty, 74 + 50n.
-            '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>',
+            '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(!s)return;s.style.minHeight=(n?74+42*n:118)+"px";if(n){var o=document.querySelector(\'#drawer [data-sec="originals"]\');if(o)o.parentNode.insertBefore(s,o)}})()</script>',
             '    <div class="menu-sec" data-sec="linked">',
             '      <div class="menu-title">Daily games we love</div>']
     for g in cat['linked']:
