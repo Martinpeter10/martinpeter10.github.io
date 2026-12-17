@@ -253,15 +253,23 @@ window.DJFav = (function () {
       sec = document.createElement('div');
       sec.className = 'menu-sec fav-sec';
       sec.id = 'fav-menu-sec';
-      var anchor = drawer.querySelector('[data-sec="originals"]') || drawer.querySelector('.menu-main');
-      if (anchor) anchor.insertAdjacentElement('afterend', sec);
-      else drawer.appendChild(sec);
+      drawer.appendChild(sec);
     }
     // Never rebuild mid-drag: the row under the finger would vanish.
     if (dragging) return;
     sec.textContent = '';
 
     var list = load();
+    // With anything on it, the playlist sits ABOVE our games (as on the home
+    // page); empty, its hint sits after them. The inline script tools/build.py
+    // writes makes the same choice before first paint.
+    var originals = drawer.querySelector('[data-sec="originals"]');
+    if (originals) {
+      if (list.length) { if (sec.nextElementSibling !== originals) drawer.insertBefore(sec, originals); }
+      else if (originals.nextElementSibling !== sec) originals.insertAdjacentElement('afterend', sec);
+    } else if (!sec.parentNode || sec.parentNode !== drawer) {
+      drawer.appendChild(sec);
+    }
     var title = document.createElement('div');
     title.className = 'menu-title';
     var t = document.createElement('span'); t.textContent = 'Your playlist';
@@ -292,14 +300,17 @@ window.DJFav = (function () {
       var a = document.createElement('a');
       a.className = 'fav-link';
       linkTo(a, x);
-      a.appendChild(art(x, 36));
-      var txt = document.createElement('span');
-      txt.className = 'fav-text';
+      // One line, the same size as our games' links below it: a small cover,
+      // the name, and (from today.js, via data-game / data-linked) the same
+      // Played / In progress note.
+      if (x.ours) a.setAttribute('data-game', x.id);
+      a.appendChild(art(x, 24));
       var nm = document.createElement('span'); nm.className = 'fav-name'; nm.textContent = x.title;
-      var tg = document.createElement('span'); tg.className = 'fav-tag';
-      tg.textContent = x.ext ? x.tag + ' \u2197' : x.tag;
-      txt.appendChild(nm); txt.appendChild(tg);
-      a.appendChild(txt);
+      a.appendChild(nm);
+      if (x.ext) {
+        var ex = document.createElement('span'); ex.className = 'menu-ext'; ex.setAttribute('aria-hidden', 'true'); ex.textContent = '\u2197';
+        a.appendChild(ex);
+      }
       if (x.ext) {
         var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = ' (opens in a new tab)';
         a.appendChild(sr);
@@ -324,6 +335,7 @@ window.DJFav = (function () {
     add.addEventListener('click', openModal);
     sec.appendChild(add);
     sec.style.minHeight = '';   // the reservation from build.py has done its job
+    if (window.DJToday && DJToday.paintDrawer) DJToday.paintDrawer();
   }
 
   /**

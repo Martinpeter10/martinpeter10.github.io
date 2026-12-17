@@ -131,10 +131,11 @@ body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg)
 .menu-link[aria-current="page"]{background:var(--dj-panel-3);color:var(--dj-ink)}
 .menu-ext{font-size:.75em;color:var(--dj-dim);margin-left:-2px}
 /* Today's status on our games, painted by today.js. */
-.menu-link[data-status]::after{content:'';margin-left:auto;flex:none}
-.menu-link[data-status="complete"]::after{content:'Played';font-size:.7rem;font-weight:700;color:var(--dj-brand)}
-.menu-link[data-status="in_progress"]::after{content:'In progress';font-size:.7rem;font-weight:700;color:var(--dj-warn)}
-.menu-link[data-status="complete"]{color:var(--dj-brand)}
+/* The same note on our games, the playlist and the games we love. */
+.menu-link[data-status]::after,.fav-link[data-status]::after{content:'';margin-left:auto;flex:none;padding-left:6px}
+.menu-link[data-status="complete"]::after,.fav-link[data-status="complete"]::after{content:'Played';font-size:.7rem;font-weight:700;color:var(--dj-brand)}
+.menu-link[data-status="in_progress"]::after,.fav-link[data-status="in_progress"]::after{content:'In progress';font-size:.7rem;font-weight:700;color:var(--dj-warn)}
+.menu-link[data-status="complete"],.fav-link[data-status="complete"]{color:var(--dj-brand)}
 html.overflow-hidden,html.overflow-hidden body{overflow:hidden}
 
 /* ── Desktop: permanent sidebar + rounded main panel ── */
@@ -175,6 +176,7 @@ html.overflow-hidden,html.overflow-hidden body{overflow:hidden}
 .dj-sleeve::after{content:'';position:absolute;right:-4%;top:40%;width:20%;height:20%;border-radius:50%;background:var(--sleeve-bg,var(--sleeve-1))}
 .dj-sleeve>span{position:absolute;left:12%;bottom:4%;font-family:var(--dj-font-display);font-weight:700;font-size:.46em;line-height:1;color:var(--sleeve-ink,var(--sleeve-1-ink))}
 .dj-sleeve>svg{position:absolute;left:12%;bottom:12%;width:38%;height:38%;color:var(--sleeve-ink,var(--sleeve-1-ink))}
+.dj-s-24{width:24px;height:24px;font-size:24px;border-radius:5px}
 .dj-s-36{width:36px;height:36px;font-size:36px}
 .dj-s-44{width:44px;height:44px;font-size:44px}
 .dj-s-48{width:48px;height:48px;font-size:48px}
@@ -2400,21 +2402,23 @@ input[type=range].slider::-moz-range-thumb {
 .fav-sec .fav-count{font-variant-numeric:tabular-nums}
 /* Every part of this section has a FIXED height, because tools/build.py
    reserves the section's height before first paint from the saved count:
-   n=0 -> 118px, otherwise 74 + 50n. Change a height here, change it there. */
+   n=0 -> 118px, otherwise 74 + 42n. Change a height here, change it there.
+   Each row is one 40px line, the same size as our games' links. */
 .fav-sec .menu-title{height:26px;padding-bottom:6px;align-items:flex-end}
 .fav-empty{margin:0;height:40px;overflow:hidden;padding:2px 12px 0;font-size:.82rem;line-height:1.4;color:var(--dj-muted)}
 .fav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.fav-row{display:flex;align-items:center;gap:2px;height:48px;border-radius:10px;background:transparent;position:relative}
+.fav-row{display:flex;align-items:center;gap:2px;height:40px;border-radius:10px;background:transparent;position:relative}
 .fav-row:hover{background:var(--dj-panel-2)}
 .fav-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55);transition:none}
-.fav-grip{flex:none;width:32px;height:44px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:grab;touch-action:none;border-radius:8px;padding:0}
+.fav-grip{flex:none;width:28px;height:40px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:grab;touch-action:none;border-radius:8px;padding:0}
 .fav-grip:hover{color:var(--dj-ink)}
 .fav-row.is-dragging .fav-grip{cursor:grabbing;color:var(--dj-brand)}
-.fav-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:4px 2px;color:var(--dj-ink);text-decoration:none}
+.fav-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:40px;padding:0 4px;color:#a3a3ab;font-size:.95rem;font-weight:600;text-decoration:none}
+.fav-row:hover .fav-link{color:var(--dj-ink)}
 .fav-text{min-width:0;display:flex;flex-direction:column}
-.fav-name{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-tag{font-size:.74rem;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fav-remove{flex:none;width:32px;height:44px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:pointer;border-radius:8px;opacity:.7}
+.fav-remove{flex:none;width:28px;height:40px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:pointer;border-radius:8px;opacity:.7}
 .fav-remove:hover{color:var(--dj-heart);opacity:1}
 .fav-add{margin:6px 6px 0;height:40px;border-radius:999px;border:1px dashed var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
 .fav-add:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
