@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217b">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217c">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -70,14 +70,14 @@
     "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
   }
   </script>
-  <script src="/assets/js/menu.js?v=20261217b" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261217b" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261217b" defer></script>
-  <script src="/assets/js/account.js?v=20261217b" defer></script>
-  <script src="/assets/js/store.js?v=20261217b" defer></script>
-  <script src="/assets/js/today.js?v=20261217b" defer></script>
-  <script src="/assets/js/home.js?v=20261217b" defer></script>
-  <script src="/assets/js/notify.js?v=20261217b" defer></script>
+  <script src="/assets/js/menu.js?v=20261217c" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261217c" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261217c" defer></script>
+  <script src="/assets/js/account.js?v=20261217c" defer></script>
+  <script src="/assets/js/store.js?v=20261217c" defer></script>
+  <script src="/assets/js/today.js?v=20261217c" defer></script>
+  <script src="/assets/js/home.js?v=20261217c" defer></script>
+  <script src="/assets/js/notify.js?v=20261217c" defer></script>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -149,8 +149,8 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261217b"></script>
-  <script src="/assets/js/favorites.js?v=20261217b"></script>
+  <script src="/assets/js/catalog.js?v=20261217c"></script>
+  <script src="/assets/js/favorites.js?v=20261217c"></script>
 
   <main class="home" id="main">
     <section class="hero" aria-labelledby="mix-title">
@@ -177,7 +177,6 @@
       <div class="hero-text">
         <span class="eyebrow">Your DailyJamm for today</span>
         <h1 id="mix-title">Today's Jamm</h1>
-        <p class="hero-sub" id="mix-sub">0 of 10 originals played &middot; 0 games we love played</p>
         <p class="hero-reset" id="mix-reset"></p>
       </div>
     </section>
@@ -205,6 +204,7 @@
         <p class="sec-desc" id="help-our" hidden>Original daily games built by DailyJamm - a new puzzle, hand, or spin every day. Play without an account and your progress saves on this device, or sign in to carry your streaks and stats across devices and see how you compare with everyone else playing.</p>
       </div>
       <p class="side-note" id="side-a-note">Made by us &middot; new puzzles at midnight CT</p>
+      <div class="disc-progress a" id="side-a-progress"><span class="disc-bar" aria-hidden="true"><span></span></span><span class="disc-count">0 of 10 played</span></div>
       <div class="list-head" aria-hidden="true"><span>#</span><span>Game</span><span>Category</span><span>Status</span><span>Fav</span></div>
       <ol class="list" id="side-a-list">
         <li class="row is-next" data-game="themedle"><a class="row-link" href="/themedle/" aria-label="Themedle, Music, Up next"><span class="row-num">01</span><span class="game-cell"><span class="dj-cover dj-s-60"><img src="/assets/img/covers/themedle.svg" alt="" width="60" height="60" loading="lazy"></span><span class="row-text"><span class="row-title">Themedle</span><span class="row-meta">Music &middot; Up next</span><span class="row-desc">Guess the TV show from its theme song. Every miss plays a little more of the tune, up to 15 seconds, and you get six tries to name it.</span></span></span><span class="row-genre-col">Music</span><span class="row-status-col">Up next</span></a><button type="button" class="dj-heart" data-fav="themedle" data-fav-name="Themedle" aria-pressed="false" aria-label="Add Themedle to your favorites"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></li>
@@ -232,6 +232,7 @@
         </span>
       </div>
       <p class="side-note">Your list, in your order &middot; <span id="side-fav-count">0 games</span></p>
+      <div class="disc-progress fav" id="side-fav-progress"><span class="disc-bar" aria-hidden="true"><span></span></span><span class="disc-count">0 of 0 played</span></div>
       <ul class="list" id="side-fav-list"></ul>
     </section>
 
@@ -242,7 +243,8 @@
         <button class="sec-help" type="button" aria-expanded="false" aria-controls="help-of" aria-label="About Daily games we love">?</button>
         <p class="sec-desc" id="help-of" hidden>Daily games from around the web that we play and love. These are made by other creators - each one opens in a new tab, and we mark it played for today when you do. Played it somewhere else, or tapped it by mistake? Tap Played to clear it.</p>
       </div>
-      <p class="side-note">Made by others &middot; opens their site in a new tab, and we'll mark it played &middot; <span id="side-b-count">0 played</span></p>
+      <p class="side-note">Made by others &middot; opens their site in a new tab, and we'll mark it played</p>
+      <div class="disc-progress b" id="side-b-progress"><span class="disc-bar" aria-hidden="true"><span></span></span><span class="disc-count">0 of 21 played</span></div>
       <ul class="list" id="side-b-list">
         <li class="row"><a class="row-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer" data-linked="akari"><span class="dj-cover is-sleeve dj-s-48"><img src="/assets/img/covers/akari.svg" alt="" width="48" height="48" loading="lazy"></span><span class="row-text"><span class="row-title">Akari<span class="sr-only"> (opens dailyakari.com in a new tab)</span></span><span class="row-meta">Logic &middot; dailyakari.com <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="row-desc">Daily logic puzzle - light up each cell</span></span></a><button type="button" class="dj-heart" data-fav="akari" data-fav-name="Akari" aria-pressed="false" aria-label="Add Akari to your favorites"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></li>
         <li class="row"><a class="row-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer" data-linked="bandle"><span class="dj-cover is-sleeve dj-s-48"><img src="/assets/img/covers/bandle.svg" alt="" width="48" height="48" loading="lazy"></span><span class="row-text"><span class="row-title">Bandle<span class="sr-only"> (opens bandle.app in a new tab)</span></span><span class="row-meta">Music &middot; bandle.app <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="row-desc">Guess the song by progressively adding instruments</span></span></a><button type="button" class="dj-heart" data-fav="bandle" data-fav-name="Bandle" aria-pressed="false" aria-label="Add Bandle to your favorites"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></li>
