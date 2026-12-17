@@ -152,7 +152,6 @@ DailyJamm also curates a collection of other daily games we love:
 - [Daily Dozen](https://dailydozentrivia.com/) - 12 daily trivia questions
 - [Framed](https://framed.wtf/) - Identify the movie from a single frame at a time
 - [Guess the Game](https://guessthe.game/) - Name the video game from hints
-- [Heardle](https://heardlewordle.io/) - Guess the song from short clips
 - [Linxicon](https://linxicon.com/) - Link two keywords with guesses
 - [Minecraftle](https://minecraftle.zachmanson.com/) - Guess the daily crafted item
 - [Pips](https://www.nytimes.com/games/pips) - Place the dominos in the correct orientation
@@ -160,7 +159,7 @@ DailyJamm also curates a collection of other daily games we love:
 - [Songless](https://lessgames.com/songless) - Guess the song in short clips
 - [Spelling Bee](https://www.nytimes.com/puzzles/spelling-bee) - Make as many words as you can
 - [Spotle](https://spotle.io/) - Guess the artist using Spotify-style clues
-- [Taylor Swift Heardle](https://heardlewordle.io/taylor-swift-heardle) - Guess the Taylor Swift song
+- [Swiftle](https://www.techyonic.co/swiftle) - Guess the Taylor Swift song
 - [Wordle](https://www.nytimes.com/games/wordle/index.html) - The OG word-guessing game
 
 ---
@@ -208,6 +207,7 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 - **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there: our games, then your favorites, then the games we love, each section in its own colour, with a note beside each of our games you have already played today.
 - **Your year in review is coming.** From now on, every game you finish - ours, and the ones you open elsewhere from DailyJamm - counts toward "Your 2027 in DailyJamm", a look back at your whole year that opens on the leaderboards page in December 2027. It is visible only to you.
 - **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
+- Taylor Swift Heardle is now Swiftle, at its new home, and Heardle has been removed. If you had Heardle in your favorites, it will drop off your list.
 - Privacy Policy and Terms of Service updated to explain that, signed in, your favorites and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year in review.
 
 ### v3.5.1 - 2026-11-09

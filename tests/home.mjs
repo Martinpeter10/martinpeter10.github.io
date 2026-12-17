@@ -94,7 +94,7 @@ console.log(`\nhome page  ${BASE}\n`);
 {
   const { ctx, p, errors } = await open(390);
   const visible = await p.evaluate(() => [...document.querySelectorAll('#side-b-list .row')].filter((li) => li.offsetParent).length);
-  check('mobile shows all 20 games, no Show all button', visible === 20 && !(await p.evaluate(() => !!document.getElementById('show-all'))), String(visible));
+  check('mobile shows all 19 games, no Show all button', visible === 19 && !(await p.evaluate(() => !!document.getElementById('show-all'))), String(visible));
 
   await p.locator('#side-b-list a[data-linked="wordle"]').evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await p.click('#side-b-list a[data-linked="wordle"]');
