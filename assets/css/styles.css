@@ -3167,6 +3167,8 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
 .row.is-played .row-title{color:var(--dj-brand)}
 .row-meta{font-size:.75rem;color:var(--dj-muted);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.is-progress .row-meta{color:var(--dj-warn)}
+.st-empty{flex:none;color:#7a7a82;vertical-align:-2px}
+.row-status-col .st-empty{width:16px;height:16px}
 .row-desc,.row-genre-col,.row-status-col{display:none}
 /* Disc 3 keeps each game's one-line description at every width; Disc 2 (favorites) never shows it. */
 .side-b .row-desc{display:block;font-size:.8rem;line-height:1.4;color:var(--dj-muted-2)}
