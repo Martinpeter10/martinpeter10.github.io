@@ -216,7 +216,35 @@
       li.appendChild(heart(hit.g));
       return li;
     }
-    if (hit) return linkedRow(hit.g, 0);
+    if (hit) {
+      // Another site's game, drawn exactly like ours above: played turns the
+      // title green with the same mark, and the status sits in the meta line
+      // ("nytimes.com · Played"). No Played tag here - beside a grip, a title
+      // and a remove button it squeezed the title onto two lines. The tag that
+      // clears a mark is on the same game's Disc 3 row, just below.
+      var g = hit.g, played = linkedPlayed(g.id);
+      var li3 = el('li', 'row' + (played ? ' is-played' : ''));
+      var a3 = el('a', 'row-link');
+      a3.href = g.url;
+      a3.target = '_blank';
+      a3.rel = 'noopener noreferrer';
+      a3.setAttribute('data-linked', g.id);
+      a3.appendChild(cover(g, 48));
+      var t3 = el('span', 'row-text');
+      var ti3 = el('span', 'row-title');
+      if (played) svg(ti3, EQ);
+      ti3.appendChild(document.createTextNode(g.name));
+      ti3.appendChild(el('span', 'sr-only', ' (opens ' + g.site + ' in a new tab)'));
+      t3.appendChild(ti3);
+      var m3 = el('span', 'row-meta', g.site + ' ');
+      svg(m3, OUT);
+      m3.appendChild(document.createTextNode(' · ' + (played ? LABEL.complete : LABEL.none)));
+      t3.appendChild(m3);
+      a3.appendChild(t3);
+      li3.appendChild(a3);
+      li3.appendChild(heart(g));   // removed below like every favorite's heart
+      return li3;
+    }
     // A link the player added themselves.
     var li2 = el('li', 'row');
     var a2 = el('a', 'row-link');
