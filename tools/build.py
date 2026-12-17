@@ -113,11 +113,18 @@ def heart(gid, name):
             f'aria-pressed="false" aria-label="Add {e(name)} to your favorites">{HEART}</button>')
 
 
+EMPTY_MARK = ('<svg class="st-empty" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+              'stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.6 3.6" aria-hidden="true">'
+              '<circle cx="12" cy="12" r="8.5"/></svg><span class="sr-only">Not played yet</span>')
+
+
 def side_a(cat):
     rows = []
     for i, g in enumerate(cat['originals']):
         nxt = i == 0
         label = 'Up next' if nxt else 'Not played yet'
+        # Mirrors putStatus() in home.js: not played is a dotted circle.
+        shown = 'Up next' if nxt else EMPTY_MARK
         new = ' <span class="badge-new">NEW</span>' if g.get('isNew') else ''
         rows.append(
             f'<li class="row{" is-next" if nxt else ""}" data-game="{g["id"]}">'
@@ -125,10 +132,10 @@ def side_a(cat):
             f'<span class="row-num">{i + 1:02d}</span>'
             f'<span class="game-cell"><span class="dj-cover dj-s-60"><img src="/assets/img/covers/{g["id"]}.svg" alt="" width="60" height="60" loading="lazy"></span>'
             f'<span class="row-text"><span class="row-title">{e(g["name"])}{new}</span>'
-            f'<span class="row-meta">{e(g["genre"])} &middot; {label}</span>'
+            f'<span class="row-meta">{e(g["genre"])}{" &middot; " if nxt else " "}{shown}</span>'
             f'<span class="row-desc">{e(g["desc"])}</span></span></span>'
             f'<span class="row-genre-col">{e(g["genre"])}</span>'
-            f'<span class="row-status-col">{label}</span></a>'
+            f'<span class="row-status-col">{shown}</span></a>'
             f'{heart(g["id"], g["name"])}</li>')
     return '\n'.join('        ' + r for r in rows)
 
