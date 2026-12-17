@@ -92,8 +92,8 @@ body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg)
    and account buttons sat next to the brand on the left. An auto margin
    absorbs free space before flex-grow does, so this is idempotent where the
    spacer already exists rather than fighting it. */
-.site-brand{font-family:var(--dj-font-display);font-size:1.15rem;font-weight:700;color:var(--dj-ink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;margin-right:auto}
-.site-brand:hover{color:var(--dj-brand)}
+.site-brand{font-family:var(--dj-font-display);font-size:1.15rem;font-weight:700;color:var(--dj-brand);text-decoration:none;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;margin-right:auto}
+.site-brand:hover{color:var(--dj-ink)}
 
 /* ── Menu button + drawer ── */
 .hamburger{cursor:pointer;background:transparent;border:none;padding:0;appearance:none;-webkit-appearance:none;flex-shrink:0;border-radius:999px}
@@ -110,7 +110,7 @@ body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg)
 .drawer-head{min-height:36px}
 .drawer.open{transform:none;box-shadow:12px 0 40px rgba(0,0,0,.5)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
-.drawer-logo{font-family:var(--dj-font-display);font-weight:700;font-size:1.45rem;color:var(--dj-ink);text-decoration:none;letter-spacing:-.01em}
+.drawer-logo{font-family:var(--dj-font-display);font-weight:700;font-size:1.45rem;color:var(--dj-brand);text-decoration:none;letter-spacing:-.01em}
 .drawer-close{width:36px;height:36px;border-radius:999px;border:none;background:var(--dj-panel-2);color:var(--dj-ink);display:grid;place-items:center;cursor:pointer}
 .menu-sec{position:relative;display:flex;flex-direction:column;gap:2px;margin:0}
 /* Section headings: bright, heavy, each with its own coloured ring (a little
@@ -3090,6 +3090,19 @@ input[type=range].slider::-moz-range-thumb {
 .hero{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;padding-top:6px}
 .hero-cover{width:150px;height:150px;border-radius:12px;overflow:hidden;flex:none}
 .hero-cover svg{display:block;width:100%;height:100%}
+/* The cassette changes colour with the PUZZLE weekday (data-wd, 0 = Sunday),
+   set by the first-paint script in index.html and by home.js. Each day pairs a
+   cover colour with a label stripe from a different family. Default = Friday. */
+#mix-cover{--mx-bg:#2ECC71;--mx-pat:#1FA85A;--mx-a:#FFC93C;--mx-b:#FF5E7E;--mx-spark:#FFF1D6;--mx-stripe:#8B6CFF}
+#mix-cover .mix-bg{fill:var(--mx-bg)}#mix-cover .mix-pat{fill:var(--mx-pat)}#mix-cover .mix-dot-a{fill:var(--mx-a)}
+#mix-cover .mix-dot-b{fill:var(--mx-b)}#mix-cover .mix-spark{fill:var(--mx-spark)}#mix-cover #mix-stripe{fill:var(--mx-stripe)}
+#mix-cover[data-wd="0"]{--mx-bg:#2EC4B6;--mx-pat:#23A99C;--mx-a:#FFC93C;--mx-b:#FF5E7E;--mx-spark:#FFF1D6;--mx-stripe:#FF5E7E} /* Sun */
+#mix-cover[data-wd="1"]{--mx-bg:#3D8BFF;--mx-pat:#2C73E0;--mx-a:#FFC93C;--mx-b:#FF7A3D;--mx-spark:#FFF1D6;--mx-stripe:#FF7A3D} /* Mon */
+#mix-cover[data-wd="2"]{--mx-bg:#8B6CFF;--mx-pat:#7356E6;--mx-a:#FFC93C;--mx-b:#2EC4B6;--mx-spark:#FFF1D6;--mx-stripe:#FFC93C} /* Tue */
+#mix-cover[data-wd="3"]{--mx-bg:#FF5E7E;--mx-pat:#E84A6B;--mx-a:#FFC93C;--mx-b:#2EC4B6;--mx-spark:#FFF1D6;--mx-stripe:#2EC4B6} /* Wed */
+#mix-cover[data-wd="4"]{--mx-bg:#FFC93C;--mx-pat:#EDB224;--mx-a:#FF5E7E;--mx-b:#3D8BFF;--mx-spark:#FF7A3D;--mx-stripe:#3D8BFF} /* Thu */
+#mix-cover[data-wd="5"]{--mx-bg:#2ECC71;--mx-pat:#1FA85A;--mx-a:#FFC93C;--mx-b:#FF5E7E;--mx-spark:#FFF1D6;--mx-stripe:#8B6CFF} /* Fri */
+#mix-cover[data-wd="6"]{--mx-bg:#FF7A3D;--mx-pat:#E8652A;--mx-a:#FFC93C;--mx-b:#8B6CFF;--mx-spark:#FFF1D6;--mx-stripe:#E8443A} /* Sat */
 .hero-text{display:flex;flex-direction:column;gap:6px;flex:1 1 170px;min-width:0}
 .hero h1{margin:0;font-family:var(--dj-font-display);font-weight:700;font-size:1.75rem;line-height:1.02;letter-spacing:-.02em}
 .hero-sub{margin:0;font-size:.9rem;color:var(--dj-muted-2)}
