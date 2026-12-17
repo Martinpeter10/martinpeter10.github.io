@@ -371,11 +371,17 @@ window.DJToday = (function () {
   document.addEventListener('auxclick', onLinkedUse);
 
   // Show today's status beside each of our games in the drawer / sidebar.
+  // Games on other sites get the same Played note once marked, in the
+  // playlist and in Daily games we love alike.
   function paintDrawer() {
     document.querySelectorAll('#drawer a[data-game]').forEach(function (a) {
       var s = status(a.getAttribute('data-game'));
       if (s === 'none') a.removeAttribute('data-status');
       else a.setAttribute('data-status', s);
+    });
+    document.querySelectorAll('#drawer a[data-linked]').forEach(function (a) {
+      if (isLinkedPlayed(a.getAttribute('data-linked'))) a.setAttribute('data-status', 'complete');
+      else a.removeAttribute('data-status');
     });
   }
   listeners.push(paintDrawer);
@@ -386,6 +392,7 @@ window.DJToday = (function () {
   return {
     ORIGINALS: ORIGINALS.slice(),
     status: status,
+    paintDrawer: paintDrawer,
     isLinkedPlayed: isLinkedPlayed,
     setLinkedPlayed: setLinkedPlayed,
     favoritesChanged: favoritesChanged,
