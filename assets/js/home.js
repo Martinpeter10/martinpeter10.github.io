@@ -109,6 +109,22 @@
   // ── Disc 1 ─────────────────────────────────────────────────────────────
 
   var LABEL = { complete: 'Played', in_progress: 'In progress', next: 'Up next', none: 'Not played yet' };
+  // "Not played yet" is long for what it says; it is shown as an empty dotted
+  // circle, the words kept for screen readers. Same markup tools/build.py
+  // writes for the first paint.
+  var EMPTY = '<svg class="st-empty" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2.6 3.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/></svg>';
+  // Appends a status to a node: the dotted circle for 'none', else the word.
+  // sep is what goes before it (' · ' in a meta line).
+  function putStatus(node, key, sep) {
+    if (key === 'none') {
+      node.appendChild(document.createTextNode(sep ? ' ' : ''));
+      svg(node, EMPTY);
+      node.appendChild(el('span', 'sr-only', LABEL.none));
+    } else {
+      node.appendChild(document.createTextNode((sep || '') + LABEL[key]));
+    }
+    return node;
+  }
 
   function originalRow(g, i, nextIdx) {
     var s = status(g.id);
@@ -129,7 +145,7 @@
     title.appendChild(document.createTextNode(g.name));
     if (g.isNew) title.appendChild(el('span', 'badge-new', 'NEW'));
     txt.appendChild(title);
-    txt.appendChild(el('span', 'row-meta', g.genre + ' · ' + LABEL[key]));
+    txt.appendChild(putStatus(el('span', 'row-meta', g.genre), key, ' · '));
     txt.appendChild(el('span', 'row-desc', g.desc));
     cell.appendChild(txt);
     a.appendChild(cell);
@@ -138,7 +154,7 @@
     var st = el('span', 'row-status-col');
     if (s === 'complete') svg(st, DONE);
     if (s === 'in_progress') svg(st, HALF);
-    st.appendChild(document.createTextNode(LABEL[key]));
+    putStatus(st, key);
     a.appendChild(st);
     a.setAttribute('aria-label', g.name + ', ' + g.genre + ', ' + LABEL[key]);
 
@@ -211,7 +227,7 @@
       if (s === 'complete') svg(title, DONE);
       title.appendChild(document.createTextNode(hit.g.name));
       txt.appendChild(title);
-      txt.appendChild(el('span', 'row-meta', 'DailyJamm original · ' + LABEL[key]));
+      txt.appendChild(putStatus(el('span', 'row-meta', 'DailyJamm original'), key, ' · '));
       a.appendChild(txt);
       li.appendChild(a);
       li.appendChild(heart(hit.g));
@@ -239,7 +255,7 @@
       t3.appendChild(ti3);
       var m3 = el('span', 'row-meta', g.site + ' ');
       svg(m3, OUT);
-      m3.appendChild(document.createTextNode(' · ' + (played ? LABEL.complete : LABEL.none)));
+      putStatus(m3, played ? 'complete' : 'none', ' · ');
       t3.appendChild(m3);
       a3.appendChild(t3);
       li3.appendChild(a3);
