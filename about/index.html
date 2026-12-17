@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://dailyjamm.com/about/" />
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217i">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -51,7 +51,7 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261217h"></script>
+  <script src="/assets/js/tw-config.js?v=20261217i"></script>
 
   <style>
     body { background: var(--dj-surface); color: var(--dj-ink); font-family: var(--dj-font-body); }
@@ -67,13 +67,13 @@
     footer a { color: #6e6e76; }
     footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261217h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261217h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261217h" defer></script>
-  <script src="/assets/js/account.js?v=20261217h" defer></script>
-  <script src="/assets/js/store.js?v=20261217h" defer></script>
-  <script src="/assets/js/today.js?v=20261217h" defer></script>
-  <script src="/assets/js/notify.js?v=20261217h" defer></script>
+  <script src="/assets/js/menu.js?v=20261217i" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261217i" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261217i" defer></script>
+  <script src="/assets/js/account.js?v=20261217i" defer></script>
+  <script src="/assets/js/store.js?v=20261217i" defer></script>
+  <script src="/assets/js/today.js?v=20261217i" defer></script>
+  <script src="/assets/js/notify.js?v=20261217i" defer></script>
 </head>
 <body>
 
@@ -113,7 +113,7 @@
     <a class="menu-link" href="/yachtdle/" data-game="yachtdle">Yachtdle</a>
     </div>
     <div class="menu-sec fav-sec" id="fav-menu-sec"></div>
-    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+50*n:118)+"px"})()</script>
+    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(!s)return;s.style.minHeight=(n?74+42*n:118)+"px";if(n){var o=document.querySelector('#drawer [data-sec="originals"]');if(o)o.parentNode.insertBefore(s,o)}})()</script>
     <div class="menu-sec" data-sec="linked">
       <div class="menu-title">Daily games we love</div>
     <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer" data-linked="akari">Akari<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens dailyakari.com in a new tab)</span></a>
@@ -146,8 +146,8 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261217h"></script>
-  <script src="/assets/js/favorites.js?v=20261217h"></script>
+  <script src="/assets/js/catalog.js?v=20261217i"></script>
+  <script src="/assets/js/favorites.js?v=20261217i"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
