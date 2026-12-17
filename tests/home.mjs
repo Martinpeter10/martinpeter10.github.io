@@ -51,7 +51,7 @@ console.log(`\nhome page  ${BASE}\n`);
     cas: document.getElementById('mix-cassette').textContent,
     rows: [...document.querySelectorAll('#side-a-list .row')].map((li) => [li.dataset.game, li.className, li.querySelector('.row-status-col').textContent.trim()]),
     up: [document.querySelector('#up-next .label').textContent, document.querySelector('#up-next .title').textContent, document.getElementById('up-next').getAttribute('href')],
-    sub: document.getElementById('mix-sub').textContent,
+    sub: document.querySelector('#side-a-progress .disc-count').textContent, heroSub: !!document.getElementById('mix-sub'),
     hearts: document.querySelectorAll('#side-a-list .dj-heart').length,
   }));
   // Covers below the fold are lazy-loaded; scroll so every one is requested.
@@ -65,7 +65,8 @@ console.log(`\nhome page  ${BASE}\n`);
   check('half-played game reads In progress', r.rows[1][1].includes('is-progress') && r.rows[1][2] === 'In progress', JSON.stringify(r.rows[1]));
   check('...and it is Up next, as "Keep going"', /Keep going/.test(r.up[0]) && r.up[1] === 'Chain Link' && r.up[2] === '/chainlink/', r.up.join(' | '));
   check('untouched game reads Not played yet', r.rows[2][2] === 'Not played yet', r.rows[2][2]);
-  check('progress line counts finished games only', /^1 of 10 originals played/.test(r.sub), r.sub);
+  check('Disc 1 progress counts finished games only', r.sub === '1 of 10 played', r.sub);
+  check('the hero no longer carries a split count', !r.heroSub);
   check('every row has a heart', r.hearts === 10, String(r.hearts));
   check('every cover image loaded', r.imgsOk);
   check('no page errors', errors.length === 0, errors.join(' | '));
@@ -101,9 +102,9 @@ console.log(`\nhome page  ${BASE}\n`);
   await p.waitForFunction(() => DJToday.isLinkedPlayed('wordle'), null, { timeout: 5000 }).catch(() => {});
   await p.waitForTimeout(100);
   const marked = await p.evaluate(() => [DJToday.isLinkedPlayed('wordle'), !!document.querySelector('#side-b-list .row.is-played .played-tag'),
-    document.getElementById('side-b-count').textContent, document.getElementById('mix-sub').textContent]);
+    document.querySelector('#side-b-progress .disc-count').textContent]);
   check('following Wordle marks it played', marked[0] && marked[1], JSON.stringify(marked));
-  check('...and the counts move', marked[2] === '1 played' && /1 game we love played/.test(marked[3]), marked.slice(2).join(' | '));
+  check('...and Disc 3 progress moves', marked[2] === '1 of 21 played', marked[2]);
   await p.click('#side-b-list .played-tag');
   await p.waitForFunction(() => !DJToday.isLinkedPlayed('wordle'), null, { timeout: 5000 }).catch(() => {});
   await p.waitForTimeout(150);   // the page re-renders on the next tick

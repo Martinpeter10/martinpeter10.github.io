@@ -99,9 +99,6 @@
         cas.setAttribute('lengthAdjust', 'spacingAndGlyphs');
       }
     }
-    document.getElementById('mix-sub').textContent =
-      playedOrig + ' of ' + ORIG.length + ' originals played · ' +
-      playedLinked + (playedLinked === 1 ? ' game we love played' : ' games we love played');
     var reset = resetPhrase();
     document.getElementById('mix-reset').textContent = 'New puzzles at ' + reset;
     document.getElementById('side-a-note').textContent =
@@ -247,6 +244,10 @@
     document.querySelector('[data-disc="b"]').textContent = favs.length ? 'DISC 3' : 'DISC 2';
     if (!favs.length) return;
     document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
+    var tracked = favs.filter(function (x) { return !x.custom && BYID[x.id]; });
+    discProgress('fav', tracked.filter(function (x) {
+      return BYID[x.id].ours ? status(x.id) === 'complete' : linkedPlayed(x.id);
+    }).length, tracked.length);
     var ul = document.getElementById('side-fav-list');
     ul.textContent = '';
     var X = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -301,6 +302,17 @@
                      playedOrig + ' of ' + ORIG.length + ' originals played today');
   }
 
+  // Each disc shows its own progress - "3 of 10 played" over a thin bar in
+  // the disc's colour - in place of one split count in the hero.
+  function discProgress(k, done, total) {
+    var box = document.getElementById('side-' + k + '-progress');
+    if (!box) return;
+    box.hidden = !total;
+    box.classList.toggle('is-done', !!total && done === total);
+    box.querySelector('.disc-count').textContent = done + ' of ' + total + ' played';
+    box.querySelector('.disc-bar > span').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  }
+
   // ── render ─────────────────────────────────────────────────────────────
 
   function render() {
@@ -332,7 +344,8 @@
       var again = b.querySelector('[data-linked="' + focusId + '"]');
       if (again) again.focus();
     }
-    document.getElementById('side-b-count').textContent = playedLinked + ' played';
+    discProgress('a', playedOrig, ORIG.length);
+    discProgress('b', playedLinked, LINKED.length);
 
     renderFavDisc();
     renderUpNext(nextIdx, playedOrig);
