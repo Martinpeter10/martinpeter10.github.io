@@ -3140,6 +3140,10 @@ input[type=range].slider::-moz-range-thumb {
 .fav-disc-row{position:relative;gap:2px}
 .fav-disc-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .fav-disc-row .fav-grip{height:48px}
+/* Disc 2 titles never wrap: every kind of favorite keeps one title line and
+   one meta line, so a played row is the same shape as an unplayed one. */
+.side-fav .row-title{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.side-fav .row-title svg{vertical-align:-1px;margin-right:6px}
 .fav-disc-remove{width:44px;height:44px;flex:none;border:none;border-radius:999px;background:transparent;color:#ef4444;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s}
 .fav-disc-remove:hover{background:rgba(239,68,68,.14);color:#ff6b6b}
 html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
