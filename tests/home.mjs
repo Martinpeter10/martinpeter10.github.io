@@ -169,6 +169,27 @@ console.log(`\nhome page  ${BASE}\n`);
   await ctx.close();
 }
 
+// ── Disc 2: a played favorite looks the same whoever made it ───────────────
+{
+  const local = new Date(); const ld = local.getFullYear() + '-' + String(local.getMonth() + 1).padStart(2, '0') + '-' + String(local.getDate()).padStart(2, '0');
+  for (const w of [1440, 375]) {
+    const { ctx, p, errors } = await open(w, {
+      dj_favorites: JSON.stringify([{ type:'site', id:'themedle' }, { type:'site', id:'guessthegame' }]),
+      themedleDailyState: JSON.stringify({ date: chicago, completed: true, guesses: ['x'] }),
+      dj_linked_played: JSON.stringify({ day: ld, ids: ['guessthegame'] }) });
+    const r = await p.evaluate(() => [...document.querySelectorAll('#side-fav-list .row')].map((li) => {
+      const t = li.querySelector('.row-title');
+      return { played: li.classList.contains('is-played'), mark: !!t.querySelector('svg'), tag: !!li.querySelector('.played-tag'),
+               oneLine: t.getBoundingClientRect().height < 30, meta: li.querySelector('.row-meta').textContent.trim() };
+    }));
+    check(`${w}px: our played favorite and theirs both read green with the mark`, r.length === 2 && r.every((x) => x.played && x.mark), JSON.stringify(r));
+    check(`${w}px: ...status in the meta line, no Played tag squeezing the title`, /· Played$/.test(r[0].meta) && /guessthe\.game.*· Played$/.test(r[1].meta) && !r[1].tag, JSON.stringify(r.map((x) => x.meta)));
+    check(`${w}px: ...and every Disc 2 title stays on one line`, r.every((x) => x.oneLine), JSON.stringify(r));
+    check('no page errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+}
+
 // ── Disc 2: drag to reorder, and it matches the sidebar ─────────────────────
 {
   const { ctx, p, errors } = await open(1440, { dj_favorites: JSON.stringify(
