@@ -49,7 +49,7 @@ Notes:
 - **Logo**: "DailyJamm" text with cyan→green gradient, extra-bold
 - **Font**: Segoe UI / Tahoma / Geneva / Verdana / sans-serif
 - **Style**: Dark mode only, rounded corners (8-16px), gradient accents, subtle box shadows
-- **Favicon**: round headphones "dj" logo, green #2ECC71 on #0B1A22 with a green ring. Source: /assets/img/favicon.svg. Every page carries the four icon/manifest links (see the head template); `/site.webmanifest` points at the app icons.
+- **Favicon**: round headphones "dj" logo, green #2ECC71 on a plain round #0B1A22 disc (no outer ring; apple-touch and maskable are full-bleed squares). Source: /assets/img/favicon.svg. Every page carries the four icon/manifest links (see the head template); `/site.webmanifest` points at the app icons.
 - **Theme color meta**: `#1a1a2e` (matches background, prevents iOS toolbar color mismatch)
 
 ## Writing Style
