@@ -3274,7 +3274,10 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-a .row-title,.side-fav .row-title{font-size:1rem}
   .side-a .row-meta{display:none}
   .side-fav .row-meta .st,.side-fav .row-meta .st-sep{display:none}
-  .side-a .row-desc,.side-fav .row-desc{display:block;font-size:.82rem;line-height:1.45;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Descriptions WRAP rather than being cut off: from 1280px every one fits in
+     two lines. Below that (see the 1024-1279 rule) the Category column steps
+     aside to give them room. */
+  .side-a .row-desc,.side-fav .row-desc{display:block;font-size:.82rem;line-height:1.45;color:var(--dj-muted);white-space:normal;overflow:visible}
   /* The playlist reads like Disc 1 on desktop: title, then the description
      line (which carries the site for other sites' games). */
   .side-fav .row-meta{display:none}
@@ -3303,6 +3306,12 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .progress-wrap{flex:2 1 320px;display:flex;align-items:center;gap:12px;font-size:.8rem;color:var(--dj-muted)}
   .progress-cap{display:inline}
   .progress{flex:1;height:5px}
+}
+/* Narrow laptops: the Category column gives its 136px to the description,
+   which would otherwise run to five lines. Genre is still on every cover. */
+@media (min-width:1024px) and (max-width:1279px){
+  .side-a .row-genre-col,.side-fav .row-genre-col,
+  .side-a .list-head span:nth-child(3),.side-fav .list-head span:nth-child(4){display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .progress>span{transition:none}
