@@ -2869,19 +2869,33 @@ input[type=range].slider::-moz-range-thumb {
 .dj-bell-dot{display:none;position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:999px;background:#2ecc71;border:2px solid #121214}
 .dj-bell-btn.has-news .dj-bell-dot{display:block}
 
-.dj-bell-panel{position:fixed;z-index:1102;display:none;background:var(--dj-panel-2);border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:1rem 1.1rem;font-family:var(--dj-font-body);color:#fff}
-.dj-bell-panel.open{display:block}
-.dj-bell-eyebrow{margin:0 0 .3rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f0b429}
-.dj-bell-title{margin:0 0 .35rem;font-size:1rem;font-weight:800;letter-spacing:-.01em;color:#f2f2f2;}
-.dj-bell-sum{margin:0 0 .85rem;font-size:.82rem;line-height:1.5;color:#b3b3ba}
+.dj-bell-panel{position:fixed;z-index:1102;display:none;overflow:hidden;background:var(--dj-panel-2);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.55);font-family:var(--dj-font-body);color:#fff}
+.dj-bell-panel.open{display:block;animation:dj-bell-in .22s ease-out}
+@keyframes dj-bell-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* The cover band: flat pink (the playlist's colour) with a hard-stop stripe
+   along its foot, like the cassette label - no gradients. */
+.dj-bell-band{position:relative;display:flex;align-items:center;gap:12px;padding:16px 16px 18px;background:var(--dj-heart);color:#2a0610}
+.dj-bell-band::after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--dj-new) 0 22px,var(--dj-brand) 22px 44px,#3d8bff 44px 66px,#8b6cff 66px 88px)}
+.dj-bell-art{width:52px;height:52px;flex:none;border-radius:10px;transform:rotate(-6deg);box-shadow:0 4px 10px rgba(42,6,16,.35)}
+.dj-bell-band-text{min-width:0}
+.dj-bell-eyebrow{margin:0 0 .15rem;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5a0d22}
+.dj-bell-title{margin:0;font-family:var(--dj-font-display);font-size:1.35rem;font-weight:800;line-height:1.05;letter-spacing:-.01em;color:#2a0610}
+.dj-bell-body{padding:14px 16px 16px}
+.dj-bell-sum{margin:0 0 .7rem;font-size:.9rem;font-weight:700;line-height:1.4;color:var(--dj-ink)}
+.dj-bell-points{list-style:none;margin:0 0 .95rem;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.dj-bell-pt{position:relative;padding-left:18px;display:flex;flex-direction:column;gap:1px;font-size:.78rem;line-height:1.4;color:var(--dj-muted-2)}
+.dj-bell-pt strong{font-size:.84rem;color:var(--dj-ink)}
+.dj-bell-pt::before{content:'';position:absolute;left:0;top:.3em;width:9px;height:9px;border-radius:50%;border:2.5px solid var(--pt,var(--dj-brand));box-sizing:border-box}
+.dj-bell-pt.is-heart{--pt:var(--dj-heart)}.dj-bell-pt.is-brand{--pt:var(--dj-brand)}.dj-bell-pt.is-new{--pt:var(--dj-new)}
 .dj-bell-row{display:flex;gap:.5rem;align-items:center}
-.dj-bell-go{flex:1;text-align:center;padding:.5rem .75rem;border-radius:9px;background:#2ecc71;color:#06231a;font-size:.8rem;font-weight:800;text-decoration:none}
+.dj-bell-go{flex:1;text-align:center;padding:.6rem .75rem;border-radius:999px;background:#2ecc71;color:#06231a;font-size:.82rem;font-weight:800;text-decoration:none}
 .dj-bell-go:hover{filter:brightness(1.12)}
-.dj-bell-dismiss{padding:.5rem .75rem;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#b3b3ba;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.dj-bell-dismiss{padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#b3b3ba;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
 .dj-bell-dismiss:hover{color:#fff;border-color:rgba(255,255,255,.32)}
 
 @media (prefers-reduced-motion:reduce){
   .dj-bell-btn.has-news{animation:none;box-shadow:0 0 9px 1px rgba(240,180,41,.6)}
+  .dj-bell-panel.open{animation:none}
 }
 
 /* Four round controls plus the brand overflow a 375px header, so tighten the
