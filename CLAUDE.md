@@ -166,12 +166,12 @@ Every page uses this header - no Tailwind classes on the `<header>` or brand lin
 
 1. Logo + close button
 2. Home, Leaderboards
-3. **Your playlist** (the favorites; the heading says playlist) - **only here when it has tracks**, matching the home page where it comes first. NOT in the markup; `favorites.js` fills the empty `#fav-menu-sec` slot at runtime (it is per player). Each track is **one 40px line, the same size and font as our games' links**: grip, a 24px cover, the name (+ arrow for other sites), the same Played / In progress note, and the remove x.
+3. **Your playlist** (the favorites; the heading says playlist) - **only here when it has tracks**, matching the home page where it comes first. NOT in the markup; `favorites.js` fills the empty `#fav-menu-sec` slot at runtime (it is per player). Each track is **a plain `menu-link`, one 40px line like our games' links**: a 24px cover, the name (+ arrow for other sites) and the same Played / In progress note. **No drag handles and no x in the sidebar** - reordering and removing are the home page playlist's job, which has the room. "+ Add your own link" stays, since it is the only way to add one from a game page.
 4. **DailyJamm originals** (each link has `data-game`, and `today.js` adds `data-status` so the sidebar shows Played / In progress). **An empty playlist's slot sits after this section instead**, showing the "tap the heart" hint - the slot is written here in the markup and moved up when there is something in it
 5. **Daily games we love** (each link has `data-linked`, so following it marks it played; `today.js` gives a marked one the same Played note)
 6. **Info** (About / Releases / Terms / Privacy) - always last
 
-Each section heading is coloured with a small ring before it (`--menu-accent`): originals green, favorites pink, games we love yellow, Info grey, with a hairline between sections. **The home page's disc badges use the same three colours** (playlist pink, Disc 1 green, Disc 2 yellow), so a section reads the same in both places. The ring and hairline are drawn so they add no height - the favorites slot's reserved height must stay exact.
+**Every section heading shows how many games it holds** on the right (`.menu-count`, written by `tools/build.py` from the catalog; the playlist's is `.fav-count`). The home page's disc notes say the same ("Made by us · 10 games · ...", `#side-b-total`). Each section heading is coloured with a small ring before it (`--menu-accent`): originals green, favorites pink, games we love yellow, Info grey, with a hairline between sections. **The home page's disc badges use the same three colours** (playlist pink, Disc 1 green, Disc 2 yellow), so a section reads the same in both places. The ring and hairline are drawn so they add no height - the favorites slot's reserved height must stay exact.
 
 `tools/` is excluded from both deploys (`.assetsignore`, `_config.yml`).
 

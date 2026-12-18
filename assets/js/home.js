@@ -103,7 +103,9 @@
     var reset = resetPhrase();
     document.getElementById('mix-reset').textContent = 'New puzzles at ' + reset;
     document.getElementById('side-a-note').textContent =
-      'Made by us · new puzzles at ' + reset;
+      'Made by us · ' + ORIG.length + ' games · new puzzles at ' + reset;
+    var bt = document.getElementById('side-b-total');
+    if (bt) bt.textContent = LINKED.length + ' games';
   }
 
   // ── Disc 1 ─────────────────────────────────────────────────────────────

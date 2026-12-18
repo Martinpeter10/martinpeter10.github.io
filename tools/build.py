@@ -46,7 +46,7 @@ HERO_INIT = '''<script>(function(){try{
   var at=new Date(Date.now()+(86400-((+p.hour%24)*3600+(+p.minute)*60+(+p.second)))*1000);at.setSeconds(0,0);
   var t=at.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});var r=/^12:00\\s?(AM|am)$/.test(t)?"midnight":t+" your time";
   document.getElementById("mix-reset").textContent="New puzzles at "+r;
-  document.getElementById("side-a-note").textContent="Made by us \\u00b7 new puzzles at "+r;
+  document.getElementById("side-a-note").textContent="Made by us \\u00b7 __N_ORIG__ games \\u00b7 new puzzles at "+r;
 }catch(e){}})()</script>'''
 
 
@@ -73,7 +73,7 @@ def drawer(cat, page_path, ver):
            link('/leaderboards/', 'Leaderboards', page_path == '/leaderboards/'),
            '    </div>',
            '    <div class="menu-sec" data-sec="originals">',
-           '      <div class="menu-title">DailyJamm originals</div>']
+           f'      <div class="menu-title"><span>DailyJamm originals</span><span class="menu-count">{len(cat["originals"])}</span></div>']
     for g in cat['originals']:
         out.append(link(g['href'], e(g['name']), page_path == g['href'], f' data-game="{g["id"]}"'))
     out += ['    </div>',
@@ -87,7 +87,7 @@ def drawer(cat, page_path, ver):
             '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
             '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(!s)return;s.style.minHeight=(n?74+42*n:118)+"px";if(n){var o=document.querySelector(\'#drawer [data-sec="originals"]\');if(o)o.parentNode.insertBefore(s,o)}})()</script>',
             '    <div class="menu-sec" data-sec="linked">',
-            '      <div class="menu-title">Daily games we love</div>']
+            f'      <div class="menu-title"><span>Daily games we love</span><span class="menu-count">{len(cat["linked"])}</span></div>']
     for g in cat['linked']:
         out.append(f'    <a class="menu-link" href="{e(g["url"])}" target="_blank" rel="noopener noreferrer"'
                    f' data-linked="{g["id"]}">{e(g["name"])}<span class="menu-ext" aria-hidden="true">&#8599;</span>'
@@ -277,7 +277,13 @@ def main():
             out = fill(out, '<ul class="list" id="side-b-list">', '</ul>', side_b(cat))
             out = re.sub(r'\n    <script>\(function\(\)\{try\{\n  var day=.*?\}\)\(\)</script>', '', out, flags=re.S)
             out = out.replace('    </section>\n\n    <p class="home-about">',
-                              '    </section>\n    ' + HERO_INIT + '\n\n    <p class="home-about">', 1)
+                              '    </section>\n    ' + HERO_INIT.replace('__N_ORIG__', str(len(cat['originals']))) + '\n\n    <p class="home-about">', 1)
+            # Disc notes carry how many games each holds, from the catalog
+            # (home.js keeps them current; this is the first paint).
+            out = re.sub(r'(<p class="side-note" id="side-a-note">Made by us &middot; )(?:\d+ games &middot; )?',
+                         lambda m: m.group(1) + f"{len(cat['originals'])} games &middot; ", out, count=1)
+            out = re.sub(r'<span id="side-b-total">\d+ games</span>',
+                         f'<span id="side-b-total">{len(cat["linked"])} games</span>', out, count=1)
         if out != src:
             stale.append(str(path.relative_to(ROOT)))
             if not check:
