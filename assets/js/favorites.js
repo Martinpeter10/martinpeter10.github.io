@@ -47,7 +47,6 @@ window.DJFav = (function () {
   var DEFAULT_ICON = 'star';
   var HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   var GRIP = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
-  var CLOSE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   // Only ever return ICONS' own properties - a crafted localStorage value
   // like 'constructor' must not reach innerHTML via the prototype chain.
@@ -295,10 +294,11 @@ window.DJFav = (function () {
       li.className = 'fav-row';
       li.setAttribute('data-id', x.id);
 
-      var grip = makeGrip(x, i, list.length, 'fav-menu-list');
 
       var a = document.createElement('a');
-      a.className = 'fav-link';
+      // A plain menu link like every other: reordering and removing live on
+      // the home page's playlist, which has the room for them.
+      a.className = 'menu-link fav-link';
       linkTo(a, x);
       // One line, the same size as our games' links below it: a small cover,
       // the name, and (from today.js, via data-game / data-linked) the same
@@ -316,14 +316,7 @@ window.DJFav = (function () {
         a.appendChild(sr);
       }
 
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.className = 'fav-remove';
-      rm.innerHTML = CLOSE;   // static
-      rm.setAttribute('aria-label', 'Remove ' + x.title + ' from your playlist');
-      rm.addEventListener('click', function () { removeItem(x.id); });
-
-      li.appendChild(grip); li.appendChild(a); li.appendChild(rm);
+      li.appendChild(a);
       ul.appendChild(li);
     });
     sec.appendChild(ul);
