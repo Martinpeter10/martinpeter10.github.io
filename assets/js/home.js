@@ -258,6 +258,18 @@
     meta.appendChild(from);
     if (key) putStatus(meta, key, ' · ');
     txt.appendChild(meta);
+    // Desktop: one description line under the title, as on Disc 1. Another
+    // site's game keeps its site at the front, so it still reads as elsewhere;
+    // a custom link has no description, so its line says where it goes.
+    var desc = el('span', 'row-desc');
+    if (hit && hit.ours) desc.textContent = g.desc || '';
+    else {
+      var site = el('span', 'desc-site', (g ? g.site : 'Your link · ' + x.tag) + ' ');
+      svg(site, OUT);
+      desc.appendChild(site);
+      if (g && g.desc) desc.appendChild(document.createTextNode(' · ' + g.desc));
+    }
+    txt.appendChild(desc);
     cell.appendChild(txt);
     a.appendChild(cell);
     a.appendChild(el('span', 'row-genre-col', g ? g.genre : 'Your link'));
