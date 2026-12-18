@@ -1,3 +1,7 @@
+-- GENERATED FROM 0018_year_review.sql - DO NOT EDIT BY HAND.
+-- Target schema: public
+-- Regenerate with ./generate.sh after changing the template.
+
 -- ═══════════════════════════════════════════════════════════════════════════
 -- DailyJamm v4.0.0 - "Your <year> in DailyJamm" (a Wrapped) on the leaderboards page.
 -- Template; public must be substituted. Regenerate with ./generate.sh
