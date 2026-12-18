@@ -144,6 +144,26 @@ try {
     }
   }
   {
+    // Playlist size: the test account's own count; the average appears only
+    // once at least 5 OTHER players have a playlist (kept anonymous).
+    const before = await sql(`select favorites from ${SCHEMA}.user_prefs where user_id='${U}'`);
+    await sql(`insert into ${SCHEMA}.user_prefs (user_id, favorites) values ('${U}', '[{"type":"site","id":"themedle"},{"type":"site","id":"wordle"},{"type":"site","id":"holdle"}]')
+               on conflict (user_id) do update set favorites = excluded.favorites`);
+    const others = (await sql(`select count(*)::int as n from ${SCHEMA}.user_prefs where user_id <> '${U}' and jsonb_typeof(favorites)='array' and jsonb_array_length(favorites) > 0`))[0].n;
+    try {
+      const { ctx, p } = await open(1440, true);
+      const t = await p.evaluate(() => { const x = [...document.querySelectorAll('#lb-year .yr-tile')].find((e) => /On your playlist/.test(e.textContent));
+        return x && { v: x.querySelector('.yr-tile-v').textContent, n: x.querySelector('.yr-tile-n')?.textContent || '' }; });
+      check('playlist tile: how many games are on yours', t && t.v === '3 games', JSON.stringify(t));
+      check(others >= 5 ? '...compared with the average player' : `...no average yet (${others} other players have one; it needs 5)`,
+        t && (others >= 5 ? /average player: [0-9.]+/.test(t.n) : t.n === ''), JSON.stringify(t));
+      await ctx.close();
+    } finally {
+      if (before.length) await sql(`update ${SCHEMA}.user_prefs set favorites = '${JSON.stringify(before[0].favorites).replace(/'/g, "''")}' where user_id='${U}'`);
+      else await sql(`delete from ${SCHEMA}.user_prefs where user_id='${U}'`);
+    }
+  }
+  {
     const { ctx, p } = await open(1440, false);
     check('signed out: no review (the sign-in bar is the page)', await p.evaluate(() => document.getElementById('lb-year').hidden));
     await ctx.close();
