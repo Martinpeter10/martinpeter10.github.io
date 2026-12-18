@@ -244,7 +244,8 @@
     }
     a.appendChild(el('span', 'row-num', pad(i + 1)));
     var cell = el('span', 'game-cell');
-    cell.appendChild(g ? cover(g, 60) : DJFav.art(x, 60));
+    // Compact: 48px covers (Disc 1 uses 60/72) - a playlist is scanned, not browsed.
+    cell.appendChild(g ? cover(g, 48) : DJFav.art(x, 48));
     var txt = el('span', 'row-text');
     var title = el('span', 'row-title', g ? g.name : x.title);
     if (!(hit && hit.ours)) title.appendChild(el('span', 'sr-only', g ? ' (opens ' + g.site + ' in a new tab)' : ' (opens in a new tab)'));
@@ -300,34 +301,72 @@
 
   // ── up next ────────────────────────────────────────────────────────────
 
-  function renderUpNext(nextIdx, playedOrig) {
+  // The floating bar walks the player's PLAYLIST when they have one (in their
+  // order: the first track not finished, an in-progress one counts), and our
+  // ten games when they do not. Custom links have no status, so they are
+  // skipped; a playlist of only custom links falls back to our games too.
+  function upNextQueue() {
+    var favs = window.DJFav && DJFav.list ? DJFav.list() : [];
+    var q = [];
+    favs.forEach(function (x) {
+      var hit = !x.custom && BYID[x.id];
+      if (!hit) return;
+      var g = hit.g;
+      q.push({ id: g.id, name: g.name, ours: hit.ours, href: hit.ours ? g.href : g.url,
+               st: hit.ours ? status(g.id) : (linkedPlayed(g.id) ? 'complete' : 'none') });
+    });
+    if (q.length) return { playlist: true, items: q };
+    return { playlist: false, items: ORIG.map(function (g) {
+      return { id: g.id, name: g.name, ours: true, href: g.href, st: status(g.id) };
+    }) };
+  }
+
+  function renderUpNext() {
     var bar = document.getElementById('up-next');
     var label = bar.querySelector('.label');
     var title = bar.querySelector('.title');
     var img = bar.querySelector('.up-next-art img');
-    if (nextIdx === -1) {
-      label.textContent = 'Today’s mix complete';
-      title.textContent = 'All ' + ORIG.length + ' originals played. See you tomorrow!';
+    var Q = upNextQueue(), items = Q.items;
+    var done = items.filter(function (x) { return x.st === 'complete'; }).length;
+    var idx = items.findIndex(function (x) { return x.st !== 'complete'; });
+    var unit = Q.playlist ? 'Track ' : 'Game ';
+    bar.removeAttribute('target');
+    bar.removeAttribute('rel');
+    bar.removeAttribute('data-linked');
+    if (idx === -1) {
+      label.textContent = Q.playlist ? 'Playlist complete' : 'Today’s mix complete';
+      title.textContent = Q.playlist
+        ? 'All ' + items.length + ' played. See you tomorrow!'
+        : 'All ' + ORIG.length + ' originals played. See you tomorrow!';
       img.src = '/assets/img/covers/todays-mix.svg';
-      bar.setAttribute('href', '#side-b');
+      bar.setAttribute('href', Q.playlist ? '#side-a' : '#side-b');
       bar.classList.add('is-done');
     } else {
-      var g = ORIG[nextIdx];
-      var going = status(g.id) === 'in_progress';
-      label.textContent = (going ? 'Keep going' : 'Up next') + ' · Game ' + pad(nextIdx + 1);
+      var g = items[idx];
+      label.textContent = (g.st === 'in_progress' ? 'Keep going' : 'Up next') + ' · ' + unit + pad(idx + 1);
       title.textContent = g.name;
       img.src = '/assets/img/covers/' + g.id + '.svg';
       bar.setAttribute('href', g.href);
+      if (!g.ours) {
+        // Another site's game: a new tab, and following it marks it played.
+        bar.setAttribute('target', '_blank');
+        bar.setAttribute('rel', 'noopener noreferrer');
+        bar.setAttribute('data-linked', g.id);
+      }
       bar.classList.remove('is-done');
     }
-    bar.querySelector('.count').textContent = playedOrig + ' / ' + ORIG.length;
-    bar.querySelector('.progress > span').style.width = (playedOrig / ORIG.length * 100) + '%';
+    var what = Q.playlist ? 'in your playlist' : 'originals';
+    bar.querySelector('.count').textContent = done + ' / ' + items.length;
+    document.getElementById('up-next-total').textContent = items.length + ' ' + what;
+    bar.querySelector('.progress > span').style.width = (done / items.length * 100) + '%';
     var pb = bar.querySelector('.progress');
-    pb.setAttribute('aria-valuenow', String(playedOrig));
-    pb.setAttribute('aria-valuemax', String(ORIG.length));
+    pb.setAttribute('aria-label', Q.playlist ? 'Playlist played today' : 'Originals played today');
+    pb.setAttribute('aria-valuenow', String(done));
+    pb.setAttribute('aria-valuemax', String(items.length));
     bar.setAttribute('aria-label', label.textContent + ': ' + title.textContent + '. ' +
-                     playedOrig + ' of ' + ORIG.length + ' originals played today');
+                     done + ' of ' + items.length + ' ' + what + ' played today');
   }
+
 
   // Each disc shows its own progress - "3 of 10 played" over a thin bar in
   // the disc's colour - in place of one split count in the hero.
@@ -375,7 +414,7 @@
     discProgress('b', playedLinked, LINKED.length);
 
     renderFavDisc();
-    renderUpNext(nextIdx, playedOrig);
+    renderUpNext();
   }
 
 
