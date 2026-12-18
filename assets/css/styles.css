@@ -131,10 +131,12 @@ body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg)
 .menu-link[aria-current="page"]{background:var(--dj-panel-3);color:var(--dj-ink)}
 .menu-ext{font-size:.75em;color:var(--dj-dim);margin-left:-2px}
 /* Today's status on our games, painted by today.js. */
-/* The same note on our games, the playlist and the games we love. */
-.menu-link[data-status]::after,.fav-link[data-status]::after{content:'';margin-left:auto;flex:none;padding-left:6px}
-.menu-link[data-status="complete"]::after,.fav-link[data-status="complete"]::after{content:'Played';font-size:.7rem;font-weight:700;color:var(--dj-brand)}
-.menu-link[data-status="in_progress"]::after,.fav-link[data-status="in_progress"]::after{content:'In progress';font-size:.7rem;font-weight:700;color:var(--dj-warn)}
+/* The same mark on our games, the playlist and the games we love - icons
+   only, the same check and half circle the home page uses. The word after
+   the slash is the alternative text screen readers announce. */
+.menu-link[data-status]::after,.fav-link[data-status]::after{content:'';margin-left:auto;flex:none;width:14px;height:14px;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.menu-link[data-status="complete"]::after,.fav-link[data-status="complete"]::after{content:'' / 'Played';background:var(--dj-brand);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7'/%3E%3C/svg%3E")}
+.menu-link[data-status="in_progress"]::after,.fav-link[data-status="in_progress"]::after{content:'' / 'In progress';background:var(--dj-warn);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='2.6'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18z' fill='black'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='2.6'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18z' fill='black'/%3E%3C/svg%3E")}
 .menu-link[data-status="complete"],.fav-link[data-status="complete"]{color:var(--dj-brand)}
 html.overflow-hidden,html.overflow-hidden body{overflow:hidden}
 
