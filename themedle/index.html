@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218b">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218c">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -56,7 +56,7 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218b"></script>
+  <script src="/assets/js/tw-config.js?v=20261218c"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,14 +70,14 @@
     "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
   }
   </script>
-  <script src="/assets/js/menu.js?v=20261218b" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218b" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218b" defer></script>
-  <script src="/assets/js/account.js?v=20261218b" defer></script>
-  <script src="/assets/js/globalstats.js?v=20261218b" defer></script>
-  <script src="/assets/js/store.js?v=20261218b" defer></script>
-  <script src="/assets/js/today.js?v=20261218b" defer></script>
-  <script src="/assets/js/notify.js?v=20261218b" defer></script>
+  <script src="/assets/js/menu.js?v=20261218c" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261218c" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261218c" defer></script>
+  <script src="/assets/js/account.js?v=20261218c" defer></script>
+  <script src="/assets/js/globalstats.js?v=20261218c" defer></script>
+  <script src="/assets/js/store.js?v=20261218c" defer></script>
+  <script src="/assets/js/today.js?v=20261218c" defer></script>
+  <script src="/assets/js/notify.js?v=20261218c" defer></script>
 </head>
 <body class="bg-gray-900 min-h-screen text-white">
   <!-- =============================== -->
@@ -168,44 +168,46 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218b"></script>
-  <script src="/assets/js/favorites.js?v=20261218b"></script>
+  <script src="/assets/js/catalog.js?v=20261218c"></script>
+  <script src="/assets/js/favorites.js?v=20261218c"></script>
 
   <!-- =============================== -->
   <!-- Main Content                   -->
   <!-- =============================== -->
-  <main class="container mx-auto px-4 py-8 max-w-4xl pt-24">
+  <main class="container mx-auto px-4 pb-3 max-w-4xl pt-[72px] lg:pt-[84px]">
+    <!-- Compact on purpose: the whole game fits one screen (375x667 phone up),
+         so no one scrolls to reach the guess box. Section headings are sr-only. -->
     <!-- Header -->
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-bold mb-2">Themedle</h1>
+    <div class="text-center mb-3">
+      <h1 class="text-2xl sm:text-3xl font-bold mb-0">Themedle</h1>
       <div id="td-meta" class="text-xs text-gray-500 mt-0.5"></div>
     </div>
 
     <!-- Guess Display - 6 Constant Rectangles -->
-    <section class="mb-6">
-      <h3 class="text-lg font-semibold mb-4 text-center">Your Guesses</h3>
-      <div class="grid grid-cols-1 gap-3 max-w-2xl mx-auto">
-        <div id="guessSlot-1" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+    <section class="mb-3">
+      <h3 class="sr-only">Your Guesses</h3>
+      <div class="grid grid-cols-1 gap-1.5 max-w-2xl mx-auto">
+        <div id="guessSlot-1" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 1</span>
           <span class="text-xs text-gray-500">1s</span>
         </div>
-        <div id="guessSlot-2" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+        <div id="guessSlot-2" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 2</span>
           <span class="text-xs text-gray-500">2s</span>
         </div>
-        <div id="guessSlot-3" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+        <div id="guessSlot-3" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 3</span>
           <span class="text-xs text-gray-500">3s</span>
         </div>
-        <div id="guessSlot-4" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+        <div id="guessSlot-4" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 4</span>
           <span class="text-xs text-gray-500">5s</span>
         </div>
-        <div id="guessSlot-5" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+        <div id="guessSlot-5" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 5</span>
           <span class="text-xs text-gray-500">10s</span>
         </div>
-        <div id="guessSlot-6" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg p-2 min-h-[40px] flex items-center justify-between opacity-50">
+        <div id="guessSlot-6" class="bg-gray-700/50 border-2 border-gray-600 rounded-lg px-2.5 py-1 min-h-[34px] flex items-center justify-between opacity-50">
           <span class="text-sm text-gray-400">Guess 6</span>
           <span class="text-xs text-gray-500">15s</span>
         </div>
@@ -213,10 +215,10 @@
     </section>
 
     <!-- Audio Player Section -->
-    <section class="mb-6">
-      <div class="flex flex-col items-center space-y-4">
+    <section class="mb-3">
+      <div class="flex flex-col items-center space-y-2">
         <div class="flex items-center space-x-4">
-          <button id="playBtn" class="bg-green-500 hover:bg-green-600 text-black px-6 py-3 rounded-full font-semibold transition-colors flex items-center gap-2">
+          <button id="playBtn" class="bg-green-500 hover:bg-green-600 text-black px-6 py-2.5 rounded-full font-semibold transition-colors flex items-center gap-2">
             <svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><polygon points="0,0 10,6 0,12"/></svg> Play
           </button>
           <div class="flex items-center space-x-2">
@@ -236,7 +238,7 @@
           </div>
         </div>
         <div class="text-center">
-          <p class="text-sm text-gray-300 mb-2">Clip Length: <span id="clipLength">1 second</span></p>
+          <p class="text-sm text-gray-300 mb-1">Clip Length: <span id="clipLength">1 second</span></p>
           <div class="w-80 relative">
             <div class="bg-gray-700 rounded-full h-3 relative overflow-hidden">
               <div id="maxClipIndicator" class="bg-gray-600 h-3 rounded-full transition-all duration-500" style="width: 6.67%"></div>
@@ -254,8 +256,8 @@
     </section>
 
     <!-- Answer Display (hidden at start, shown after game over) -->
-    <section id="answerDisplay" class="mb-6 hidden">
-      <div class="bg-gray-800/60 border border-gray-700 rounded-xl p-4 text-center flex flex-col items-center gap-2 max-w-md mx-auto">
+    <section id="answerDisplay" class="mb-3 hidden">
+      <div class="bg-gray-800/60 border border-gray-700 rounded-xl px-4 py-3 text-center flex flex-col items-center gap-1.5 max-w-md mx-auto">
         <h2 id="td-result-heading" class="text-base font-black"></h2>
         <p id="td-result-sub" class="text-xs text-gray-400"></p>
         <p id="displayedAnswer" class="text-sm font-bold text-yellow-300"></p>
@@ -274,20 +276,20 @@
     </section>
 
     <!-- Guess Input Section -->
-    <section id="guessInputSection" class="mb-6">
-      <h3 class="text-lg font-semibold mb-4 text-center">Make Your Guess</h3>
-      <div class="flex flex-col items-center space-y-4">
+    <section id="guessInputSection" class="mb-2">
+      <h3 class="sr-only">Make Your Guess</h3>
+      <div class="flex flex-col items-center space-y-2.5">
         <div class="w-full max-w-md relative">
           <input type="text" id="guessInput" placeholder="Search for the title..."
-                 class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500"
+                 class="w-full px-4 py-2.5 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500"
                  autocomplete="off">
           <div id="suggestions" class="absolute top-full left-0 right-0 bg-gray-800 border border-gray-600 rounded-lg mt-1 max-h-48 overflow-y-auto z-10 hidden"></div>
         </div>
         <div class="flex space-x-4">
-          <button id="submitGuess" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+          <button id="submitGuess" class="bg-green-600 hover:bg-green-700 text-white px-8 py-2.5 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             Submit Guess
           </button>
-          <button id="skipGuess" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg text-sm transition-colors">
+          <button id="skipGuess" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2.5 rounded-lg text-sm transition-colors">
             Skip (+1s)
           </button>
         </div>
@@ -414,15 +416,13 @@
   </div>
 
   <!-- Footer -->
-  <footer class="text-center py-6 text-xs text-gray-500 border-t border-gray-800 mt-8">
-    <p class="mb-1">© 2024 Themedle. This is a fan-made game for entertainment purposes only.</p>
-    <p>All theme songs and related content are the property of their respective owners and creators.</p>
-    <p>No copyright infringement intended. This game is not affiliated with or endorsed by any of the original content creators.</p>
+  <footer class="text-center px-4 py-3 text-[11px] leading-snug text-gray-500 border-t border-gray-800">
+    <p class="max-w-2xl mx-auto">© 2024 Themedle, a fan-made game for entertainment only. All theme songs belong to their respective owners and creators; no copyright infringement intended, and this game is not affiliated with or endorsed by any of them.</p>
   </footer>
 
   <!-- Main JS -->
-  <script src="/assets/js/utils.js?v=20261218b" defer></script>
-  <script src="/assets/js/main.js?v=20261218b" defer></script>
+  <script src="/assets/js/utils.js?v=20261218c" defer></script>
+  <script src="/assets/js/main.js?v=20261218c" defer></script>
 
   <!-- Minimal JS to match homepage behavior for the hamburger -->
   <script>
