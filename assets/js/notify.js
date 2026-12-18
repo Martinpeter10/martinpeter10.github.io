@@ -14,7 +14,16 @@ window.DJNotify = (function () {
   var RELEASE = {
     version: '4.0.0',
     title: 'A whole new look: your DailyJamm for today',
-    summary: 'A redesign of every page and game, a home page that shows what you have played today, your own playlist of games at the top of the page, in your order, and - signed in - your playlist on every device, counting toward your 2027 year in review.'
+    summary: 'A redesign of every page and game, a home page that shows what you have played today, your own playlist of games at the top of the page, in your order, and - signed in - your playlist on every device, counting toward your 2027 year in review.',
+    // What the bell panel leads with. Optional on future releases: without
+    // them the panel falls back to title + summary.
+    headline: 'New year, new us',
+    tagline: "We've rebuilt DailyJamm around you.",
+    points: [
+      ['heart', 'Your playlist leads the day', 'Heart any game, ours or anyone\'s, and play it in your order.'],
+      ['brand', 'A fresh look for everything', 'Every page, every game, new covers and a cassette for each day.'],
+      ['new',   'Your year in review', 'Every game you finish counts toward December 2027.']
+    ]
   };
 
   var SEEN_KEY = 'dj_seen_release';
@@ -72,17 +81,37 @@ window.DJNotify = (function () {
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-label', 'New release');
 
-    var eyebrow = document.createElement('p');
-    eyebrow.className = 'dj-bell-eyebrow';
-    eyebrow.textContent = 'New in v' + RELEASE.version;
-
-    var h = document.createElement('p');
-    h.className = 'dj-bell-title';
-    h.textContent = RELEASE.title;
-
-    var p = document.createElement('p');
-    p.className = 'dj-bell-sum';
-    p.textContent = RELEASE.summary;
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+    // A cover band, like a record sleeve: the release's headline on a flat
+    // pink field with today's cassette. Falls back to title + summary for a
+    // release that sets no headline.
+    var band = el('div', 'dj-bell-band');
+    var art = el('img', 'dj-bell-art');
+    art.src = '/assets/img/covers/todays-mix.svg';
+    art.alt = '';
+    art.width = 52; art.height = 52;
+    band.appendChild(art);
+    var bt = el('div', 'dj-bell-band-text');
+    bt.appendChild(el('p', 'dj-bell-eyebrow', 'New in v' + RELEASE.version));
+    bt.appendChild(el('p', 'dj-bell-title', RELEASE.headline || RELEASE.title));
+    band.appendChild(bt);
+    var body = el('div', 'dj-bell-body');
+    body.appendChild(el('p', 'dj-bell-sum', RELEASE.tagline || RELEASE.summary));
+    if (RELEASE.points && RELEASE.points.length) {
+      var ul = el('ul', 'dj-bell-points');
+      RELEASE.points.forEach(function (pt) {
+        var li = el('li', 'dj-bell-pt is-' + pt[0]);
+        li.appendChild(el('strong', null, pt[1]));
+        li.appendChild(el('span', null, pt[2]));
+        ul.appendChild(li);
+      });
+      body.appendChild(ul);
+    }
 
     var go = document.createElement('a');
     go.className = 'dj-bell-go';
@@ -104,10 +133,9 @@ window.DJNotify = (function () {
     row.appendChild(go);
     row.appendChild(dismiss);
 
-    wrap.appendChild(eyebrow);
-    wrap.appendChild(h);
-    wrap.appendChild(p);
-    wrap.appendChild(row);
+    wrap.appendChild(band);
+    body.appendChild(row);
+    wrap.appendChild(body);
     document.body.appendChild(wrap);
     panelBuilt = true;
   }
@@ -129,7 +157,7 @@ window.DJNotify = (function () {
     if (opening) {
       // Anchor under the bell, clamped so it never runs off a narrow screen.
       var r = btn.getBoundingClientRect();
-      var width = Math.min(268, window.innerWidth - 20);
+      var width = Math.min(312, window.innerWidth - 20);
       var left = Math.min(r.right - width, window.innerWidth - width - 10);
       panel.style.width = width + 'px';
       panel.style.left = Math.max(10, left) + 'px';

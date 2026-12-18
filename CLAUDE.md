@@ -1071,7 +1071,7 @@ sets `--dj-bi-caret`.
 Loaded on every page with a `site-header`, after `account.js` (so it can insert itself to the
 left of the account button). No backend - it is a localStorage version comparison.
 
-**Single source of truth** is the `RELEASE` object at the top of the file. Bump it in the same
+**Single source of truth** is the `RELEASE` object at the top of the file. Besides `version` / `title` / `summary`, a release may set **`headline`, `tagline` and `points`** (three `[colour, title, line]` rows - `heart`, `brand` or `new` dots): the panel then leads with a **cover band** (flat pink, today's cassette, the headline in Syne, a hard-stop stripe at its foot) and lists the points. Without them it falls back to title + summary. v4.0.0's is "New year, new us". Bump it in the same
 commit as the release notes; see step 11 of the new-game checklist.
 
 **The bell is always in the header; only the glow is conditional.** `isUnread()` compares
@@ -1556,6 +1556,7 @@ All pages include `<meta name="referrer" content="strict-origin-when-cross-origi
 ---
 
 ## Common Pitfalls
+- **Info pages (about, privacy, terms, releases) scope their `<style>` under `.page-wrap`.** They load Tailwind, whose preflight is injected AFTER the page's own block, so a bare `h1 {...}` or `p {...}` lost at equal specificity - every heading rendered at 16px with no paragraph spacing, in production too, until v4.0.0. Any rule added there must start `.page-wrap`.
 - **An author `display` rule beats `hidden`** - and game pages hide the evidence. `[hidden]` is
   styled by the browser's own stylesheet, and **author CSS outranks user-agent CSS**, so
   `.thing{display:block}` on an element carrying `hidden` renders it anyway. This shipped: the

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>About | DailyJamm</title>
-  <meta name="description" content="Learn about DailyJamm - a daily games hub featuring original games like Themedle, Chain Link, and BlackJackdle." />
+  <meta name="description" content="DailyJamm is built around you: your own playlist of daily games, our originals like Themedle and Chain Link, and a year in review each December." />
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://dailyjamm.com/about/" />
   <link rel="icon" href="/assets/img/favicon.ico?v=3" sizes="48x48">
@@ -12,14 +12,14 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217q">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261217s">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dailyjamm.com/about/" />
   <meta property="og:title" content="About | DailyJamm" />
-  <meta property="og:description" content="Learn about DailyJamm - a daily games hub featuring original games and a curated list of the best daily games on the web." />
+  <meta property="og:description" content="DailyJamm is built around you: your own playlist of daily games from anywhere on the web, our originals, and a year in review each December." />
   <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
 
   <meta name="theme-color" content="#0a0a0b" />
@@ -54,29 +54,32 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261217q"></script>
+  <script src="/assets/js/tw-config.js?v=20261217s"></script>
 
   <style>
+    /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
+       injected AFTER this block and, at equal specificity, flattened every
+       heading and paragraph (h1 at 16px, no paragraph spacing). */
     body { background: var(--dj-surface); color: var(--dj-ink); font-family: var(--dj-font-body); }
     .page-wrap { max-width: 680px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
-    h1 { font-size: 2rem; font-weight: 900; margin-bottom: .5rem; }
-    h2 { font-size: 1.1rem; font-weight: 700; color: #2ecc71; margin: 0 0 .5rem; border-top: 1px dashed rgba(255,255,255,.08); padding-top: 1.75rem; margin-top: 2.5rem; }
-    p  { color: #b3b3ba; line-height: 1.7; margin-bottom: 1rem; }
-    a  { color: #2ecc71; text-decoration: underline; }
-    a:hover { color: #34d399; }
-    .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6e6e76; text-decoration: none; }
-    .back:hover { color: #fff; }
-    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6e6e76; text-align: center; font-size: .8rem; }
-    footer a { color: #6e6e76; }
-    footer a:hover { color: #fff; }
+    .page-wrap h1 { font-size: 2rem; font-weight: 900; margin-bottom: .5rem; }
+    .page-wrap h2 { font-size: 1.1rem; font-weight: 700; color: #2ecc71; margin: 0 0 .5rem; border-top: 1px dashed rgba(255,255,255,.08); padding-top: 1.75rem; margin-top: 2.5rem; }
+    .page-wrap p { color: #b3b3ba; line-height: 1.7; margin-bottom: 1rem; }
+    .page-wrap a { color: #2ecc71; text-decoration: underline; }
+    .page-wrap a:hover { color: #34d399; }
+    .page-wrap .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6e6e76; text-decoration: none; }
+    .page-wrap .back:hover { color: #fff; }
+    .page-wrap footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6e6e76; text-align: center; font-size: .8rem; }
+    .page-wrap footer a { color: #6e6e76; }
+    .page-wrap footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261217q" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261217q" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261217q" defer></script>
-  <script src="/assets/js/account.js?v=20261217q" defer></script>
-  <script src="/assets/js/store.js?v=20261217q" defer></script>
-  <script src="/assets/js/today.js?v=20261217q" defer></script>
-  <script src="/assets/js/notify.js?v=20261217q" defer></script>
+  <script src="/assets/js/menu.js?v=20261217s" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261217s" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261217s" defer></script>
+  <script src="/assets/js/account.js?v=20261217s" defer></script>
+  <script src="/assets/js/store.js?v=20261217s" defer></script>
+  <script src="/assets/js/today.js?v=20261217s" defer></script>
+  <script src="/assets/js/notify.js?v=20261217s" defer></script>
 </head>
 <body>
 
@@ -149,15 +152,21 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261217q"></script>
-  <script src="/assets/js/favorites.js?v=20261217q"></script>
+  <script src="/assets/js/catalog.js?v=20261217s"></script>
+  <script src="/assets/js/favorites.js?v=20261217s"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
     <h1>About DailyJamm</h1>
-    <p>DailyJamm is a daily games hub built for people who love quick, fun daily challenges. We build our own original games and curate a collection of the best daily games on the web - all in one place.</p>
+    <p>DailyJamm is your daily mix of games: the ones you love, from anywhere on the web, in the order you play them, alongside our own originals. It is built around you first. Every update starts with a simple question - does this make your day of games better?</p>
+
+    <h2>Built around you</h2>
+    <p><strong style="color:#fff">Your playlist comes first.</strong> Tap the heart on any game - one of ours or one from another site - and it joins your playlist, which sits at the top of the home page and the menu, in your order. Drag to rearrange it, add a link to any daily game on the web, and the bar at the bottom of the page walks you through it, one track at a time. From here on, your playlist is the heart of DailyJamm.</p>
+    <p><strong style="color:#fff">Your year in review.</strong> Every game you finish counts toward "Your year in DailyJamm", a look back at your year of daily games that arrives each December, starting in 2027: what you played most, your longest streaks, your best results and how your chips did at the tables. It counts the games you play on other sites too, because your day of games is not just ours.</p>
+    <p><strong style="color:#fff">Your progress, everywhere.</strong> Every game is free to play with no account. Sign in if you like, and your playlist, streaks and stats follow you to every device.</p>
 
     <h2>DailyJamm originals</h2>
+    <p>We will keep building our own games too. Here is what we have made so far:</p>
     <p><strong style="color:#fff">Themedle</strong> - A daily TV show theme song guessing game. Listen to a short clip and guess the show in up to 6 attempts. Each wrong guess reveals a longer clip.</p>
     <p><strong style="color:#fff">Chain Link</strong> - A daily compound word chain puzzle. Find the 5 missing words that link the chain. Use up to two hints per word (first letter, then a phrase clue) - or go hint-free for a perfect 20!</p>
     <p><strong style="color:#fff">BlackJackdle</strong> - Daily blackjack with 3 hands per day. Start with 1,000 chips and a daily bonus, then beat the dealer to build your stack.</p>
@@ -169,8 +178,11 @@
     <p><strong style="color:#fff">Net Zero</strong> - A daily card game played with a stripped-down deck: black cards add, red cards subtract, and the hand closest to zero wins. Draw, or swap with the face-up card on the table, and stand at the right moment against 3 AI opponents - but watch the dice between rounds, because doubles throw every hand out.</p>
     <p><strong style="color:#fff">Liar's Dice</strong> - The classic dice bluffing game, once a day against 3 AI opponents. Shake your cup, bid on the whole table's dice, and call Liar at the right moment - one wrong call and you're out for the day.</p>
 
+    <h2>Daily games we love</h2>
+    <p>Some of the best daily games are made by other people, so we keep a hand-picked list of them right beside ours - word games, music, trivia, movies and more. Each one opens on its own site, and we mark it played for you. Add any of them to your playlist, or add one we have not found yet.</p>
+
     <h2>Our Mission</h2>
-    <p>We believe the best daily games are simple, satisfying, and over in a few minutes. DailyJamm exists to make finding and playing them effortless - no accounts, no downloads, no friction.</p>
+    <p>We believe the best daily games are simple, satisfying, and over in a few minutes, and that the best place to play them is the one that fits your day. DailyJamm exists to make that effortless: your games, your order, your year - no downloads, no account required, no friction.</p>
 
     <h2>Contact</h2>
     <p>Have a suggestion for a game to add to the curated list, feedback on one of our games, or just want to say hi? Reach us at <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
