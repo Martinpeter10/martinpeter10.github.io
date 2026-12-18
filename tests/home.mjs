@@ -136,25 +136,20 @@ console.log(`\nhome page  ${BASE}\n`);
   check('with tracks, the playlist moves above our games, at exactly 74 + 42n', nav3.above && nav3.h === 74 + 42 * 3, JSON.stringify(nav3));
   check('...each track one 40px line, like our games\' links', await p.evaluate(() => [...document.querySelectorAll('#fav-menu-sec .fav-row')].every((r) => r.offsetHeight === 40)));
 
-  // Drag the third row to the top by its handle.
-  const grip = await p.locator('#fav-menu-sec .fav-row[data-id="bandle"] .fav-grip').boundingBox();
-  const top = await p.locator('#fav-menu-sec .fav-row[data-id="themedle"]').boundingBox();
-  await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
-  await p.mouse.down();
-  for (let i = 1; i <= 12; i++) await p.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2 - (grip.y - top.y + 10) * i / 12);
-  await p.mouse.up();
-  await p.waitForTimeout(200);
-  check('dragging the handle reorders and saves', JSON.stringify(await favIds(p)) === '["bandle","themedle","wordle"]', JSON.stringify(await favIds(p)));
-
-  // Keyboard: arrow down on a handle.
-  await p.focus('#fav-menu-sec .fav-row[data-id="bandle"] .fav-grip');
-  await p.keyboard.press('ArrowDown');
-  check('arrow keys on the handle reorder', JSON.stringify(await favIds(p)) === '["themedle","bandle","wordle"]', JSON.stringify(await favIds(p)));
-  await p.waitForTimeout(80);
-  check('...and focus stays on the moved handle', await p.evaluate(() => document.activeElement.closest('.fav-row')?.dataset.id) === 'bandle');
-
-  await p.click('#fav-menu-sec .fav-row[data-id="wordle"] .fav-remove');
-  check('the x removes one', JSON.stringify(await favIds(p)) === '["themedle","bandle"]', JSON.stringify(await favIds(p)));
+  check('sidebar tracks are plain links: no drag handles, no x', await p.evaluate(() =>
+    !document.querySelector('#fav-menu-sec .fav-grip, #fav-menu-sec .fav-remove') &&
+    [...document.querySelectorAll('#fav-menu-sec .fav-row')].every((r) => r.children.length === 1 && r.firstElementChild.matches('a.menu-link'))));
+  check('every sidebar section says how many games it holds', await p.evaluate(() => [
+    document.querySelector('#drawer [data-sec="originals"] .menu-count')?.textContent,
+    document.querySelector('#fav-menu-sec .fav-count')?.textContent,
+    document.querySelector('#drawer [data-sec="linked"] .menu-count')?.textContent].join() === '10,3,' + DJ_CATALOG.linked.length));
+  check('...and so does each disc', await p.evaluate(() => /· 10 games ·/.test(document.getElementById('side-a-note').textContent) &&
+    document.getElementById('side-b-total').textContent === DJ_CATALOG.linked.length + ' games'));
+  // Removing is the home playlist's red x now; the sidebar follows.
+  await p.click('#side-fav-list [data-id="wordle"] .fav-disc-remove');
+  await p.waitForTimeout(150);
+  check('the playlist x removes one, and the sidebar follows', JSON.stringify(await favIds(p)) === '["themedle","bandle"]' &&
+    await p.evaluate(() => [...document.querySelectorAll('#fav-menu-sec .fav-row')].map((r) => r.dataset.id).join()) === 'themedle,bandle', JSON.stringify(await favIds(p)));
   check('...and its heart un-presses', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'false');
 
   // Add your own: a javascript: link is refused, a real one is added.

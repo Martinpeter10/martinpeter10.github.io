@@ -120,7 +120,7 @@ body{font-family:var(--dj-font-body);color:var(--dj-ink);background:var(--dj-bg)
 .menu-sec:not(.menu-main)::before{content:'';position:absolute;top:-10px;left:12px;right:12px;height:1px;background:var(--dj-line)}
 .menu-title{display:flex;justify-content:flex-start;align-items:center;gap:8px;font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--menu-accent,var(--dj-ink));padding:0 12px 6px}
 .menu-title::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;border:2.5px solid var(--menu-accent,var(--dj-muted))}
-.menu-title .fav-count{margin-left:auto;color:var(--dj-muted)}
+.menu-title .fav-count,.menu-title .menu-count{margin-left:auto;color:var(--dj-muted);font-variant-numeric:tabular-nums}
 .fav-sec{--menu-accent:var(--dj-heart)}
 .menu-sec[data-sec="originals"]{--menu-accent:var(--dj-brand)}
 .menu-sec[data-sec="linked"]{--menu-accent:var(--dj-new)}
@@ -2408,13 +2408,11 @@ input[type=range].slider::-moz-range-thumb {
 .fav-empty{margin:0;height:40px;overflow:hidden;padding:2px 12px 0;font-size:.82rem;line-height:1.4;color:var(--dj-muted)}
 .fav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .fav-row{display:flex;align-items:center;gap:2px;height:40px;border-radius:10px;background:transparent;position:relative}
-.fav-row:hover{background:var(--dj-panel-2)}
 .fav-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55);transition:none}
 .fav-grip{flex:none;width:28px;height:40px;display:grid;place-items:center;border:none;background:transparent;color:var(--dj-dim);cursor:grab;touch-action:none;border-radius:8px;padding:0}
 .fav-grip:hover{color:var(--dj-ink)}
 .fav-row.is-dragging .fav-grip{cursor:grabbing;color:var(--dj-brand)}
-.fav-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:40px;padding:0 4px;color:#a3a3ab;font-size:.95rem;font-weight:600;text-decoration:none}
-.fav-row:hover .fav-link{color:var(--dj-ink)}
+.fav-link{flex:1;min-width:0;height:40px;min-height:40px;gap:10px}
 .fav-text{min-width:0;display:flex;flex-direction:column}
 .fav-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-tag{font-size:.74rem;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
