@@ -65,6 +65,40 @@ for (const [guessNo, expected] of CASES) {
   await ctx.close();
 }
 
+// The whole game fits one screen - nobody should scroll to reach the guess
+// box or the result. Checked fresh, mid-game and finished (6 long wrong
+// guesses, the tallest board), on a small phone and a short laptop.
+for (const [w, h] of [[375, 667], [1280, 720]]) {
+  for (const st of ['fresh', 'mid', 'over']) {
+    const ctx = await b.newContext({ viewport: { width: w, height: h } });
+    await ctx.addInitScript((st) => {
+      try {
+        localStorage.setItem('dj_cookie_ok', '1');
+        localStorage.setItem('dj_seen_release', '99.0.0');
+        const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',
+          year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        const inc = [1, 2, 3, 5, 10, 15];
+        const all = inc.map((c) => ({ type: 'wrong', text: 'A Rather Long Show Title Here', clipLength: c }));
+        if (st !== 'fresh') localStorage.setItem('themedleDailyState', JSON.stringify({
+          date: d, completed: st === 'over', won: false, guesses: st === 'over' ? all : all.slice(0, 3),
+          currentGuess: st === 'over' ? 7 : 4, songIndex: 0 }));
+      } catch (e) {}
+    }, st);
+    const p = await ctx.newPage();
+    await p.goto(`${BASE}/themedle/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await p.waitForFunction(() => window.DJStore && DJStore.debug().opened === true, null, { timeout: 15000 });
+    await p.waitForTimeout(1200);
+    const r = await p.evaluate(() => {
+      document.querySelectorAll('.fixed').forEach((e) => { if (/modal/i.test(e.id)) e.classList.add('hidden'); });
+      scrollTo(0, 0);
+      const last = [...document.querySelectorAll('main section')].filter((x) => x.offsetParent).pop();
+      return { bottom: Math.round(last.getBoundingClientRect().bottom), h: innerHeight };
+    });
+    check(`${w}x${h} ${st}: the game fits without scrolling`, r.bottom <= r.h, `ends at ${r.bottom}px of ${r.h}`);
+    await ctx.close();
+  }
+}
+
 await b.close();
 console.log(`\n  ${pass} passed, ${fail} failed\n`);
 process.exit(fail ? 1 : 0);
