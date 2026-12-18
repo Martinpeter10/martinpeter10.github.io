@@ -145,7 +145,7 @@
     a.appendChild(el('span', 'row-num', pad(i + 1)));
 
     var cell = el('span', 'game-cell');
-    cell.appendChild(cover(g, 60));
+    cell.appendChild(cover(g, 48));   // compact, same as the playlist
     var txt = el('span', 'row-text');
     var title = el('span', 'row-title');
     title.appendChild(document.createTextNode(g.name));
@@ -244,7 +244,7 @@
     }
     a.appendChild(el('span', 'row-num', pad(i + 1)));
     var cell = el('span', 'game-cell');
-    // Compact: 48px covers (Disc 1 uses 60/72) - a playlist is scanned, not browsed.
+    // Compact 48px covers, the same as Disc 1.
     cell.appendChild(g ? cover(g, 48) : DJFav.art(x, 48));
     var txt = el('span', 'row-text');
     var title = el('span', 'row-title', g ? g.name : x.title);
