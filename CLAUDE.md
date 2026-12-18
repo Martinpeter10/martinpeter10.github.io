@@ -309,6 +309,7 @@ Every release — whether a new game, feature update, or notable fix — must be
 The two should stay in sync with identical content. Release notes should be player-facing (describe the "what" and "why" users care about, not internal implementation details).
 
 **Releases page conventions:**
+- A release can open with a short note to players (`<p class="release-thanks">`, a pink-edged panel; a `>` quote in README.md) - v4.0.0 opens with the first-full-year thank you.
 - Only the **newest** release is shown expanded (a `<div class="release-block">`). When adding a new release, convert the previously-newest block to the collapsible `<details>` pattern used by all older releases: `<summary><span class="chevron">▶</span><h2>...</h2></summary><div class="release-body">...</div>`
 - Any release that launches a new game gets a green **NEW GAME** badge in its `<h2>`: `<span style="background:#10b981;color:#000;font-size:.7em;font-weight:800;padding:2px 8px;border-radius:6px;vertical-align:middle">NEW GAME</span>` (visible even when collapsed)
 - The v3.0.0 block has a **View Instructions** button (`onclick="DJFav.showIntro()"`) that re-shows the favorites intro modal
