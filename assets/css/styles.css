@@ -3274,7 +3274,11 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-a .row-title,.side-fav .row-title{font-size:1rem}
   .side-a .row-meta{display:none}
   .side-fav .row-meta .st,.side-fav .row-meta .st-sep{display:none}
-  .side-a .row-desc{display:block;font-size:.82rem;line-height:1.45;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-a .row-desc,.side-fav .row-desc{display:block;font-size:.82rem;line-height:1.45;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* The playlist reads like Disc 1 on desktop: title, then the description
+     line (which carries the site for other sites' games). */
+  .side-fav .row-meta{display:none}
+  .desc-site svg{vertical-align:-1px}
   .side-a .row-genre-col,.side-fav .row-genre-col{display:block;width:120px;flex:none;font-size:.875rem;color:var(--dj-muted-2)}
   .side-a .row-status-col,.side-fav .row-status-col{display:flex;width:110px;flex:none;align-items:center;gap:6px;font-size:.875rem;font-weight:700;color:#6e6e76}
   .side-a .row.is-next .row-status-col{color:var(--dj-ink)}

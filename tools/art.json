@@ -7,7 +7,7 @@
    "ink": "#2a0614"
   },
   "words": {
-   "label": "Words",
+   "label": "Word puzzles",
    "bg": "#2f6bff",
    "ink": "#f2f6ff"
   },
@@ -39,7 +39,7 @@
  },
  "genres": {
   "Music": "music",
-  "Words": "words",
+  "Word puzzle": "words",
   "Cards": "cards",
   "Casino": "cards",
   "Dice": "dice",
