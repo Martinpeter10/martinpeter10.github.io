@@ -213,6 +213,7 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 - **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
 - **Two new games we love: Bracket City and Scrandle.** Bracket City is The Atlantic's puzzle of clues nested inside brackets; in Scrandle you pick which dish people rated higher.
 - Taylor Swift Heardle is now Swiftle, at its new home, and Heardle has been removed. If you had Heardle in your playlist, it will drop off.
+- **A new icon.** The headphones "dj" logo, in your browser tab and on your home screen if you add DailyJamm to it.
 - **A new About page** explaining where DailyJamm is headed: built around you first, with your playlist as the main way to play and a year in review each December from 2027 - while we keep making our own games too.
 - Privacy Policy and Terms of Service updated to explain that, signed in, your playlist and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year in review.
 
