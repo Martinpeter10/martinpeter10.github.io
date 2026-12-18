@@ -164,6 +164,21 @@ begin
   ),
   first_play as (
     select src, game, day from win order by day, created_at limit 1
+  ),
+  -- Chip games (game_defs.global_kind = 'chips'): each day's session net and
+  -- the running total for the year, for the chip chart. A score row IS the
+  -- day's net; the stack itself is not recorded per day (it also moves with
+  -- the daily bonus), so this is chips won or lost this year, from 0 on Jan 1.
+  chip_days as (
+    select w.game, g.label, g.sort_order, w.day, w.score as net,
+           sum(w.score) over (partition by w.game order by w.day) as total
+      from win w join game_defs g on g.game = w.game
+     where w.src = 'ours' and g.global_kind = 'chips'
+  ),
+  chip_games as (
+    select game, label, sort_order,
+           jsonb_agg(jsonb_build_object('day', day, 'net', net, 'total', total) order by day) as points
+      from chip_days group by game, label, sort_order
   )
   select jsonb_build_object(
     'signed_in', true,
@@ -201,7 +216,9 @@ begin
                 'notable_label', notable_label, 'sort_mult', sort_mult,
                 'plays', plays, 'best', best, 'notable', notable)
               order by plays desc, game) from highlights), '[]'::jsonb),
-    'first', (select jsonb_build_object('src', src, 'game', game, 'day', day) from first_play)
+    'first', (select jsonb_build_object('src', src, 'game', game, 'day', day) from first_play),
+    'chips', coalesce((select jsonb_agg(jsonb_build_object('game', game, 'label', label, 'points', points)
+              order by sort_order, game) from chip_games), '[]'::jsonb)
   ) into v_out;
 
   return v_out;

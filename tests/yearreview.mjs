@@ -124,6 +124,26 @@ try {
     await ctx.close();
   }
   {
+    // Chip chart: two Holdle days (+300, then -100) read as a running total
+    // of +200, one line, and the phone page still does not scroll sideways.
+    await sql(`insert into ${SCHEMA}.scores (user_id, game, day, score, detail) values
+      ('${U}','holdle', ${T} - 2, 300, '{"seed":"yr"}'), ('${U}','holdle', ${T} - 1, -100, '{"seed":"yr"}')
+      on conflict do nothing;`);
+    for (const w of [1440, 375]) {
+      const { ctx, p, errors } = await open(w, true);
+      const c = await p.evaluate(() => {
+        const f = document.querySelector('.yr-chips');
+        return f && { lines: f.querySelectorAll('path.yr-line').length, legend: f.querySelector('.yr-legend').textContent,
+                      rows: f.querySelectorAll('table tr').length, over: document.documentElement.scrollWidth - innerWidth };
+      });
+      check(`${w}px: chip chart, one line per casino game played`, c && c.lines === 1, JSON.stringify(c));
+      check(`${w}px: ...legend shows the running total`, c && /Holdle\+200/.test(c.legend), c && c.legend);
+      check(`${w}px: ...a table of the same numbers, and no sideways scroll`, c && c.rows > 1 && c.over <= 1, JSON.stringify(c));
+      check('no page errors', errors.length === 0, errors.join(' | '));
+      await ctx.close();
+    }
+  }
+  {
     const { ctx, p } = await open(1440, false);
     check('signed out: no review (the sign-in bar is the page)', await p.evaluate(() => document.getElementById('lb-year').hidden));
     await ctx.close();

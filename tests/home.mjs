@@ -200,6 +200,32 @@ console.log(`\nhome page  ${BASE}\n`);
   }
 }
 
+// ── Up next follows the playlist, else our games ────────────────────────────
+{
+  const local = new Date(); const ld = local.getFullYear() + '-' + String(local.getMonth() + 1).padStart(2, '0') + '-' + String(local.getDate()).padStart(2, '0');
+  const bar = (p) => p.evaluate(() => { const b = document.getElementById('up-next');
+    return [b.querySelector('.label').textContent, b.querySelector('.title').textContent, b.getAttribute('href'), b.target, b.querySelector('.count').textContent]; });
+  {
+    const { ctx, p, errors } = await open(1440, {
+      dj_favorites: JSON.stringify([{ type:'site', id:'themedle' }, { type:'site', id:'wordle' }, { type:'site', id:'holdle' }]),
+      themedleDailyState: JSON.stringify({ date: chicago, completed: true, guesses: ['x'] }) });
+    const u = await bar(p);
+    check('with a playlist, Up next is its first unplayed track', u[0] === 'Up next · Track 02' && u[1] === 'Wordle' && u[3] === '_blank' && u[4] === '1 / 3', u.join(' | '));
+    await p.evaluate((ld) => { localStorage.setItem('dj_linked_played', JSON.stringify({ day: ld, ids: ['wordle'] })); }, ld);
+    await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+    const u2 = await bar(p);
+    check('...and moves on once that is played', u2[1] === 'Holdle' && u2[2] === '/holdle/' && u2[3] === '' && u2[4] === '2 / 3', u2.join(' | '));
+    check('no page errors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  {
+    const { ctx, p } = await open(1440, { dj_favorites: JSON.stringify([{ type:'custom', id:'c1', title:'Mine', url:'https://example.com/', icon:'star' }]) });
+    const u = await bar(p);
+    check('a playlist of only custom links falls back to our games', u[0] === 'Up next · Game 01' && u[1] === 'Themedle' && u[4] === '0 / 10', u.join(' | '));
+    await ctx.close();
+  }
+}
+
 // ── Playlist: drag to reorder, and it matches the sidebar ───────────────────
 {
   const { ctx, p, errors } = await open(1440, { dj_favorites: JSON.stringify(
