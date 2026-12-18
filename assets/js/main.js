@@ -380,13 +380,13 @@ function restoreGameState() {
     guessSlot.classList.remove('border-gray-600');
     if (guess.type === 'correct') {
       guessSlot.classList.add('border-green-500', 'bg-green-900/30');
-      guessSlot.innerHTML = `<span class="text-green-300 font-semibold">${escHtml(guess.text)}</span><span class="text-sm text-green-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-green-300 font-semibold truncate">${escHtml(guess.text)}</span><span class="text-xs text-green-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     } else if (guess.type === 'wrong') {
       guessSlot.classList.add('border-red-500', 'bg-red-900/30');
-      guessSlot.innerHTML = `<span class="text-red-300">${escHtml(guess.text)}</span><span class="text-sm text-red-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-red-300 truncate">${escHtml(guess.text)}</span><span class="text-xs text-red-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     } else if (guess.type === 'skipped') {
       guessSlot.classList.add('border-yellow-500', 'bg-yellow-900/30');
-      guessSlot.innerHTML = `<span class="text-yellow-300">Skipped</span><span class="text-sm text-yellow-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-yellow-300">Skipped</span><span class="text-xs text-yellow-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     }
   });
 }
@@ -402,7 +402,7 @@ function disableGameControls() {
   if (heading) heading.textContent = won ? 'Got it!' : 'Better luck tomorrow!';
   if (sub)     sub.textContent     = won
     ? 'You got it in ' + guessNum + '/6 guesses.'
-    : 'All 6 guesses used — see you tomorrow!';
+    : 'All 6 guesses used - see you tomorrow!';
 
   const displayedAnswer = document.getElementById('displayedAnswer');
   if (displayedAnswer) displayedAnswer.textContent = currentSong.title;
@@ -557,7 +557,7 @@ if (submitBtn) {
       if (guessSlot) {
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-green-500', 'bg-green-900/30');
-        guessSlot.innerHTML = `<span class="text-green-300 font-semibold">${escHtml(guessInput.value)}</span><span class="text-sm text-green-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-green-300 font-semibold truncate">${escHtml(guessInput.value)}</span><span class="text-xs text-green-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'correct', text: guessInput.value, clipLength: currentClipLength });
       dailyGameState.completed = true;
@@ -591,7 +591,7 @@ if (submitBtn) {
       if (guessSlot) {
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-red-500', 'bg-red-900/30');
-        guessSlot.innerHTML = `<span class="text-red-300">${escHtml(guessInput.value)}</span><span class="text-sm text-red-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-red-300 truncate">${escHtml(guessInput.value)}</span><span class="text-xs text-red-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'wrong', text: guessInput.value, clipLength: currentClipLength });
       currentGuess++;
@@ -641,7 +641,7 @@ if (skipBtn) {
         guessSlot.style.opacity = '1';
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-yellow-500', 'bg-yellow-900/30');
-        guessSlot.innerHTML = `<span class="text-yellow-300">Skipped</span><span class="text-sm text-yellow-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-yellow-300">Skipped</span><span class="text-xs text-yellow-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'skipped', text: 'Skipped', clipLength: currentClipLength });
       currentGuess++;
@@ -828,7 +828,7 @@ function showGameOverModal(won) {
   sub.style.cssText = 'font-size:0.75rem;color:#8e8e95;text-align:center;margin-bottom:14px';
   sub.textContent = won
     ? 'Guess ' + dailyGameState.currentGuess + ' of 6'
-    : 'All 6 guesses used — see you tomorrow!';
+    : 'All 6 guesses used - see you tomorrow!';
   inner.appendChild(sub);
 
   // Guess rows

@@ -1129,6 +1129,10 @@ Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showI
 
 ## Game-Specific Notes
 
+### Themedle (`/themedle/`, `/assets/js/main.js`)
+
+**The whole game fits one screen** - 375x667 phone and 1280x720 laptop, fresh, mid-game and finished (six long wrong guesses is the tallest board). Section headings are `sr-only`, guess rows are 34px, and the filled rows `main.js` writes use the SAME text size as the empty ones (they used to be larger and grew the board). `tests/themedle-restore.mjs` measures it; check it before adding anything above the guess box.
+
 ### Chain Link (`/assets/js/chainlink.js`)
 
 **Puzzle selection**: Day-of-year based — puzzle #1 plays on Jan 1 of each year, puzzle #88 on March 29, etc. Resets automatically on Jan 1 every year. Logic is in `getPuzzle()` using `Intl.DateTimeFormat` to get the Chicago date, then computing day-of-year.
