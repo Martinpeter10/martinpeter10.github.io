@@ -3138,9 +3138,9 @@ input[type=range].slider::-moz-range-thumb {
 .side-badge.fav{background:var(--dj-heart);color:#2a0610}
 .side-badge.b{background:var(--dj-new);color:var(--dj-new-ink)}
 /* "+ Add your own link" ends the playlist as one more row: the tile sits in
-   the cover column and the words in the title column (phone: the grip's 34px
-   in; desktop: grip + number, 104px in). */
-.side-add-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:2px;padding:3px 4px 3px 38px;border:none;border-radius:10px;background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.92rem;font-weight:700;text-align:left;cursor:pointer}
+   the cover column and the words in the title column (grip + number in:
+   72px on a phone, 104px on desktop). */
+.side-add-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:2px;padding:3px 4px 3px 72px;border:none;border-radius:10px;background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.92rem;font-weight:700;text-align:left;cursor:pointer}
 .side-add-tile{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1.5px dashed var(--dj-line-2);border-radius:10px;font-size:1.4rem;font-weight:400;color:var(--dj-muted)}
 .side-add-row:hover{color:var(--dj-ink)}
 .side-add-row:hover .side-add-tile{border-color:var(--dj-heart);color:var(--dj-heart)}
@@ -3149,9 +3149,9 @@ input[type=range].slider::-moz-range-thumb {
 .side-action:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
 /* Your playlist comes first, right under the hero; the dashed rule moves to
    the top of Disc 1 when the playlist is there. */
-/* On a phone the drag handle already says where a track sits; the number
-   would only crowd the title. Desktop shows it, like Disc 1. */
-.side-fav .row-num{display:none}
+/* Phone: the playlist keeps its track numbers, and Disc 1 is indented by the
+   drag handle's width (34px) so numbers, covers and titles line up top to
+   bottom, as on desktop. */
 .side-fav:not([hidden]) + .side-a{border-top:1px dashed #303036;padding-top:24px}
 .st{display:inline-flex;align-items:center;gap:5px}
 .side-fav .meta-from{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
@@ -3161,6 +3161,7 @@ input[type=range].slider::-moz-range-thumb {
 .fav-disc-row .fav-grip{height:44px}
 /* Compact playlist rows: less scrolling than a disc. */
 .side-a .row,.side-fav .row{padding:3px 4px}
+.side-a .row{padding-left:38px}   /* the indent described above */
 .side-a .row-meta,.side-fav .row-meta{font-size:.72rem}
 /* Disc 2 titles never wrap: every kind of favorite keeps one title line and
    one meta line, so a played row is the same shape as an unplayed one. */
@@ -3267,13 +3268,13 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   /* Header cells follow the row: grip 32 | 8 | # 40 | 16 | game | 16 | 120 | 16 | 110 | 8 | x 44 */
   .side-fav .list-head{gap:0;padding-left:12px;padding-right:12px}
   .side-fav .list-head span{flex:none}
-  .side-fav .row-num{display:block}
   .side-fav .list-head span:nth-child(1){width:32px}
   .side-fav .list-head span:nth-child(2){width:40px;text-align:center;margin-left:4px}
   .side-fav .list-head span:nth-child(3){flex:1;margin-left:16px}
   .side-fav .list-head span:nth-child(4){width:120px;margin-left:16px}
   .side-fav .list-head span:nth-child(5){width:110px;margin-left:16px;text-align:left}
-  .side-fav .list-head span:nth-child(6){width:44px;margin-left:8px}
+  /* "Remove" is wider than the 44px button under it: centre it on the x. */
+  .side-fav .list-head span:nth-child(6){width:44px;margin-left:8px;display:flex;justify-content:center;white-space:nowrap}
   .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
   /* Disc 2 (games we love) is a grid, row by row. */
   .side-b .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}
