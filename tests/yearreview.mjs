@@ -16,6 +16,11 @@ import { mintSession } from './session.mjs';
 import { sql, SCHEMA } from './lib.mjs';
 const argOf = (n, d) => { const i = process.argv.indexOf('--' + n); return i === -1 ? d : process.argv[i + 1]; };
 const BASE = argOf('base', 'https://dev.dailyjamm.com');
+// The ?yearreview preview works on dev and localhost only (by design), so the
+// review's own contents can only be checked there. On tst and prod this suite
+// checks what IS true there: the teaser between seasons, the season dates, and
+// hidden when signed out.
+const PREVIEW = /localhost|127\.0\.0\.1|dev\.dailyjamm\.com|dailyjammdev\./.test(BASE);
 
 let pass = 0, fail = 0;
 const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
@@ -25,7 +30,7 @@ const S = await mintSession();
 const U = S.userId;
 const clean = () => sql(`delete from ${SCHEMA}.scores where user_id='${U}' and detail->>'seed'='yr';
                          delete from ${SCHEMA}.linked_marks where user_id='${U}';`);
-console.log(`\nyear review  ${BASE}  as ${S.email}\n`);
+console.log(`\nyear review  ${BASE}  as ${S.email}${PREVIEW ? '' : '  (no preview here: teaser, season and signed-out checks only)'}\n`);
 
 await clean();
 // Days 1-3 ago: Themedle each day (3 plays), a perfect Chain Link 1 day ago,
@@ -64,7 +69,7 @@ async function open(width, signedIn, query = '?yearreview=' + YEAR) {
 }
 
 try {
-  {
+  if (PREVIEW) {
     const { ctx, p, errors } = await open(1440, true);
     const r = await p.evaluate(() => {
       const root = document.getElementById('lb-year');
@@ -96,7 +101,7 @@ try {
     check('no page errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
-  {
+  if (PREVIEW) {
     const { ctx, p } = await open(375, true);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check('phone: no sideways scroll', over <= 1, `${over}px`);
@@ -123,7 +128,7 @@ try {
     check('the teaser promises the right year (never before 2027)', t.next === '2027,2027,2028,2029', t.next);
     await ctx.close();
   }
-  {
+  if (PREVIEW) {
     // Chip chart: two Holdle days (+300, then -100) read as a running total
     // of +200, one line, and the phone page still does not scroll sideways.
     await sql(`insert into ${SCHEMA}.scores (user_id, game, day, score, detail) values
@@ -143,7 +148,7 @@ try {
       await ctx.close();
     }
   }
-  {
+  if (PREVIEW) {
     // Playlist size: the test account's own count; the average appears only
     // once at least 5 OTHER players have a playlist (kept anonymous).
     const before = await sql(`select favorites from ${SCHEMA}.user_prefs where user_id='${U}'`);
