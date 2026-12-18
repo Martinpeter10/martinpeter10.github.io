@@ -3153,8 +3153,8 @@ input[type=range].slider::-moz-range-thumb {
 .fav-disc-row.is-dragging{z-index:5;background:var(--dj-panel-3);box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .fav-disc-row .fav-grip{height:44px}
 /* Compact playlist rows: less scrolling than a disc. */
-.side-fav .row{padding:3px 4px}
-.side-fav .row-meta{font-size:.72rem}
+.side-a .row,.side-fav .row{padding:3px 4px}
+.side-a .row-meta,.side-fav .row-meta{font-size:.72rem}
 /* Disc 2 titles never wrap: every kind of favorite keeps one title line and
    one meta line, so a played row is the same shape as an unplayed one. */
 .side-fav .row-title{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
@@ -3239,13 +3239,13 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-a .row-link,.side-fav .row-link{gap:16px}
   .side-a .row-num,.side-fav .row-num{width:40px;font-size:1.06rem}
   .side-a .game-cell,.side-fav .game-cell{gap:16px}
-  .side-a .dj-cover.dj-s-60{width:72px;height:72px}
-  .side-a .row-title{font-size:1.125rem}
-  .side-fav .row{padding:4px 12px}
-  .side-fav .row-title{font-size:1rem}
+  /* Disc 1 and the playlist share the compact row: 48px cover, 4px padding,
+     a 1rem title and ONE line under it (Disc 1's description, ellipsis). */
+  .side-a .row,.side-fav .row{padding:4px 12px}
+  .side-a .row-title,.side-fav .row-title{font-size:1rem}
   .side-a .row-meta{display:none}
   .side-fav .row-meta .st,.side-fav .row-meta .st-sep{display:none}
-  .side-a .row-desc{display:block;font-size:.875rem;color:var(--dj-muted)}
+  .side-a .row-desc{display:block;font-size:.82rem;line-height:1.45;color:var(--dj-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .side-a .row-genre-col,.side-fav .row-genre-col{display:block;width:120px;flex:none;font-size:.875rem;color:var(--dj-muted-2)}
   .side-a .row-status-col,.side-fav .row-status-col{display:flex;width:110px;flex:none;align-items:center;gap:6px;font-size:.875rem;font-weight:700;color:#6e6e76}
   .side-a .row.is-next .row-status-col{color:var(--dj-ink)}

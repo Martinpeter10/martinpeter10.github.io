@@ -132,7 +132,7 @@ def side_a(cat):
             f'<li class="row{" is-next" if nxt else ""}" data-game="{g["id"]}">'
             f'<a class="row-link" href="{g["href"]}" aria-label="{e(g["name"])}, {e(g["genre"])}, {label}">'
             f'<span class="row-num">{i + 1:02d}</span>'
-            f'<span class="game-cell"><span class="dj-cover dj-s-60"><img src="/assets/img/covers/{g["id"]}.svg" alt="" width="60" height="60" loading="lazy"></span>'
+            f'<span class="game-cell"><span class="dj-cover dj-s-48"><img src="/assets/img/covers/{g["id"]}.svg" alt="" width="48" height="48" loading="lazy"></span>'
             f'<span class="row-text"><span class="row-title">{e(g["name"])}{new}</span>'
             f'<span class="row-meta">{e(g["genre"])}{" &middot; " if nxt else " "}{shown}</span>'
             f'<span class="row-desc">{e(g["desc"])}</span></span></span>'
