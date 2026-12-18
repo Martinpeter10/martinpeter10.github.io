@@ -270,7 +270,15 @@ window.DJStore = (function () {
       // first, so a freshly installed phone cannot blank a desktop's numbers.
       var mine = collectStats();
       if (hasHistory(mine)) {
-        DJAccount.rpc('save_game_stats', { p_game: gameId, p_stats: mine, p_merge: true })
+        // rpc() returns supabase-js's query builder: thenable, but it has NO
+        // .catch - a bare .catch() here threw a TypeError, which aborted the
+        // seed and made get_game_state look failed (and retry) every time a
+        // browser with history signed in. Shipped like that since v3.5.
+        Promise.resolve()
+          .then(function () {
+            return DJAccount.rpc('save_game_stats', { p_game: gameId, p_stats: mine, p_merge: true });
+          })
+          .then(function (res) { if (res && res.error) log('seeding stats refused', res.error); })
           .catch(function (err) { log('seeding stats failed', err); });
       }
       return;
