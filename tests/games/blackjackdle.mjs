@@ -68,7 +68,11 @@ export async function play(page, plan) {
     if (done) break;                          // went broke early
     await playOneHand(page, bet);
   }
-  await page.waitForTimeout(1500);
+  // Wait for the results panel itself, not a fixed delay: a slow dealer
+  // animation once let the test read the panel's placeholder stack (1000)
+  // before the real one was written, a false failure on tst.
+  await page.waitForSelector('#bj-results:not(.hidden), #bj-broke:not(.hidden)', { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(500);
 }
 
 /** What the player was shown. The database must agree with exactly this. */
