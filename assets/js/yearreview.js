@@ -143,6 +143,148 @@
     return wrap;
   }
 
+  // ── chip chart ───────────────────────────────────────────────────────
+  // One line per casino game: chips won or lost this year, a running total
+  // from 0 on Jan 1. Scores for those games ARE each day's net; the stack
+  // itself is not recorded per day (it also moves with the daily bonus), so
+  // the chart says "won or lost", never "balance".
+  // Colours: validated with the dataviz validator on the dark panel
+  // (#121214) - lightness band, chroma, CVD and contrast all pass. Text never
+  // wears them; the swatch beside the name carries identity.
+  var CHIP_COLOR = { blackjackdle: '#10998C', roulettedle: '#BF8A0E', holdle: '#E94A6E' };
+  var CHIP_ORDER = ['#10998C', '#BF8A0E', '#E94A6E'];
+  var NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString(); }
+  function dayNum(iso) { return Math.round(Date.parse(iso + 'T12:00:00Z') / 864e5); }
+  function isoOf(dn) { return new Date(dn * 864e5).toISOString().slice(0, 10); }
+  function niceStep(span) {
+    var raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+    var f = raw / mag;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * mag;
+  }
+
+  function chipChart(chips, d) {
+    var from = dayNum(d.from), to = dayNum(d.to);
+    var endOfYear = dayNum(d.year + '-12-31');
+    var span = Math.max(1, endOfYear - from);
+    var series = chips.map(function (c, i) {
+      var pts = c.points.map(function (p) { return { dn: dayNum(p.day), total: p.total, net: p.net }; });
+      return { game: c.game, label: c.label || nameOf(c.game), color: CHIP_COLOR[c.game] || CHIP_ORDER[i % 3],
+               pts: pts, final: pts.length ? pts[pts.length - 1].total : 0 };
+    });
+    function at(sr, dn) {   // running total on a given day (0 before the first play)
+      var v = 0;
+      for (var i = 0; i < sr.pts.length && sr.pts[i].dn <= dn; i++) v = sr.pts[i].total;
+      return v;
+    }
+    var all = [0];
+    series.forEach(function (sr) { sr.pts.forEach(function (p) { all.push(p.total); }); });
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    if (lo === hi) { hi += 100; lo -= 100; }
+    var step = niceStep(hi - lo);
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    var X = function (dn) { return (dn - from) / span * 1000; };
+    var Y = function (v) { return (hi - v) / (hi - lo) * 1000; };
+
+    var fig = el('figure', 'yr-chart yr-chips');
+    fig.appendChild(el('figcaption', 'yr-cap', 'Chips won or lost, running total'));
+    var legend = el('div', 'yr-legend');
+    series.forEach(function (sr) {
+      var item = el('span', 'yr-leg');
+      var sw = el('span', 'yr-sw'); sw.style.background = sr.color;
+      item.appendChild(sw);
+      item.appendChild(el('span', 'yr-leg-name', sr.label));
+      item.appendChild(el('strong', 'yr-leg-v', signed(sr.final)));
+      legend.appendChild(item);
+    });
+    fig.appendChild(legend);
+
+    var plot = el('div', 'yr-line-plot');
+    plot.setAttribute('aria-hidden', 'true');
+    var svg = sv('svg', { viewBox: '0 0 1000 1000', preserveAspectRatio: 'none', class: 'yr-line-svg' });
+    for (var v = lo; v <= hi + 1e-9; v += step) {
+      svg.appendChild(sv('line', { x1: 0, x2: 1000, y1: Y(v), y2: Y(v), class: v === 0 ? 'yr-zero' : 'yr-grid' }));
+      var yl = el('span', 'yr-ytick', signed(Math.round(v)));
+      yl.style.top = (Y(v) / 10) + '%';
+      plot.appendChild(yl);
+    }
+    series.forEach(function (sr) {
+      if (!sr.pts.length) return;
+      var dpath = 'M' + X(Math.max(from, sr.pts[0].dn - 1)) + ' ' + Y(0);
+      var prev = 0;
+      sr.pts.forEach(function (p) { dpath += ' H' + X(p.dn) + ' V' + Y(p.total); prev = p.total; });
+      dpath += ' H' + X(to);
+      // A ring in the panel colour under each line, so crossings stay legible.
+      svg.appendChild(sv('path', { d: dpath, class: 'yr-line-ring' }));
+      var path = sv('path', { d: dpath, class: 'yr-line' });
+      path.style.stroke = sr.color;
+      svg.appendChild(path);
+    });
+    plot.appendChild(svg);
+    var months = el('div', 'yr-xticks');
+    MONTH.forEach(function (m, i) {
+      var t = el('span', 'yr-xtick', m);
+      t.style.left = (X(dayNum(d.year + '-' + String(i + 1).padStart(2, '0') + '-01')) / 10) + '%';
+      months.appendChild(t);
+    });
+    // Hover: a crosshair and every game's total on that day.
+    var cross = el('div', 'yr-cross'); cross.hidden = true;
+    var tip = el('div', 'yr-ltip'); tip.hidden = true;
+    plot.appendChild(cross); plot.appendChild(tip);
+    function show(e) {
+      var r = plot.getBoundingClientRect();
+      var f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var dn = Math.min(to, Math.round(from + f * span));
+      cross.hidden = false; tip.hidden = false;
+      cross.style.left = (X(dn) / 10) + '%';
+      tip.textContent = '';
+      tip.appendChild(el('div', 'yr-ltip-d', niceDate(isoOf(dn))));
+      series.forEach(function (sr) {
+        var row = el('div', 'yr-ltip-r');
+        var sw = el('span', 'yr-sw'); sw.style.background = sr.color;
+        row.appendChild(sw);
+        row.appendChild(el('span', null, sr.label));
+        row.appendChild(el('strong', null, signed(at(sr, dn))));
+        tip.appendChild(row);
+      });
+      // Open toward whichever side has room, so it never runs off a phone.
+      var left = X(dn) / 10, px = r.width * left / 100;
+      var flip = px + tip.offsetWidth + 10 > r.width;
+      tip.style.left = flip ? 'auto' : 'calc(' + left + '% + 10px)';
+      tip.style.right = flip ? 'calc(' + (100 - left) + '% + 10px)' : 'auto';
+    }
+    plot.addEventListener('pointermove', show);
+    plot.addEventListener('pointerdown', show);
+    plot.addEventListener('pointerleave', function () { cross.hidden = true; tip.hidden = true; });
+    fig.appendChild(plot);
+    fig.appendChild(months);
+
+    // The same numbers as a table: each game's total at the end of each month.
+    // A table refuses to shrink to the 1px of .sr-only and widened the phone
+    // page by 150px, so it hides inside a div instead.
+    var tableBox = el('div', 'sr-only');
+    var table = el('table');
+    tableBox.appendChild(table);
+    table.appendChild(el('caption', null, 'Chips won or lost in ' + d.year + ', running total at the end of each month'));
+    var hr = el('tr'); hr.appendChild(el('th', null, 'Month'));
+    series.forEach(function (sr) { hr.appendChild(el('th', null, sr.label)); });
+    table.appendChild(hr);
+    for (var m = 0; m < 12; m++) {
+      var last = dayNum(new Date(Date.UTC(d.year, m + 1, 0)).toISOString().slice(0, 10));
+      if (last - 31 > to) break;
+      var tr = el('tr'); tr.appendChild(el('th', null, MONTH_LONG[m]));
+      series.forEach(function (sr) { tr.appendChild(el('td', null, signed(at(sr, Math.min(last, to))))); });
+      table.appendChild(tr);
+    }
+    fig.appendChild(tableBox);
+    return fig;
+  }
+
   function section(title, sub) {
     var s = el('div', 'yr-sec');
     var h = el('h3', 'yr-h', title);
@@ -253,6 +395,16 @@
     facts.appendChild(side);
     pat.appendChild(facts);
     root.appendChild(pat);
+
+    // ── chips ────────────────────────────────────────────────────────────
+    var chips = (d.chips || []).filter(function (c) { return c.points && c.points.length; });
+    if (chips.length) {
+      var net = chips.reduce(function (a, c) { return a + c.points[c.points.length - 1].total; }, 0);
+      var cs = section('At the tables', (net >= 0 ? 'Up ' : 'Down ') + Math.abs(net).toLocaleString() +
+        ' chips across the casino games this year.');
+      cs.appendChild(chipChart(chips, d));
+      root.appendChild(cs);
+    }
 
     // ── highlights ───────────────────────────────────────────────────────
     var hl = d.highlights || [];
