@@ -204,7 +204,7 @@ for (const w of [1440, 375]) {
     return { fav: k.map((x) => L('#side-fav-list ' + x)), a: k.map((x) => L('#side-a-list ' + x)),
              num: [L('#side-fav-list .row-num'), L('#side-a-list .row-num')] };
   });
-  const sameNum = w < 1024 || cols.num[0] === cols.num[1];
+  const sameNum = cols.num[0] !== null && cols.num[0] === cols.num[1];   // numbers on a phone too
   check(`${w}px: playlist and Disc 1 share every column edge`, JSON.stringify(cols.fav) === JSON.stringify(cols.a) && sameNum, JSON.stringify(cols));
   await ctx.close();
 }
