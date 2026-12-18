@@ -218,7 +218,22 @@ begin
               order by plays desc, game) from highlights), '[]'::jsonb),
     'first', (select jsonb_build_object('src', src, 'game', game, 'day', day) from first_play),
     'chips', coalesce((select jsonb_agg(jsonb_build_object('game', game, 'label', label, 'points', points)
-              order by sort_order, game) from chip_games), '[]'::jsonb)
+              order by sort_order, game) from chip_games), '[]'::jsonb),
+    -- Playlist size against the average player who has one. A playlist is
+    -- current state, not a year's. The average is only returned once at
+    -- least 5 OTHER players have a playlist - below that it would come close
+    -- to revealing one person's count. Aggregate only; no list is exposed.
+    'playlist', (
+      with sizes as (
+        select user_id, jsonb_array_length(favorites) as n
+          from user_prefs
+         where jsonb_typeof(favorites) = 'array' and jsonb_array_length(favorites) > 0
+      )
+      select jsonb_build_object(
+        'mine', coalesce((select n from sizes where user_id = v_user), 0),
+        'players', (select count(*) from sizes),
+        'avg', case when (select count(*) from sizes where user_id <> v_user) >= 5
+                    then (select round(avg(n)::numeric, 1) from sizes) end))
   ) into v_out;
 
   return v_out;

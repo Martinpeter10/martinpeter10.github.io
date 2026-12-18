@@ -748,6 +748,8 @@ calendar year of other-site plays must still be there in January - and the priva
 months. **The retention change has to ship with v4.0.0** even though the first review is 2027,
 or early-2027 marks are gone by December. `scores` was never pruned.
 
+**"On your playlist"** (a fact tile) compares the size of the player's playlist with the **average across players who have one** (`playlist` in the RPC: `mine`, `players`, `avg`). A playlist is current state, not a year's. `avg` is null until **at least 5 OTHER players** have a playlist - fewer and the average all but gives away one person's count - and the privacy policy says so. Aggregate only; no one else's list leaves the server.
+
 **"At the tables"** is a line chart of the casino games (`game_defs.global_kind = 'chips'`, so a new chip game joins by itself): one stepped line per game, the **running total of chips won or lost that year from 0 on Jan 1** (`chips` in the RPC: per game, each day's net and running total). It is NOT the stack - a score row is the day's net and the stack also moves with the daily bonus, so never call it a balance. Line colours (`CHIP_COLOR` in `yearreview.js`: teal, amber, pink) were checked with the dataviz validator on `#121214`; text stays in ink, the swatch carries identity. Lines are a stretching SVG with non-scaling strokes; tick labels are HTML so they keep their size. Hover shows a crosshair and every game's total that day. **Hide a table inside a `div.sr-only`, never `table.sr-only`** - a table will not shrink to 1px and it widened the phone page by 150px.
 
 The month and weekday charts are single-series bars (one hue, no legend) with a hover tooltip per bar

@@ -392,6 +392,18 @@
     var side = el('div', 'yr-fact-tiles');
     if (favGenre) side.appendChild(tile(favGenre, 'Favorite category', plural(genres[favGenre], 'game', 'games')));
     if (d.first) side.appendChild(tile(nameOf(d.first.game), 'First game of ' + Y, niceDate(d.first.day)));
+    // Playlist size against the average player who has one (the server leaves
+    // avg out until enough players have a playlist to keep it anonymous).
+    var pl = d.playlist;
+    if (pl && (pl.mine || pl.avg !== null && pl.avg !== undefined)) {
+      var note = null;
+      if (pl.avg !== null && pl.avg !== undefined) {
+        var diff = Math.round((pl.mine - Number(pl.avg)) * 10) / 10;
+        note = 'average player: ' + pl.avg + (pl.mine ? ' \u00b7 ' + (diff > 0 ? diff + ' more than most'
+          : diff < 0 ? Math.abs(diff) + ' fewer than most' : 'right on average') : '');
+      }
+      side.appendChild(tile(plural(pl.mine, 'game', 'games'), 'On your playlist', note));
+    }
     facts.appendChild(side);
     pat.appendChild(facts);
     root.appendChild(pat);
