@@ -3137,7 +3137,14 @@ input[type=range].slider::-moz-range-thumb {
 .side-badge.a{background:var(--dj-brand);color:var(--dj-brand-ink)}
 .side-badge.fav{background:var(--dj-heart);color:#2a0610}
 .side-badge.b{background:var(--dj-new);color:var(--dj-new-ink)}
-.side-actions{display:flex;gap:6px;margin-left:auto}
+/* "+ Add your own link" ends the playlist as one more row: the tile sits in
+   the cover column and the words in the title column (phone: the grip's 34px
+   in; desktop: grip + number, 104px in). */
+.side-add-row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:2px;padding:3px 4px 3px 38px;border:none;border-radius:10px;background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.92rem;font-weight:700;text-align:left;cursor:pointer}
+.side-add-tile{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1.5px dashed var(--dj-line-2);border-radius:10px;font-size:1.4rem;font-weight:400;color:var(--dj-muted)}
+.side-add-row:hover{color:var(--dj-ink)}
+.side-add-row:hover .side-add-tile{border-color:var(--dj-heart);color:var(--dj-heart)}
+@media (min-width:1024px){ .side-add-row{padding-left:104px;gap:16px;font-size:1rem} }
 .side-action{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--dj-line-2);background:transparent;color:var(--dj-muted-2);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 .side-action:hover{border-color:var(--dj-brand);color:var(--dj-ink)}
 /* Your playlist comes first, right under the hero; the dashed rule moves to
