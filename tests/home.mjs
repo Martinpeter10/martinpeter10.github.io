@@ -200,6 +200,20 @@ console.log(`\nhome page  ${BASE}\n`);
   }
 }
 
+// ── The playlist and Disc 1 line up, column for column ──────────────────────
+for (const w of [1440, 375]) {
+  const { ctx, p } = await open(w, { dj_favorites: JSON.stringify([{ type:'site', id:'themedle' }, { type:'site', id:'wordle' }]) });
+  const cols = await p.evaluate(() => {
+    const L = (sel) => { const e = document.querySelector(sel); const r = e && e.getBoundingClientRect(); return r && r.width ? Math.round(r.left) : null; };
+    const k = ['.dj-cover', '.row-title', '.row-genre-col', '.row-status-col'];
+    return { fav: k.map((x) => L('#side-fav-list ' + x)), a: k.map((x) => L('#side-a-list ' + x)),
+             num: [L('#side-fav-list .row-num'), L('#side-a-list .row-num')] };
+  });
+  const sameNum = w < 1024 || cols.num[0] === cols.num[1];
+  check(`${w}px: playlist and Disc 1 share every column edge`, JSON.stringify(cols.fav) === JSON.stringify(cols.a) && sameNum, JSON.stringify(cols));
+  await ctx.close();
+}
+
 // ── Up next follows the playlist, else our games ────────────────────────────
 {
   const local = new Date(); const ld = local.getFullYear() + '-' + String(local.getMonth() + 1).padStart(2, '0') + '-' + String(local.getDate()).padStart(2, '0');

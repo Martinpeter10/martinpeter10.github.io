@@ -3242,6 +3242,12 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   /* Disc 1 and the playlist share the compact row: 48px cover, 4px padding,
      a 1rem title and ONE line under it (Disc 1's description, ellipsis). */
   .side-a .row,.side-fav .row{padding:4px 12px}
+  /* Disc 1 lines up under the playlist, column for column: it is indented by
+     the playlist's drag handle (36px) so numbers, covers and titles share an
+     edge, and its heart sits 8px from Status like the playlist's x. */
+  .side-a .row{padding-left:48px;gap:8px}
+  .side-a .list-head{padding-left:48px}
+  .side-a .list-head span:nth-child(5){margin-left:-8px}
   .side-a .row-title,.side-fav .row-title{font-size:1rem}
   .side-a .row-meta{display:none}
   .side-fav .row-meta .st,.side-fav .row-meta .st-sep{display:none}
@@ -3256,10 +3262,10 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .side-fav .list-head span{flex:none}
   .side-fav .row-num{display:block}
   .side-fav .list-head span:nth-child(1){width:32px}
-  .side-fav .list-head span:nth-child(2){width:40px;text-align:center;margin-left:8px}
+  .side-fav .list-head span:nth-child(2){width:40px;text-align:center;margin-left:4px}
   .side-fav .list-head span:nth-child(3){flex:1;margin-left:16px}
   .side-fav .list-head span:nth-child(4){width:120px;margin-left:16px}
-  .side-fav .list-head span:nth-child(5){width:110px;margin-left:16px}
+  .side-fav .list-head span:nth-child(5){width:110px;margin-left:16px;text-align:left}
   .side-fav .list-head span:nth-child(6){width:44px;margin-left:8px}
   .side-a .row:hover,.side-b .row:hover,.side-fav .row:hover{background:#17171b}
   /* Disc 2 (games we love) is a grid, row by row. */
