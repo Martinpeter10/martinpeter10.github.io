@@ -198,6 +198,8 @@ Full release notes are also available at [dailyjamm.com/releases](https://dailyj
 
 **A whole new look: your DailyJamm for today**
 
+> Thank you. 2026 has been our first full year of DailyJamm, and every piece of feedback you sent, every streak you kept and every friend you brought along shaped this release - it is why your playlist now comes first. DailyJamm started as our passion project, and it still is. We will keep building meaningful updates and growing alongside you.
+
 - **A whole new look.** DailyJamm has been redesigned from top to bottom - every page, every game, every pop-up - with a darker, cleaner style, new fonts and new art for every game: illustrated covers for our ten, and an icon on a record sleeve for each game we love elsewhere, coloured by kind of game - pink for music, blue for words, teal for cards and casino, yellow for dice and so on.
 - **Your DailyJamm for today.** The home page is now today's mix, named for the day ("Tuesday Jamm"). Your playlist comes first, whenever you have one; then Disc 1, our ten games in order, with whether you have played each one today; then Disc 2, the daily games we love from around the web, each with a short description. Each day of the week gets its own colour on the cassette.
 - **See where you are at a glance.** Each disc shows how many of its games you have played today. Every one of our games shows Played, In progress, or an empty circle if you have not played it yet. A game you only opened does not count - you have to make a move. Signed in, a game you played on another device shows as played here too.
