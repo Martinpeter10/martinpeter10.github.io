@@ -380,13 +380,13 @@ function restoreGameState() {
     guessSlot.classList.remove('border-gray-600');
     if (guess.type === 'correct') {
       guessSlot.classList.add('border-green-500', 'bg-green-900/30');
-      guessSlot.innerHTML = `<span class="text-green-300 font-semibold">${escHtml(guess.text)}</span><span class="text-sm text-green-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-green-300 font-semibold truncate">${escHtml(guess.text)}</span><span class="text-xs text-green-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     } else if (guess.type === 'wrong') {
       guessSlot.classList.add('border-red-500', 'bg-red-900/30');
-      guessSlot.innerHTML = `<span class="text-red-300">${escHtml(guess.text)}</span><span class="text-sm text-red-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-red-300 truncate">${escHtml(guess.text)}</span><span class="text-xs text-red-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     } else if (guess.type === 'skipped') {
       guessSlot.classList.add('border-yellow-500', 'bg-yellow-900/30');
-      guessSlot.innerHTML = `<span class="text-yellow-300">Skipped</span><span class="text-sm text-yellow-400">${escHtml(String(guess.clipLength))}s</span>`;
+      guessSlot.innerHTML = `<span class="text-sm text-yellow-300">Skipped</span><span class="text-xs text-yellow-400 flex-none pl-2">${escHtml(String(guess.clipLength))}s</span>`;
     }
   });
 }
@@ -402,7 +402,7 @@ function disableGameControls() {
   if (heading) heading.textContent = won ? 'Got it!' : 'Better luck tomorrow!';
   if (sub)     sub.textContent     = won
     ? 'You got it in ' + guessNum + '/6 guesses.'
-    : 'All 6 guesses used — see you tomorrow!';
+    : 'All 6 guesses used - see you tomorrow!';
 
   const displayedAnswer = document.getElementById('displayedAnswer');
   if (displayedAnswer) displayedAnswer.textContent = currentSong.title;
@@ -450,7 +450,7 @@ function updateCountdown() {
 
 // -------------------- Volume --------------------
 function updateSliderTrack(slider) {
-  slider.style.background = `linear-gradient(to right, var(--brand) ${slider.value}%, #4b5563 ${slider.value}%)`;
+  slider.style.background = `linear-gradient(to right, var(--brand) ${slider.value}%, #3a3a40 ${slider.value}%)`;
 }
 
 if (volumeSlider) {
@@ -557,7 +557,7 @@ if (submitBtn) {
       if (guessSlot) {
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-green-500', 'bg-green-900/30');
-        guessSlot.innerHTML = `<span class="text-green-300 font-semibold">${escHtml(guessInput.value)}</span><span class="text-sm text-green-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-green-300 font-semibold truncate">${escHtml(guessInput.value)}</span><span class="text-xs text-green-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'correct', text: guessInput.value, clipLength: currentClipLength });
       dailyGameState.completed = true;
@@ -591,7 +591,7 @@ if (submitBtn) {
       if (guessSlot) {
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-red-500', 'bg-red-900/30');
-        guessSlot.innerHTML = `<span class="text-red-300">${escHtml(guessInput.value)}</span><span class="text-sm text-red-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-red-300 truncate">${escHtml(guessInput.value)}</span><span class="text-xs text-red-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'wrong', text: guessInput.value, clipLength: currentClipLength });
       currentGuess++;
@@ -641,7 +641,7 @@ if (skipBtn) {
         guessSlot.style.opacity = '1';
         guessSlot.classList.remove('border-gray-600');
         guessSlot.classList.add('border-yellow-500', 'bg-yellow-900/30');
-        guessSlot.innerHTML = `<span class="text-yellow-300">Skipped</span><span class="text-sm text-yellow-400">${currentClipLength}s</span>`;
+        guessSlot.innerHTML = `<span class="text-sm text-yellow-300">Skipped</span><span class="text-xs text-yellow-400 flex-none pl-2">${currentClipLength}s</span>`;
       }
       dailyGameState.guesses.push({ type: 'skipped', text: 'Skipped', clipLength: currentClipLength });
       currentGuess++;
@@ -825,10 +825,10 @@ function showGameOverModal(won) {
 
   // Subtitle
   const sub = document.createElement('p');
-  sub.style.cssText = 'font-size:0.75rem;color:#9ca3af;text-align:center;margin-bottom:14px';
+  sub.style.cssText = 'font-size:0.75rem;color:#8e8e95;text-align:center;margin-bottom:14px';
   sub.textContent = won
     ? 'Guess ' + dailyGameState.currentGuess + ' of 6'
-    : 'All 6 guesses used — see you tomorrow!';
+    : 'All 6 guesses used - see you tomorrow!';
   inner.appendChild(sub);
 
   // Guess rows
@@ -867,7 +867,7 @@ function showGameOverModal(won) {
   const ansBox = document.createElement('div');
   ansBox.style.cssText = 'background:rgba(255,255,255,0.05);border-radius:10px;padding:10px;text-align:center;margin-bottom:12px';
   const ansLbl = document.createElement('p');
-  ansLbl.style.cssText = 'font-size:0.7rem;color:#6b7280;margin-bottom:3px';
+  ansLbl.style.cssText = 'font-size:0.7rem;color:#6e6e76;margin-bottom:3px';
   ansLbl.textContent = 'The answer was:';
   const ansName = document.createElement('p');
   ansName.style.cssText = 'font-size:1.05rem;font-weight:800;color:#fbbf24';
@@ -887,7 +887,7 @@ function showGameOverModal(won) {
   shareBtn.addEventListener('click', shareResults);
 
   const closeBtn = document.createElement('button');
-  closeBtn.style.cssText = 'flex:1;padding:10px 4px;background:#374151;color:#fff;border:none;border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer';
+  closeBtn.style.cssText = 'flex:1;padding:10px 4px;background:#2c2c32;color:#fff;border:none;border-radius:8px;font-size:0.82rem;font-weight:700;cursor:pointer';
   closeBtn.textContent = 'Close';
   closeBtn.addEventListener('click', function () {
     modal.classList.remove('flex');
@@ -900,7 +900,7 @@ function showGameOverModal(won) {
 
   // Countdown
   const cdRow = document.createElement('p');
-  cdRow.style.cssText = 'font-size:0.7rem;color:#6b7280;text-align:center';
+  cdRow.style.cssText = 'font-size:0.7rem;color:#6e6e76;text-align:center';
   cdRow.textContent = 'Next theme song in ';
   const cdSpan = document.createElement('span');
   cdSpan.id = 'go-countdown';

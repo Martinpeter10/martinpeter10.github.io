@@ -12,7 +12,10 @@
 // purpose, identically on production, so flagging them would be noise that
 // trains you to ignore the output.
 import { chromium } from 'playwright';
-const B = 'https://dev.dailyjamm.com';
+// --base works like every other suite. It used to be ignored, so a "local"
+// run silently measured dev instead.
+const _bi = process.argv.indexOf('--base');
+const B = _bi === -1 ? 'https://dev.dailyjamm.com' : process.argv[_bi + 1];
 const PAGES = ['', 'leaderboards', 'about', 'releases', 'terms', 'privacy',
   'themedle','chainlink','spelldle','blackjackdle','roulettedle','holdle',
   'liarsdice','netzero','shutthebox','yachtdle'];

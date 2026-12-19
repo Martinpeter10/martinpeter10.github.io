@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200" role="img" aria-label="Spelldle cover: a starry wizard hat under a moon">
+  <rect width="200" height="200" fill="#6B4CFF"/>
+  <circle cx="152" cy="48" r="26" fill="#FFE27A"/><circle cx="164" cy="40" r="22" fill="#6B4CFF"/>
+  <g fill="#FFF1D6"><circle cx="30" cy="30" r="2.5"/><circle cx="60" cy="56" r="2"/><circle cx="110" cy="22" r="2.5"/><circle cx="180" cy="110" r="2"/><circle cx="22" cy="140" r="2.5"/></g>
+  <path d="M40 80 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z" fill="#FFE27A"/>
+  <path d="M168 140 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#FF5E7E"/>
+  <path d="M62 164 L98 38 Q102 30 106 40 L120 92 Q140 96 132 110 L140 164 Z" fill="#1B1033"/>
+  <rect x="66" y="140" width="72" height="12" fill="#FFC93C"/>
+  <ellipse cx="100" cy="166" rx="64" ry="14" fill="#1B1033"/>
+  <path d="M92 88 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#FFE27A"/>
+  <circle cx="110" cy="124" r="4" fill="#2EC4B6"/><circle cx="84" cy="124" r="3" fill="#FF5E7E"/>
+</svg>

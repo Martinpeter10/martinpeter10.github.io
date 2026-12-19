@@ -13,6 +13,10 @@
 // playing. Reported from a real tst visit. Nothing is inferred now.
 
 import { chromium } from 'playwright';
+import fs from 'fs';
+// The shipped version, read from the source rather than written here - a
+// hardcoded one goes stale with the next release and fails for no reason.
+const SHIPPED = /version:\s*'([^']+)'/.exec(fs.readFileSync(new URL('../assets/js/notify.js', import.meta.url), 'utf8'))[1];
 const argOf = (n,d) => { const i = process.argv.indexOf('--'+n); return i===-1?d:process.argv[i+1]; };
 const BASE = argOf('base', 'https://dev.dailyjamm.com');
 
@@ -64,7 +68,7 @@ for (const [label, seed] of [
 
 // Already acknowledged -> quiet.
 {
-  const { ctx, p } = await state({ dj_seen_release:'3.5.0' });
+  const { ctx, p } = await state({ dj_seen_release: SHIPPED });
   const r = await read(p);
   check('already acknowledged: stays quiet', r.glow === false, JSON.stringify(r));
   await ctx.close();

@@ -10,14 +10,26 @@
     document.documentElement.classList.add('overflow-hidden');
     if (btn) btn.setAttribute('aria-expanded', 'true');
     document.addEventListener('keydown', onKey);
+    // Move focus into the drawer so keyboard and screen-reader users land in
+    // it, not behind it. (On desktop the drawer is the permanent sidebar and
+    // the menu button is hidden, so this never runs there.)
+    var close = drawer.querySelector('.drawer-close');
+    if (close) { try { close.focus({ preventScroll: true }); } catch (e) {} }
   }
   function closeMenu() {
+    var wasOpen = drawer.classList.contains('open');
     drawer.classList.remove('open');
     backdrop.classList.remove('open');
     document.documentElement.classList.remove('overflow-hidden');
     if (btn) btn.setAttribute('aria-expanded', 'false');
     document.removeEventListener('keydown', onKey);
+    if (wasOpen && btn && btn.offsetParent !== null) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
   }
+  // Following a link inside the drawer on mobile should not leave it open
+  // over the page the player is going to (or, for a new tab, coming back to).
+  if (drawer) drawer.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a') && drawer.classList.contains('open')) closeMenu();
+  });
   function toggleMenu() {
     if (drawer.classList.contains('open')) { closeMenu(); } else { openMenu(); }
   }

@@ -18,7 +18,7 @@ const BJGame = (function () {
   const SUITS = ['hearts', 'diamonds', 'clubs', 'spades'];
   const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
   const SUIT_SYMBOLS = { hearts: '\u2665', diamonds: '\u2666', clubs: '\u2663', spades: '\u2660' };
-  const SUIT_COLORS = { hearts: '#ef4444', diamonds: '#ef4444', clubs: '#1a1a2e', spades: '#1a1a2e' };
+  const SUIT_COLORS = { hearts: '#ef4444', diamonds: '#ef4444', clubs: '#0a0a0b', spades: '#0a0a0b' };
 
   /* ── State ── */
   let chips = STARTING_CHIPS;

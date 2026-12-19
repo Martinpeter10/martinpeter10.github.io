@@ -44,6 +44,47 @@ export SB_TOKEN=sbp_...
 export DJ_PUBLISHABLE=sb_publishable_...
 ```
 
+## today.mjs - not played / in progress / played, with no new state
+
+```sh
+node today.mjs                 # signed out
+node today.mjs --signed-in     # also: another device's progress, favorites + marks sync, sign-out restore
+```
+
+Opens the **real** games and asks `DJToday` what it thinks, because the trap
+is a game that saves a fresh board the moment the page opens (Themedle, Liar's
+Dice, Net Zero, Shut the Box): opening one must still read "not played", and
+one real move must turn it into "in progress". The signed-in half touches only
+the autotest account's rows and deletes them afterwards.
+
+## home.mjs - the v4.0.0 home page, driven like a player
+
+Heading and cassette name the puzzle day; Side A status and Up next; all ten
+finished; Side B marks set by following a link (and a drawer link) and cleared
+by the Played tag; hearts; **drag-to-reorder by the handle**, arrow-key
+reorder, remove; adding a custom link (a `javascript:` one is refused, and a
+name with markup is shown as text); the mobile drawer's Escape / backdrop /
+focus handling.
+
+## yearreview.mjs - "Your <year> in DailyJamm"
+
+Seeds a small known year for the autotest account (our games as `scores`,
+other sites as `linked_marks`, one play 400 days ago that must count only in
+the lifetime line) and opens the dev preview (`?yearreview=<this year>`) to
+check the page states it exactly: the title's year, totals, streaks,
+most-played order, a highlight, January-to-December month bars. Then, with
+no preview, the real season: the one-line teaser between seasons, the
+season dates (Dec 1 - Jan 15, never before 2027) and the year the teaser
+promises. Also hidden signed out, and no sideways scroll on a phone. Needs
+`SB_TOKEN`; the preview only works on dev and localhost.
+
+## curated.mjs - the catalog and every drawer agree
+
+No browser. `assets/js/catalog.js` is the one list of games; this checks its
+shape (strict JSON, unique slugs, covers exist, alphabetical linked games,
+release-ordered originals) and that every page's generated drawer still
+matches it - i.e. nobody hand-edited a page or forgot `tools/build.py`.
+
 ## games.mjs - plays each game, several ways
 
 ```sh

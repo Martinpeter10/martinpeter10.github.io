@@ -52,9 +52,9 @@ window.DJUtils = (function () {
     el.textContent = '';
     rows.forEach(function (r) {
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1f2937';
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1a1a1d';
       const lbl = document.createElement('span');
-      lbl.style.cssText = 'color:#9ca3af;font-size:13px';
+      lbl.style.cssText = 'color:#8e8e95;font-size:13px';
       lbl.textContent = r.label;
       const val = document.createElement('span');
       val.style.cssText = 'font-weight:800;font-size:15px;color:' + (r.color || '#fff');
@@ -87,8 +87,8 @@ window.DJUtils = (function () {
     const RAMP  = ['#4ade80','#86efac','#fbbf24','#fb923c','#f87171','#ef4444','#dc2626','#b91c1c'];
 
     const hdr = document.createElement('div');
-    hdr.style.cssText = 'font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;' +
-                        'letter-spacing:0.07em;margin:14px 0 8px;padding-top:14px;border-top:1px solid #1f2937';
+    hdr.style.cssText = 'font-size:11px;font-weight:700;color:#6e6e76;text-transform:uppercase;' +
+                        'letter-spacing:0.07em;margin:14px 0 8px;padding-top:14px;border-top:1px solid #1a1a1d';
     hdr.textContent = 'Guess Distribution';
     el.appendChild(hdr);
 
@@ -96,7 +96,7 @@ window.DJUtils = (function () {
       var isLoss  = i === wins;
       var label   = isLoss ? '✗' : String(i + 1);
       var rampIdx = Math.min(i, RAMP.length - 1);
-      var color   = isLoss ? '#4b5563' : RAMP[rampIdx];
+      var color   = isLoss ? '#3a3a40' : RAMP[rampIdx];
       var pct     = Math.round((count / max) * 100);
 
       var row = document.createElement('div');
@@ -104,11 +104,11 @@ window.DJUtils = (function () {
 
       var lbl = document.createElement('div');
       lbl.style.cssText = 'width:16px;text-align:right;font-size:12px;font-weight:800;flex-shrink:0;color:' +
-                          (isLoss ? '#6b7280' : '#d1d5db');
+                          (isLoss ? '#6e6e76' : '#d1d5db');
       lbl.textContent = label;
 
       var track = document.createElement('div');
-      track.style.cssText = 'flex:1;background:#111827;border-radius:4px;height:22px;overflow:hidden';
+      track.style.cssText = 'flex:1;background:#121214;border-radius:4px;height:22px;overflow:hidden';
 
       var bar = document.createElement('div');
       bar.style.cssText = 'height:100%;border-radius:4px;display:flex;align-items:center;padding:0 7px;' +
