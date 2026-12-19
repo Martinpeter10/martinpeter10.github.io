@@ -215,6 +215,14 @@ async function holdle(browser) {
              || document.querySelectorAll('#hd-player-cards > *').length,
       hole: live ? live.playerHole.map((c) => c.rank + c.suit[0]).join(' ') : '',
       pot: live ? live.pot : -1,
+      // Every opponent who was dealt in must show two cards, FACE DOWN - a
+      // resume once left their seats empty until the showdown.
+      ai: live ? (live.ais || []).map((a, i) => {
+        const seat = document.getElementById('hd-ai-seat-' + i);
+        const cs = seat ? seat.querySelectorAll('.hd-ai-cards .hd-card') : [];
+        return { dealt: (a.hole || []).length === 2, n: cs.length,
+                 down: [...cs].every((c) => c.classList.contains('hd-card-back')) };
+      }) : [],
     };
   });
 
@@ -225,6 +233,8 @@ async function holdle(browser) {
   check('the same hole cards came back', r.hole === holeBefore, `${holeBefore} vs ${r.hole}`);
   check('the pot survived', r.pot === potBefore, `${potBefore} -> ${r.pot}`);
   check('the hand is on the table', r.cards >= 2, `cards=${r.cards}`);
+  check('the opponents\' cards are back on the table, face down',
+    r.ai.length > 0 && r.ai.every((x) => !x.dealt || (x.n === 2 && x.down)), JSON.stringify(r.ai));
   check('no uncaught errors', errors.length === 0, errors.slice(0, 2).join(' | '));
 
   await ctx.close();

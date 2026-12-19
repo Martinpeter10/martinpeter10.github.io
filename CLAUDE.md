@@ -573,6 +573,8 @@ stateful generator seeded per hand - restore the cards without it and the same o
 different decisions. `makeHandRng(seed, skip)` fast-forwards a fresh generator to where the hand
 left off.
 
+**Resuming must redraw everything the live hand showed, not just the player's.** Holdle's resume re-rendered each opponent's seat, which CLEARS their cards, and only the original deal draws them - so a resumed hand showed empty seats until the showdown flipped them. `resumeHand` now redraws every opponent's two cards face down (greyed if folded); `tests/redo.mjs` checks it.
+
 **Resuming does not re-animate.** The cards are known; re-dealing them suggests the outcome is
 still open. Roulettedle settles the saved pocket immediately rather than re-spinning the wheel -
 the ball had already landed as far as the game was concerned.
@@ -1128,6 +1130,8 @@ Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showI
 **CSS**: `styles.css` under `/* ── Favorites` (sidebar list, hearts, dialogs, intro demo - an 8s loop of a row being hearted then dragged; honours `prefers-reduced-motion`).
 
 ## Game-Specific Notes
+
+**The chip games' "Welcome Back!" bonus pop-up** (`#bj-daily-modal`, `#hd-daily-modal`, `#rl-daily-modal`) is padded by `--dj-side` on desktop, so it centres in the play area rather than across the sidebar too.
 
 ### Themedle (`/themedle/`, `/assets/js/main.js`)
 
