@@ -126,7 +126,7 @@ console.log(`\nhome page  ${BASE}\n`);
   const navAt = () => p.evaluate(() => { const s = document.getElementById('fav-menu-sec'), o = document.querySelector('#drawer [data-sec="originals"]');
     return { above: !!(s.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING), h: s.offsetHeight }; });
   const nav0 = await navAt();
-  check('empty playlist: its hint sits below our games, at the reserved 118px', !nav0.above && nav0.h === 118, JSON.stringify(nav0));
+  check('empty playlist: still ABOVE our games (it never moves), at the reserved 118px', nav0.above && nav0.h === 118, JSON.stringify(nav0));
   check('no favorites: the playlist is still first, saying how to fill it', await p.evaluate(() => !document.getElementById('side-fav').hidden &&
     getComputedStyle(document.getElementById('side-fav-empty')).display !== 'none' && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
   check('...and the Up next bar\'s hover text says how to make it follow a playlist', await p.evaluate(() => /Heart any game/.test(document.getElementById('up-next').title)));
@@ -135,7 +135,7 @@ console.log(`\nhome page  ${BASE}\n`);
   check('a tapped heart reads pressed', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'true');
   check('sidebar lists them', await p.evaluate(() => [...document.querySelectorAll('#fav-menu-sec .fav-row')].map((r) => r.dataset.id).join()) === 'themedle,wordle,bandle');
   const nav3 = await navAt();
-  check('with tracks, the playlist moves above our games, at exactly 74 + 42n', nav3.above && nav3.h === 74 + 42 * 3, JSON.stringify(nav3));
+  check('with tracks, still above our games, at exactly 74 + 42n', nav3.above && nav3.h === 74 + 42 * 3, JSON.stringify(nav3));
   check('...each track one 40px line, like our games\' links', await p.evaluate(() => [...document.querySelectorAll('#fav-menu-sec .fav-row')].every((r) => r.offsetHeight === 40)));
 
   check('sidebar tracks are plain links: no drag handles, no x', await p.evaluate(() =>
