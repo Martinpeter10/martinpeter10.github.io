@@ -72,20 +72,18 @@ def drawer(cat, page_path, ver):
            link('/', 'Home', page_path == '/'),
            link('/leaderboards/', 'Leaderboards', page_path == '/leaderboards/'),
            '    </div>',
+           # Your playlist (favorites) - ALWAYS first after Home/Leaderboards,
+           # empty or not, as on the home page. The script reserves the slot's
+           # exact height from the saved count, because a browser can paint
+           # before favorites.js arrives. Heights are fixed in styles.css:
+           # 118px empty, 74 + 42n.
+           '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
+           '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+42*n:118)+"px"})()</script>',
            '    <div class="menu-sec" data-sec="originals">',
            f'      <div class="menu-title"><span>DailyJamm originals</span><span class="menu-count">{len(cat["originals"])}</span></div>']
     for g in cat['originals']:
         out.append(link(g['href'], e(g['name']), page_path == g['href'], f' data-game="{g["id"]}"'))
     out += ['    </div>',
-            # Your playlist (favorites). Written here, after our games, where
-            # its empty-state hint lives; with anything on it, the script
-            # below moves it ABOVE our games before first paint (the home page
-            # puts the playlist first too). It also reserves the slot's exact
-            # height from the saved count, because a browser can paint before
-            # favorites.js arrives. Heights are fixed in styles.css: 118px
-            # empty, 74 + 42n. favorites.js keeps the same placement.
-            '    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>',
-            '    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(!s)return;s.style.minHeight=(n?74+42*n:118)+"px";if(n){var o=document.querySelector(\'#drawer [data-sec="originals"]\');if(o)o.parentNode.insertBefore(s,o)}})()</script>',
             '    <div class="menu-sec" data-sec="linked">',
             f'      <div class="menu-title"><span>Daily games we love</span><span class="menu-count">{len(cat["linked"])}</span></div>']
     for g in cat['linked']:

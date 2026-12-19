@@ -259,16 +259,10 @@ window.DJFav = (function () {
     sec.textContent = '';
 
     var list = load();
-    // With anything on it, the playlist sits ABOVE our games (as on the home
-    // page); empty, its hint sits after them. The inline script tools/build.py
-    // writes makes the same choice before first paint.
+    // Always ABOVE our games, empty or not (the markup tools/build.py writes
+    // already puts it there; this only matters if a page was built without it).
     var originals = drawer.querySelector('[data-sec="originals"]');
-    if (originals) {
-      if (list.length) { if (sec.nextElementSibling !== originals) drawer.insertBefore(sec, originals); }
-      else if (originals.nextElementSibling !== sec) originals.insertAdjacentElement('afterend', sec);
-    } else if (!sec.parentNode || sec.parentNode !== drawer) {
-      drawer.appendChild(sec);
-    }
+    if (originals && sec.nextElementSibling !== originals) drawer.insertBefore(sec, originals);
     var title = document.createElement('div');
     title.className = 'menu-title';
     var t = document.createElement('span'); t.textContent = 'Your playlist';
