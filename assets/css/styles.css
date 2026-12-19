@@ -3307,6 +3307,12 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
   .progress-cap{display:inline}
   .progress{flex:1;height:5px}
 }
+/* The chip games' "Welcome Back!" bonus pop-up centres in the PLAY area on
+   desktop, not across the whole window: the backdrop still dims everything,
+   and the card is offset by the sidebar's width. */
+@media (min-width:1024px){
+  #bj-daily-modal,#hd-daily-modal,#rl-daily-modal{padding-left:var(--dj-side)}
+}
 /* Narrow laptops: the Category column gives its 136px to the description,
    which would otherwise run to five lines. Genre is still on every cover. */
 @media (min-width:1024px) and (max-width:1279px){
