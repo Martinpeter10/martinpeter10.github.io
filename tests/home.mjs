@@ -127,7 +127,9 @@ console.log(`\nhome page  ${BASE}\n`);
     return { above: !!(s.compareDocumentPosition(o) & Node.DOCUMENT_POSITION_FOLLOWING), h: s.offsetHeight }; });
   const nav0 = await navAt();
   check('empty playlist: its hint sits below our games, at the reserved 118px', !nav0.above && nav0.h === 118, JSON.stringify(nav0));
-  check('no favorites: no playlist, and the games we love are Disc 2', await p.evaluate(() => document.getElementById('side-fav').hidden && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
+  check('no favorites: the playlist is still first, saying how to fill it', await p.evaluate(() => !document.getElementById('side-fav').hidden &&
+    getComputedStyle(document.getElementById('side-fav-empty')).display !== 'none' && document.querySelector('[data-disc="b"]').textContent === 'DISC 2'));
+  check('...and the Up next bar\'s hover text says how to make it follow a playlist', await p.evaluate(() => /Heart any game/.test(document.getElementById('up-next').title)));
   for (const id of ['themedle', 'wordle', 'bandle']) await p.click(`[data-fav="${id}"]`);
   check('hearts add in the order tapped', JSON.stringify(await favIds(p)) === '["themedle","wordle","bandle"]', JSON.stringify(await favIds(p)));
   check('a tapped heart reads pressed', await p.evaluate(() => document.querySelector('[data-fav="wordle"]').getAttribute('aria-pressed')) === 'true');
@@ -193,6 +195,30 @@ console.log(`\nhome page  ${BASE}\n`);
     check('no page errors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
+}
+
+// ── No jump on load: Disc 1 appears once, where it stays ───────────────────
+// It used to paint first and then get shoved down when home.js drew the
+// playlist above it. home.js is delayed here to make that window obvious.
+for (const [w, n] of [[390, 3], [1440, 3], [390, 0]]) {
+  const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+  await ctx.route('**/assets/js/home.js*', async (r) => { await new Promise((x) => setTimeout(x, 800)); r.continue(); });
+  await ctx.addInitScript((n) => {
+    ['dj_cookie_ok', 'dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((k) => localStorage.setItem(k, '1'));
+    localStorage.setItem('dj_seen_release', '99.0.0');
+    localStorage.setItem('dj_favorites', JSON.stringify(['themedle', 'wordle', 'holdle'].slice(0, n).map((id) => ({ type: 'site', id }))));
+    window.__tops = [];
+    const tick = () => { const a = document.getElementById('side-a');
+      if (a && getComputedStyle(a).visibility === 'visible') window.__tops.push(Math.round(a.getBoundingClientRect().top));
+      if (window.__tops.length < 300) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, n);
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await p.waitForTimeout(300);
+  const tops = [...new Set(await p.evaluate(() => window.__tops))];
+  check(`${w}px, ${n} on the playlist: Disc 1 never moves once it is visible`, tops.length === 1, tops.join(' -> '));
+  await ctx.close();
 }
 
 // ── The playlist and Disc 1 line up, column for column ──────────────────────
@@ -267,7 +293,7 @@ for (const w of [1440, 375]) {
 // ── mobile drawer + favorites strip ────────────────────────────────────────
 {
   const { ctx, p, errors } = await open(390, { dj_favorites: JSON.stringify([{ type:'site', id:'holdle' }]) });
-  check('the playlist shows the favorite', await p.evaluate(() => !document.getElementById('side-fav').hidden && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
+  check('the playlist shows the favorite', await p.evaluate(() => getComputedStyle(document.getElementById('side-fav-empty')).display === 'none' && /Holdle/.test(document.getElementById('side-fav-list').textContent)));
   check('...first on the page, above Disc 1', await p.evaluate(() => !!(document.getElementById('side-fav').compareDocumentPosition(document.getElementById('side-a')) & Node.DOCUMENT_POSITION_FOLLOWING)));
   check('...and the discs never renumber: games we love stay Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   await p.click('.hamburger');
@@ -281,7 +307,8 @@ for (const w of [1440, 375]) {
   check('playlist rows have no heart - they are on it already', await p.evaluate(() => document.querySelectorAll('#side-fav-list .dj-heart').length === 0 && document.querySelectorAll('#side-fav-list .fav-disc-remove').length === 1));
   await p.click('#side-fav-list .fav-disc-remove');
   await p.waitForTimeout(150);
-  check('the red x on the last track hides the playlist', await p.evaluate(() => document.getElementById('side-fav').hidden));
+  check('the red x on the last track brings back the empty-playlist prompt', await p.evaluate(() => !document.getElementById('side-fav').hidden &&
+    getComputedStyle(document.getElementById('side-fav-empty')).display !== 'none' && !document.querySelector('#side-fav-list .row')));
   check('...and the games we love are still Disc 2', await p.evaluate(() => document.querySelector('[data-disc="b"]').textContent) === 'DISC 2');
   check('no page errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
