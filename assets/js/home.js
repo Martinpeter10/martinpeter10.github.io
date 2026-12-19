@@ -283,9 +283,16 @@
   function renderFavDisc() {
     var sec = document.getElementById('side-fav');
     var favs = window.DJFav && DJFav.list ? DJFav.list() : [];
-    sec.hidden = !favs.length;
+    // Always shown now; the classes decide prompt vs tracks (see styles.css).
+    var root = document.documentElement;
+    root.classList.toggle('pl-has', favs.length > 0);
     // The playlist sits above the discs, so Disc 1 and Disc 2 never renumber.
-    if (!favs.length) return;
+    document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
+    if (!favs.length) {
+      document.getElementById('side-fav-list').textContent = '';
+      root.classList.remove('pl-pending');
+      return;
+    }
     document.getElementById('side-fav-count').textContent = favs.length + (favs.length === 1 ? ' game' : ' games');
     var tracked = favs.filter(function (x) { return !x.custom && BYID[x.id]; });
     discProgress('fav', tracked.filter(function (x) {
@@ -309,6 +316,8 @@
       li.appendChild(rm);
       ul.appendChild(li);
     });
+    // Tracks drawn: let the discs below show (they waited, in place).
+    root.classList.remove('pl-pending');
   }
 
   document.getElementById('fav-add').addEventListener('click', function () { if (window.DJFav) DJFav.openModal(); });
@@ -379,6 +388,11 @@
     pb.setAttribute('aria-valuemax', String(items.length));
     bar.setAttribute('aria-label', label.textContent + ': ' + title.textContent + '. ' +
                      done + ' of ' + items.length + ' ' + what + ' played today');
+    // Hover text says what the bar is following - and how to make it follow
+    // your own list when there is none yet.
+    bar.title = Q.playlist
+      ? 'Walking your playlist, in your order. Reorder it above to change what comes next.'
+      : 'Walking our ten games. Heart any game, or add your own link, and this bar will walk your playlist instead.';
   }
 
 

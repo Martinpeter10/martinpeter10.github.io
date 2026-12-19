@@ -35,7 +35,11 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218f">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218g">
+  <!-- Before first paint: does this browser have a playlist? (pl-has), and if
+       so hold the discs back until home.js draws it (pl-pending), so the page
+       never shows Disc 1 and then shoves it down. 1.5s backstop. -->
+  <script>try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l)&&l.length){document.documentElement.classList.add("pl-has","pl-pending");setTimeout(function(){document.documentElement.classList.remove("pl-pending")},1500)}}catch(e){}</script>
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -70,14 +74,14 @@
     "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
   }
   </script>
-  <script src="/assets/js/menu.js?v=20261218f" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218f" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218f" defer></script>
-  <script src="/assets/js/account.js?v=20261218f" defer></script>
-  <script src="/assets/js/store.js?v=20261218f" defer></script>
-  <script src="/assets/js/today.js?v=20261218f" defer></script>
-  <script src="/assets/js/home.js?v=20261218f" defer></script>
-  <script src="/assets/js/notify.js?v=20261218f" defer></script>
+  <script src="/assets/js/menu.js?v=20261218g" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261218g" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261218g" defer></script>
+  <script src="/assets/js/account.js?v=20261218g" defer></script>
+  <script src="/assets/js/store.js?v=20261218g" defer></script>
+  <script src="/assets/js/today.js?v=20261218g" defer></script>
+  <script src="/assets/js/home.js?v=20261218g" defer></script>
+  <script src="/assets/js/notify.js?v=20261218g" defer></script>
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -149,8 +153,8 @@
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218f"></script>
-  <script src="/assets/js/favorites.js?v=20261218f"></script>
+  <script src="/assets/js/catalog.js?v=20261218g"></script>
+  <script src="/assets/js/favorites.js?v=20261218g"></script>
 
   <main class="home" id="main">
     <section class="hero" aria-labelledby="mix-title">
@@ -196,8 +200,10 @@
 
     <p class="home-about">DailyJamm is your dose of daily games. Play <strong>Themedle</strong>, <strong>Chain Link</strong>, <strong>BlackJackdle</strong>, <strong>Spelldle</strong>, <strong>Roulettedle</strong>, <strong>Holdle</strong>, <strong>Liar's Dice</strong>, <strong>Net Zero</strong>, <strong>Shut the Box</strong>, and <strong>Yachtdle</strong> - our original daily games - plus a curated collection of the daily games we love. Tap the heart on any game to build your own playlist!</p>
 
-    <!-- Your playlist: the player's favorites, first on the page; only when there are any. -->
-    <section class="side side-fav" id="side-fav" aria-labelledby="side-fav-h" hidden>
+    <!-- Your playlist: ALWAYS first on the page. Empty, it says how to fill it;
+         with tracks, the discs below wait (html.pl-pending) until home.js has
+         drawn them, so nothing jumps on load. -->
+    <section class="side side-fav" id="side-fav" aria-labelledby="side-fav-h">
       <div class="sec-head side-head">
         <span class="side-badge fav" aria-hidden="true">PLAYLIST</span>
         <h2 id="side-fav-h">Your daily rotation</h2>
@@ -207,6 +213,7 @@
       <p class="side-note">Your list, in your order &middot; <span id="side-fav-count">0 games</span></p>
       <div class="disc-progress fav" id="side-fav-progress"><span class="disc-bar" aria-hidden="true"><span></span></span><span class="disc-count">0 of 0 played</span></div>
       <div class="list-head" aria-hidden="true"><span></span><span>#</span><span>Game</span><span>Category</span><span>Status</span><span>Remove</span></div>
+      <p class="pl-empty" id="side-fav-empty">Nothing here yet. Tap the heart on any game below, or add your own link, and it shows up here - in the order you play them.</p>
       <ol class="list" id="side-fav-list"></ol>
       <!-- The next slot in the list, not a header button (it crowded the
            heading on a phone): a dashed "+" tile where a cover goes. -->
