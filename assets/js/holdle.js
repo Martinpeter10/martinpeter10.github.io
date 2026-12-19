@@ -1272,7 +1272,19 @@ const HDGame = (function () {
     community.forEach((c, i) => renderCommunityCard(i, c));
     renderPlayerCards();
     updatePlayerHandDisplay();
-    todayAIs.forEach((ai, i) => renderAISeat(ai, i));
+    todayAIs.forEach((ai, i) => {
+      renderAISeat(ai, i);
+      // renderAISeat clears the seat; only the original deal draws the
+      // opponents' cards, so a resumed hand showed none until the showdown
+      // flipped them. Put them back face down - greyed if that opponent had
+      // already folded, exactly as the live hand showed them. (beginStreet
+      // below never deals, so this cannot double them up.)
+      renderAICards(ai, i, false);
+      if (ai.folded) {
+        const cEl = $('hd-ai-seat-' + i) && $('hd-ai-seat-' + i).querySelector('.hd-ai-cards');
+        if (cEl) cEl.classList.add('hd-cards-folded');
+      }
+    });
     updatePot();
     updateChipDisplay();
     setStreetLabel(street === 'preflop' ? 'PRE-FLOP' : street.toUpperCase());
