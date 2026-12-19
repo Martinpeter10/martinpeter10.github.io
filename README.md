@@ -194,7 +194,7 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 Full release notes are also available at [dailyjamm.com/releases](https://dailyjamm.com/releases/).
 
-### v4.0.0 - 2026-12-14
+### v4.0.0 - 2026-12-18
 
 **A whole new look: your DailyJamm for today**
 
