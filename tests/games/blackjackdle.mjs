@@ -26,7 +26,9 @@ export async function ready(page) {
 
 /** Dismiss the daily-bonus welcome if it is showing. */
 async function clearOverlays(page) {
-  for (const sel of ['#bj-welcome-ok', '#bj-welcome button', '.bj-welcome button']) {
+  // #bj-daily-close is the real one (the welcome-with-bonus modal, #bj-daily-modal);
+  // the others were older names the page no longer uses.
+  for (const sel of ['#bj-daily-close', '#bj-welcome-ok', '#bj-welcome button', '.bj-welcome button']) {
     const el = await page.$(sel);
     if (el && await el.isVisible()) { await el.click(); await page.waitForTimeout(500); return; }
   }
@@ -47,7 +49,9 @@ async function playOneHand(page, bet = 10) {
   // Stand immediately. The simplest legal action, and it keeps the test about
   // wiring rather than about playing well.
   for (let i = 0; i < 3; i++) {
-    const stand = await page.$('#bj-btn-stand');
+    // The page's button is #bj-btn-stay ("Stay"); #bj-btn-stand never existed
+    // on it, so the first hand never ended and the session timed out.
+    const stand = await page.$('#bj-btn-stay, #bj-btn-stand');
     if (stand && await stand.isVisible() && await stand.isEnabled()) {
       await stand.click();
       break;
@@ -64,7 +68,11 @@ export async function play(page, plan) {
     if (done) break;                          // went broke early
     await playOneHand(page, bet);
   }
-  await page.waitForTimeout(1500);
+  // Wait for the results panel itself, not a fixed delay: a slow dealer
+  // animation once let the test read the panel's placeholder stack (1000)
+  // before the real one was written, a false failure on tst.
+  await page.waitForSelector('#bj-results:not(.hidden), #bj-broke:not(.hidden)', { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(500);
 }
 
 /** What the player was shown. The database must agree with exactly this. */

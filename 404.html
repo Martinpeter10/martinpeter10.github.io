@@ -7,8 +7,12 @@
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261023a">
+  <link rel="icon" href="/assets/img/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
@@ -35,15 +39,15 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <style>
-    body { background: #1a1a2e; color: #fff; font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; padding: 2rem; }
-    .logo { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, #45b7d1, #2ecc71); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1.5rem; text-decoration: none; }
-    .code { font-size: 6rem; font-weight: 900; line-height: 1; background: linear-gradient(135deg, #45b7d1, #2ecc71); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    body { background: #0a0a0b; color: #fff; font-family: var(--dj-font-body); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; padding: 2rem; }
+    .logo { font-size: 2rem; font-weight: 900; color:#f2f2f2; margin-bottom: 1.5rem; text-decoration: none; }
+    .code { font-size: 6rem; font-weight: 900; line-height: 1; color:#f2f2f2; }
     h1 { font-size: 1.5rem; font-weight: 800; margin: 0.5rem 0 0.75rem; }
-    p { color: #b8b8d1; margin-bottom: 2rem; max-width: 360px; line-height: 1.6; }
-    .btn { display: inline-block; background: linear-gradient(135deg, #45b7d1, #2ecc71); color: #1a1a2e; font-weight: 800; padding: 0.75rem 2rem; border-radius: 10px; text-decoration: none; font-size: 1rem; transition: opacity 0.15s; }
+    p { color: #b3b3ba; margin-bottom: 2rem; max-width: 360px; line-height: 1.6; }
+    .btn { display: inline-block; background: #2ecc71; color: #0a0a0b; font-weight: 800; padding: 0.75rem 2rem; border-radius: 10px; text-decoration: none; font-size: 1rem; transition: opacity 0.15s; }
     .btn:hover { opacity: 0.85; }
     .games { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
-    .game-link { color: #b8b8d1; text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0.9rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; transition: all 0.15s; }
+    .game-link { color: #b3b3ba; text-decoration: none; font-size: 0.875rem; padding: 0.4rem 0.9rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; transition: all 0.15s; }
     .game-link:hover { color: #fff; border-color: #2ecc71; }
   </style>
 </head>

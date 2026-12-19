@@ -144,6 +144,7 @@ DailyJamm also curates a collection of other daily games we love:
 
 - [Akari](https://dailyakari.com/) - Daily logic puzzle, light up each cell
 - [Bandle](https://bandle.app/) - Guess the song by progressively adding instruments
+- [Bracket City](https://www.theatlantic.com/games/bracket-city/) - Solve the clues nested inside brackets, inside out
 - [Circuits](https://www.puzzmo.com/play/circuits/) - Connect compound words with guesses
 - [Connections](https://www.nytimes.com/games/connections) - Group words that share a theme
 - [Contexto](https://contexto.me/en/) - Find the secret word by semantic guessing
@@ -152,15 +153,15 @@ DailyJamm also curates a collection of other daily games we love:
 - [Daily Dozen](https://dailydozentrivia.com/) - 12 daily trivia questions
 - [Framed](https://framed.wtf/) - Identify the movie from a single frame at a time
 - [Guess the Game](https://guessthe.game/) - Name the video game from hints
-- [Heardle](https://heardlewordle.io/) - Guess the song from short clips
 - [Linxicon](https://linxicon.com/) - Link two keywords with guesses
 - [Minecraftle](https://minecraftle.zachmanson.com/) - Guess the daily crafted item
 - [Pips](https://www.nytimes.com/games/pips) - Place the dominos in the correct orientation
 - [Raddle](https://raddle.quest/) - Solve a daily word ladder puzzle
+- [Scrandle](https://scrandle.com/) - Pick which dish people rated higher, ten pairs a day
 - [Songless](https://lessgames.com/songless) - Guess the song in short clips
 - [Spelling Bee](https://www.nytimes.com/puzzles/spelling-bee) - Make as many words as you can
 - [Spotle](https://spotle.io/) - Guess the artist using Spotify-style clues
-- [Taylor Swift Heardle](https://heardlewordle.io/taylor-swift-heardle) - Guess the Taylor Swift song
+- [Swiftle](https://www.techyonic.co/swiftle) - Guess the Taylor Swift song
 - [Wordle](https://www.nytimes.com/games/wordle/index.html) - The OG word-guessing game
 
 ---
@@ -192,6 +193,30 @@ Press `Ctrl+C` in the terminal to stop the server.
 ## Releases
 
 Full release notes are also available at [dailyjamm.com/releases](https://dailyjamm.com/releases/).
+
+### v4.0.0 - 2026-12-18
+
+**A whole new look: your DailyJamm for today**
+
+> Thank you. 2026 has been our first full year of DailyJamm, and every piece of feedback you sent, every streak you kept and every friend you brought along shaped this release - it is why your playlist now comes first. DailyJamm started as our passion project, and it still is. We will keep building meaningful updates and growing alongside you.
+
+- **A whole new look.** DailyJamm has been redesigned from top to bottom - every page, every game, every pop-up - with a darker, cleaner style, new fonts and new art for every game: illustrated covers for our ten, and an icon on a record sleeve for each game we love elsewhere, coloured by kind of game - pink for music, blue for word puzzles, teal for cards and casino, yellow for dice and so on.
+- **Your DailyJamm for today.** The home page is now today's mix, named for the day ("Tuesday Jamm"). Your playlist comes first, whenever you have one; then Disc 1, our ten games in order, with whether you have played each one today; then Disc 2, the daily games we love from around the web, each with a short description. Each day of the week gets its own colour on the cassette.
+- **See where you are at a glance.** Each disc shows how many of its games you have played today. Every one of our games shows Played, In progress, or an empty circle if you have not played it yet. A game you only opened does not count - you have to make a move. Signed in, a game you played on another device shows as played here too.
+- **Up next.** A bar at the bottom of the home page points at the next game you have not finished - in your playlist's order if you have one, otherwise our ten games - with today's progress. Finish all ten and it says so.
+- **Games on other sites get a Played mark.** Open Wordle, Bandle or any of the others from DailyJamm and we mark it played for today. Tapped one by mistake? Tap Played to clear it. These marks reset at your own midnight, the same as those sites.
+- **Hearts instead of stars.** Tap the heart on any game to add it to Your playlist.
+- **Your playlist, your order.** Drag the handle on any track to move it - on the home page or in the menu; the two stay in step - or use the arrow keys. The red x removes one. You can still add a link to any daily game on the web, from any page now, not just the home page.
+- **Your playlist follows you.** Signed in, your playlist is saved to your account and appears on every device. The first time you sign in, the list already in that browser becomes your account's list.
+- **A menu that stays put on bigger screens.** On a laptop or desktop the menu is now a sidebar that is always there: your playlist (when you have one), then our games, then the games we love, each section in its own colour, with a note beside each of our games you have already played today.
+- **Your year in review is coming.** From now on, every game you finish - ours, and the ones you open elsewhere from DailyJamm - counts toward "Your 2027 in DailyJamm", a look back at your whole year that opens on the leaderboards page in December 2027. It is visible only to you.
+- **New puzzles, in your time.** The home page tells you when the next puzzles arrive in your own time zone.
+- **Two new games we love: Bracket City and Scrandle.** Bracket City is The Atlantic's puzzle of clues nested inside brackets; in Scrandle you pick which dish people rated higher.
+- Taylor Swift Heardle is now Swiftle, at its new home, and Heardle has been removed. If you had Heardle in your playlist, it will drop off.
+- **A new icon.** The headphones "dj" logo, in your browser tab and on your home screen if you add DailyJamm to it.
+- Fixed: signing in for the first time now carries over the stats this browser already had, so your history follows you to your account instead of starting from zero.
+- **A new About page** explaining where DailyJamm is headed: built around you first, with your playlist as the main way to play and a year in review each December from 2027 - while we keep making our own games too.
+- Privacy Policy and Terms of Service updated to explain that, signed in, your playlist and the games you have marked as played are stored with your account (visible only to you), and played marks for other sites are now kept for 13 months so they can count in your year in review.
 
 ### v3.5.1 - 2026-11-09
 

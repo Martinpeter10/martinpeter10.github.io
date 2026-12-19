@@ -19,7 +19,8 @@
 // hides itself on /leaderboards/, and the account button removes itself when
 // the backend is unreachable.
 import { chromium } from 'playwright';
-const B = 'https://dev.dailyjamm.com';
+const _bi = process.argv.indexOf('--base');
+const B = _bi === -1 ? 'https://dev.dailyjamm.com' : process.argv[_bi + 1];
 const EDGE_MAX = 32;          // header side padding; nothing should exceed it
 const PAGES = ['', 'leaderboards', 'about', 'releases', 'terms', 'privacy', 'chainlink', 'yachtdle'];
 const SIZES = [[390, 844, 'mobile'], [1280, 800, 'desktop']];

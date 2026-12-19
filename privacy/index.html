@@ -7,8 +7,12 @@
   <meta name="description" content="Privacy Policy for DailyJamm - how we handle data, cookies, and analytics." />
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://dailyjamm.com/privacy/" />
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261023a">
+  <link rel="icon" href="/assets/img/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?v=3">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -18,9 +22,9 @@
   <meta property="og:description" content="Privacy Policy for DailyJamm." />
   <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
 
-  <meta name="theme-color" content="#1a1a2e" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1a2e" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1a1a2e" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0b" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a0a0b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -50,30 +54,34 @@
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/assets/js/tw-config.js?v=20261218h"></script>
 
   <style>
-    body { background: #111827; color: #f9fafb; font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+    /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
+       injected AFTER this block and, at equal specificity, flattened every
+       heading and paragraph (h1 at 16px, no paragraph spacing). */
+    body { background: var(--dj-surface); color: var(--dj-ink); font-family: var(--dj-font-body); }
     .page-wrap { max-width: 680px; margin: 0 auto; padding: 4.5rem 1.5rem 3rem; }
-    h1 { font-size: 2rem; font-weight: 900; margin-bottom: .25rem; }
-    .updated { font-size: .8rem; color: #6b7280; margin-bottom: 2rem; }
-    h2 { font-size: 1.1rem; font-weight: 700; color: #10b981; margin: 0 0 .5rem; border-top: 1px dashed rgba(255,255,255,.08); padding-top: 1.75rem; margin-top: 2.5rem; }
-    p  { color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; }
-    ul { color: #cbd5e1; line-height: 1.7; margin-bottom: 1rem; padding-left: 1.25rem; list-style: disc; }
-    a  { color: #10b981; text-decoration: underline; }
-    a:hover { color: #34d399; }
-    .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6b7280; text-decoration: none; }
-    .back:hover { color: #fff; }
-    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6b7280; text-align: center; font-size: .8rem; }
-    footer a { color: #6b7280; }
-    footer a:hover { color: #fff; }
+    .page-wrap h1 { font-size: 2rem; font-weight: 900; margin-bottom: .25rem; }
+    .page-wrap .updated { font-size: .8rem; color: #6e6e76; margin-bottom: 2rem; }
+    .page-wrap h2 { font-size: 1.1rem; font-weight: 700; color: #2ecc71; margin: 0 0 .5rem; border-top: 1px dashed rgba(255,255,255,.08); padding-top: 1.75rem; margin-top: 2.5rem; }
+    .page-wrap p { color: #b3b3ba; line-height: 1.7; margin-bottom: 1rem; }
+    .page-wrap ul { color: #b3b3ba; line-height: 1.7; margin-bottom: 1rem; padding-left: 1.25rem; list-style: disc; }
+    .page-wrap a { color: #2ecc71; text-decoration: underline; }
+    .page-wrap a:hover { color: #34d399; }
+    .page-wrap .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6e6e76; text-decoration: none; }
+    .page-wrap .back:hover { color: #fff; }
+    .page-wrap footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6e6e76; text-align: center; font-size: .8rem; }
+    .page-wrap footer a { color: #6e6e76; }
+    .page-wrap footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261023a" defer></script>
-  <script src="/assets/js/favorites.js?v=20261023a" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261023a" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261023a" defer></script>
-  <script src="/assets/js/account.js?v=20261023a" defer></script>
-  <script src="/assets/js/store.js?v=20261023a" defer></script>
-  <script src="/assets/js/notify.js?v=20261023a" defer></script>
+  <script src="/assets/js/menu.js?v=20261218h" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
+  <script src="/assets/js/account.js?v=20261218h" defer></script>
+  <script src="/assets/js/store.js?v=20261218h" defer></script>
+  <script src="/assets/js/today.js?v=20261218h" defer></script>
+  <script src="/assets/js/notify.js?v=20261218h" defer></script>
 </head>
 <body>
 
@@ -88,63 +96,76 @@
     <a href="/" class="site-brand">DailyJamm</a>
   </header>
   <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
-  <nav id="drawer" class="drawer" role="navigation" aria-label="Main">
-    <a class="menu-link" href="/" onclick="closeMenu()" style="margin-bottom:1rem;font-weight:700;color:#fff">Home</a>
-    <div class="menu-sec">
-      <div class="menu-title">Our Games</div>
-      <a class="menu-link" href="/themedle/">Themedle</a>
-      <a class="menu-link" href="/chainlink/">Chain Link</a>
-      <a class="menu-link" href="/blackjackdle/">BlackJackdle</a>
-      <a class="menu-link" href="/spelldle/">Spelldle</a>
-      <a class="menu-link" href="/roulettedle/">Roulettedle</a>
-      <a class="menu-link" href="/holdle/">Holdle</a>
-      <a class="menu-link" href="/liarsdice/">Liar's Dice</a>
-      <a class="menu-link" href="/netzero/">Net Zero</a>
-      <a class="menu-link" href="/shutthebox/">Shut the Box</a>
-      <a class="menu-link" href="/yachtdle/">Yachtdle</a>
+  <nav id="drawer" class="drawer" aria-label="Site">
+    <div class="drawer-head">
+      <a href="/" class="drawer-logo">DailyJamm</a>
+      <button class="drawer-close" type="button" aria-label="Close menu" onclick="closeMenu()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
-    <div class="menu-sec">
-      <div class="menu-title">Our Favorite Games</div>
-      <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer">Akari</a>
-      <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer">Bandle</a>
-      <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer">Circuits</a>
-      <a class="menu-link" href="https://dialed.gg/color2" target="_blank" rel="noopener noreferrer">Color-Toon</a>
-      <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer">Connections</a>
-      <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer">Costcodle</a>
-      <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer">Cross|word</a>
-      <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer">Daily Dozen</a>
-      <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer">Framed</a>
-      <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer">Guess the Game</a>
-      <a class="menu-link" href="https://heardlewordle.io/" target="_blank" rel="noopener noreferrer">Heardle</a>
-      <a class="menu-link" href="https://krillion.io/" target="_blank" rel="noopener noreferrer">Krillion</a>
-      <a class="menu-link" href="https://magnitudle.com/size-it-up" target="_blank" rel="noopener noreferrer">Magnitudle</a>
-      <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer">Minecraftle</a>
-      <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer">Pips</a>
-      <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer">Raddle</a>
-      <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer">Songless</a>
-      <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer">Spotle</a>
-      <a class="menu-link" href="https://heardlewordle.io/taylor-swift-heardle" target="_blank" rel="noopener noreferrer">Taylor Swift Heardle</a>
-      <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a>
+    <div class="menu-sec menu-main">
+    <a class="menu-link" href="/">Home</a>
+    <a class="menu-link" href="/leaderboards/">Leaderboards</a>
     </div>
-    <div class="menu-sec">
+    <div class="menu-sec fav-sec" id="fav-menu-sec"></div>
+    <script>(function(){var n=0;try{var l=JSON.parse(localStorage.getItem("dj_favorites"));if(Array.isArray(l))n=l.length}catch(e){}var s=document.getElementById("fav-menu-sec");if(s)s.style.minHeight=(n?74+42*n:118)+"px"})()</script>
+    <div class="menu-sec" data-sec="originals">
+      <div class="menu-title"><span>DailyJamm originals</span><span class="menu-count">10</span></div>
+    <a class="menu-link" href="/themedle/" data-game="themedle">Themedle</a>
+    <a class="menu-link" href="/chainlink/" data-game="chainlink">Chain Link</a>
+    <a class="menu-link" href="/blackjackdle/" data-game="blackjackdle">BlackJackdle</a>
+    <a class="menu-link" href="/spelldle/" data-game="spelldle">Spelldle</a>
+    <a class="menu-link" href="/roulettedle/" data-game="roulettedle">Roulettedle</a>
+    <a class="menu-link" href="/holdle/" data-game="holdle">Holdle</a>
+    <a class="menu-link" href="/liarsdice/" data-game="liarsdice">Liar&#x27;s Dice</a>
+    <a class="menu-link" href="/netzero/" data-game="netzero">Net Zero</a>
+    <a class="menu-link" href="/shutthebox/" data-game="shutthebox">Shut the Box</a>
+    <a class="menu-link" href="/yachtdle/" data-game="yachtdle">Yachtdle</a>
+    </div>
+    <div class="menu-sec" data-sec="linked">
+      <div class="menu-title"><span>Daily games we love</span><span class="menu-count">21</span></div>
+    <a class="menu-link" href="https://dailyakari.com/" target="_blank" rel="noopener noreferrer" data-linked="akari">Akari<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens dailyakari.com in a new tab)</span></a>
+    <a class="menu-link" href="https://bandle.app/" target="_blank" rel="noopener noreferrer" data-linked="bandle">Bandle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens bandle.app in a new tab)</span></a>
+    <a class="menu-link" href="https://www.theatlantic.com/games/bracket-city/" target="_blank" rel="noopener noreferrer" data-linked="bracketcity">Bracket City<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens theatlantic.com in a new tab)</span></a>
+    <a class="menu-link" href="https://www.puzzmo.com/play/circuits/" target="_blank" rel="noopener noreferrer" data-linked="circuits">Circuits<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens puzzmo.com in a new tab)</span></a>
+    <a class="menu-link" href="https://dialed.gg/color2" target="_blank" rel="noopener noreferrer" data-linked="colortoon">Color-Toon<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens dialed.gg in a new tab)</span></a>
+    <a class="menu-link" href="https://www.nytimes.com/games/connections" target="_blank" rel="noopener noreferrer" data-linked="connections">Connections<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens nytimes.com in a new tab)</span></a>
+    <a class="menu-link" href="https://costcodle.com/" target="_blank" rel="noopener noreferrer" data-linked="costcodle">Costcodle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens costcodle.com in a new tab)</span></a>
+    <a class="menu-link" href="https://www.puzzmo.com/play/crossword/" target="_blank" rel="noopener noreferrer" data-linked="crossword">Cross|word<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens puzzmo.com in a new tab)</span></a>
+    <a class="menu-link" href="https://dailydozentrivia.com/" target="_blank" rel="noopener noreferrer" data-linked="dailydozen">Daily Dozen<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens dailydozentrivia.com in a new tab)</span></a>
+    <a class="menu-link" href="https://framed.wtf/" target="_blank" rel="noopener noreferrer" data-linked="framed">Framed<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens framed.wtf in a new tab)</span></a>
+    <a class="menu-link" href="https://guessthe.game/" target="_blank" rel="noopener noreferrer" data-linked="guessthegame">Guess the Game<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens guessthe.game in a new tab)</span></a>
+    <a class="menu-link" href="https://krillion.io/" target="_blank" rel="noopener noreferrer" data-linked="krillion">Krillion<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens krillion.io in a new tab)</span></a>
+    <a class="menu-link" href="https://magnitudle.com/size-it-up" target="_blank" rel="noopener noreferrer" data-linked="magnitudle">Magnitudle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens magnitudle.com in a new tab)</span></a>
+    <a class="menu-link" href="https://minecraftle.zachmanson.com/" target="_blank" rel="noopener noreferrer" data-linked="minecraftle">Minecraftle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens zachmanson.com in a new tab)</span></a>
+    <a class="menu-link" href="https://www.nytimes.com/games/pips" target="_blank" rel="noopener noreferrer" data-linked="pips">Pips<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens nytimes.com in a new tab)</span></a>
+    <a class="menu-link" href="https://raddle.quest/" target="_blank" rel="noopener noreferrer" data-linked="raddle">Raddle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens raddle.quest in a new tab)</span></a>
+    <a class="menu-link" href="https://scrandle.com/" target="_blank" rel="noopener noreferrer" data-linked="scrandle">Scrandle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens scrandle.com in a new tab)</span></a>
+    <a class="menu-link" href="https://lessgames.com/songless" target="_blank" rel="noopener noreferrer" data-linked="songless">Songless<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens lessgames.com in a new tab)</span></a>
+    <a class="menu-link" href="https://spotle.io/" target="_blank" rel="noopener noreferrer" data-linked="spotle">Spotle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens spotle.io in a new tab)</span></a>
+    <a class="menu-link" href="https://www.techyonic.co/swiftle" target="_blank" rel="noopener noreferrer" data-linked="tsheardle">Swiftle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens techyonic.co in a new tab)</span></a>
+    <a class="menu-link" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer" data-linked="wordle">Wordle<span class="menu-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens nytimes.com in a new tab)</span></a>
+    </div>
+    <div class="menu-sec" data-sec="info">
       <div class="menu-title">Info</div>
-      <a class="menu-link" href="/leaderboards/">Leaderboards</a>
-      <a class="menu-link" href="/about/">About</a>
-      <a class="menu-link" href="/releases/">Releases</a>
-      <a class="menu-link" href="/terms/">Terms of Service</a>
-      <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <a class="menu-link" href="/about/">About</a>
+    <a class="menu-link" href="/releases/">Releases</a>
+    <a class="menu-link" href="/terms/">Terms of Service</a>
+    <a class="menu-link" href="/privacy/" aria-current="page">Privacy Policy</a>
     </div>
   </nav>
+  <script src="/assets/js/catalog.js?v=20261218h"></script>
+  <script src="/assets/js/favorites.js?v=20261218h"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: November 9, 2026</p>
+    <p class="updated">Last updated: December 17, 2026</p>
 
     <p>This Privacy Policy describes how DailyJamm ("we", "us", or "our") handles information when you visit dailyjamm.com. We take your privacy seriously and keep things simple.</p>
 
     <h2>Information We Collect</h2>
-    <p><strong style="color:#fff">You can play every game without an account.</strong> If you never sign in, we store nothing about you on our servers. Your streaks, scores and progress stay in your browser's <code style="background:#1f2937;padding:1px 4px;border-radius:3px;font-size:.9em">localStorage</code> and are never sent to us.</p>
+    <p><strong style="color:#fff">You can play every game without an account.</strong> If you never sign in, we store nothing about you on our servers. Your streaks, scores, progress, favorites and the games you have marked as played stay in your browser's <code style="background:#1a1a1d;padding:1px 4px;border-radius:3px;font-size:.9em">localStorage</code> and are never sent to us.</p>
     <p>Creating an account is optional. It exists so your scores can follow you between devices and so you can appear on the daily leaderboards.</p>
 
     <h2>If You Sign In With Google</h2>
@@ -163,14 +184,15 @@
 
     <h2>Game Data We Store</h2>
     <p>Once you have an account, we store, for each game: your score for each day you play, the statistics shown in that game's own stats panel (games played, current and best streaks, best and average scores, and game-specific records such as your results against each computer opponent), your progress through the current day's puzzle so you can carry on from another device, and - for the chip games - your chip balance.</p>
-    <p>This is what produces the leaderboards and lets your progress follow you between devices. <strong style="color:#fff">Only your username and your scores are shown to other players</strong>, and only to those who are signed in. Your detailed statistics and daily progress are visible only to you.</p>
+    <p>We also store <strong style="color:#fff">your playlist</strong> (the games you have hearted), in the order you arranged it, including the name and web address of any game you added yourself, and <strong style="color:#fff">which games on other sites you have marked as played</strong>, and on which day. A game on another site is marked as played when you follow our link to it, and you can clear the mark at any time. These marks are kept for 13 months and then deleted. They exist so your list and your day follow you between devices, and so your <strong style="color:#fff">year in review</strong> (&quot;Your 2027 in DailyJamm&quot;), shown on the leaderboards page each December, can count them alongside our games. That review is visible only to you. It also compares how many games are on your playlist with the average player's: only that average is used, it is shown only once enough players have a playlist that no one person's count can be worked out, and no one else's list is ever shown.</p>
+    <p>This is what produces the leaderboards and lets your progress follow you between devices. <strong style="color:#fff">Only your username and your scores are shown to other players</strong>, and only to those who are signed in. Your detailed statistics, daily progress, favorites and played marks are visible only to you.</p>
 
     <h2>Where Your Data Is Stored</h2>
     <p>Account data is stored with <strong style="color:#fff">Supabase</strong>, our database provider, on servers in the United States. Supabase processes this data on our behalf; see the <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>. We do not sell your data or share it with advertisers.</p>
     <p>We keep your account data for as long as your account exists.</p>
 
     <h2>Deleting Your Account</h2>
-    <p>You can ask us to delete your account at any time by emailing us at the address below from the email address on the account. We will delete your profile, username, scores and statistics. This is permanent and cannot be undone.</p>
+    <p>You can ask us to delete your account at any time by emailing us at the address below from the email address on the account. We will delete your profile, username, scores, statistics, favorites and played marks. This is permanent and cannot be undone.</p>
     <p>You may also sign out at any time from the account menu, which removes your session from that device without deleting your data.</p>
 
     <h2>Cookies &amp; Analytics</h2>
@@ -180,7 +202,8 @@
     <p>You can opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>. Microsoft describes how Clarity handles data in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</p>
 
     <h2>Third-Party Links</h2>
-    <p>DailyJamm includes links to third-party game sites (Wordle, Connections, Heardle, etc.). We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before interacting with them.</p>
+    <p>DailyJamm includes links to third-party game sites (Wordle, Connections, Spotle, etc.). We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before interacting with them.</p>
+    <p>When you follow one of these links, we note in your browser - and, if you are signed in, in your account - that you played that game today, so the home page can show it. We do not send that site anything about you: our links to other sites are marked so your browser does not even tell them you came from DailyJamm.</p>
 
     <h2>Children's Privacy</h2>
     <p>DailyJamm is not directed at children under 13. We do not knowingly collect any information from children under 13. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.</p>

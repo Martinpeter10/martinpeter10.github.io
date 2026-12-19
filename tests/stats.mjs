@@ -90,7 +90,14 @@ async function visit(browser, game, { session, prime, clearKeys }) {
   return { local, synced, errors };
 }
 
-function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+// Postgres jsonb does not keep key order (it came back {best, played, ...}),
+// so compare canonically: same keys and values, any order.
+function canon(v) {
+  if (Array.isArray(v)) return v.map(canon);
+  if (v && typeof v === 'object') return Object.keys(v).sort().reduce((o, k) => { o[k] = canon(v[k]); return o; }, {});
+  return v;
+}
+function same(a, b) { return JSON.stringify(canon(a)) === JSON.stringify(canon(b)); }
 
 async function run(browser, game, g, session) {
   console.log(`\n  ${game}`);
