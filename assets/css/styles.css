@@ -3167,6 +3167,14 @@ input[type=range].slider::-moz-range-thumb {
 /* Phone: the playlist keeps its track numbers, and Disc 1 is indented by the
    drag handle's width (34px) so numbers, covers and titles line up top to
    bottom, as on desktop. */
+/* The playlist is always on the page. Empty, it shows a prompt instead of
+   its column heads and progress; with tracks (html.pl-has, set before first
+   paint and kept current by home.js) the reverse. While home.js is drawing
+   the tracks (html.pl-pending), the discs below stay invisible but in place. */
+.pl-empty{margin:4px 0 2px;padding:12px 14px;border:1.5px dashed var(--dj-line-2);border-radius:12px;font-size:.88rem;line-height:1.5;color:var(--dj-muted-2)}
+.pl-has .pl-empty{display:none}
+:root:not(.pl-has) #side-fav-progress,:root:not(.pl-has) #side-fav .list-head{display:none}
+html.pl-pending #side-a,html.pl-pending #side-b,html.pl-pending .home-foot{visibility:hidden}
 .side-fav:not([hidden]) + .side-a{border-top:1px dashed #303036;padding-top:24px}
 .st{display:inline-flex;align-items:center;gap:5px}
 .side-fav .meta-from{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
