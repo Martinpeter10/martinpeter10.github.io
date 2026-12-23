@@ -3,7 +3,7 @@
 -- Regenerate with ./generate.sh after changing the template.
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- DailyJamm - players can delete their own account (v4.1.0).
+-- DailyJamm - players can delete their own account (Dec 2026 privacy patch).
 -- Template; app_tst must be substituted. Regenerate with ./generate.sh
 --
 -- Until now deletion meant emailing us. delete_my_account() removes the

@@ -182,7 +182,7 @@
   };
 })();
 
-// ── Game pop-ups: keyboard and screen-reader behaviour (v4.1.0) ──────────────
+// ── Game pop-ups: keyboard and screen-reader behaviour (Dec 2026 privacy patch) ──────────────
 // Every game's How to Play, Stats and Welcome Back pop-up is a full-screen
 // overlay (`.fixed.inset-0[id$="-modal"]`) shown and hidden by toggling the
 // `hidden` class. None of them moved focus in, kept Tab inside, or said it was

@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════════════════
--- DailyJamm - store only what we need from Google sign-in (v4.1.0).
+-- DailyJamm - store only what we need from Google sign-in (Dec 2026 privacy patch).
 -- Not a template: auth is per PROJECT, so run once on nonprod and once on
 -- prod (prod only after gate-2 approval).
 --
