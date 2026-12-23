@@ -217,6 +217,9 @@ window.DJConsent = (function () {
         var b = panel.querySelector('.is-confirm'); if (b) b.focus();
       }));
     } else {
+      d.appendChild(el('p', 'dj-cpanel-status', signedIn()
+        ? 'This only clears this browser and signs you out here. It does NOT delete your account - use "Delete my account" below for that.'
+        : 'This resets every game in this browser. It cannot be undone.'));
       var r2 = el('div', 'dj-consent-btns');
       r2.appendChild(button('Cancel', '', function () { confirmClear = false; paintPanel(); }));
       r2.appendChild(button('Yes, clear it', 'is-danger is-confirm', clearDevice));

@@ -71,6 +71,7 @@ window.DJAccount = (function () {
   var lastChecked = '';
   var renaming = false;
   var deleting = false;     // the delete-account confirmation is showing
+  var DELETED_KEY = 'dj_account_deleted';   // sessionStorage: show the confirmation after the reload
 
   // ── Small helpers ────────────────────────────────────────────────────────
 
@@ -394,6 +395,9 @@ window.DJAccount = (function () {
         if (window.google && google.accounts && google.accounts.id &&
             google.accounts.id.disableAutoSelect) google.accounts.id.disableAutoSelect();
       } catch (e) {}
+      // Signing out fires SIGNED_OUT, whose handler reloads the page at once,
+      // so the confirmation is shown AFTER that reload (see showDeletedNotice).
+      try { sessionStorage.setItem(DELETED_KEY, '1'); } catch (e) {}
       // The user no longer exists on the server, so sign out locally only.
       return client.auth.signOut({ scope: 'local' }).catch(function () {});
     }).then(function () {
@@ -407,13 +411,9 @@ window.DJAccount = (function () {
       // nothing from the deleted account is left behind.
       if (window.DJStore && DJStore.clearLocal) DJStore.clearLocal();
       paintButton();
-      var body = document.getElementById('dj-acct-body');
-      if (body) {
-        body.textContent = '';
-        body.appendChild(make('p', 'dj-acct-lede',
-          'Your account has been deleted. Thanks for playing - every game still works here without one.'));
-      }
-      setTimeout(function () { location.reload(); }, 2500);
+      // Usually SIGNED_OUT has already started this reload; the notice is
+      // shown on the fresh page by showDeletedNotice().
+      location.reload();
     }).catch(function (e) { onError(e || new Error('failed')); });
   }
 
@@ -1080,7 +1080,28 @@ window.DJAccount = (function () {
 
   // ── Boot ─────────────────────────────────────────────────────────────────
 
+  // After a self-serve deletion the page reloads (SIGNED_OUT); this is where
+  // the player is told it worked. Once, then the flag is gone.
+  function showDeletedNotice() {
+    var flag = null;
+    try { flag = sessionStorage.getItem(DELETED_KEY); sessionStorage.removeItem(DELETED_KEY); } catch (e) {}
+    if (!flag) return;
+    open();
+    var body = document.getElementById('dj-acct-body');
+    if (!body) return;
+    body.textContent = '';
+    body.appendChild(make('p', 'dj-acct-lede',
+      'Your account has been deleted, along with everything we stored for it. Thanks for playing - every game still works here without one.'));
+    var okBtn = make('button', 'dj-acct-secondary', 'OK');
+    okBtn.type = 'button';
+    okBtn.addEventListener('click', close);
+    body.appendChild(okBtn);
+    setTimeout(function () { okBtn.focus(); }, 50);
+  }
+
   function boot() {
+    if (document.readyState !== 'loading') setTimeout(showDeletedNotice, 0);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(showDeletedNotice, 0); });
     // Every exit from boot MUST resolve. DJStore blocks the first paint of
     // every game on this, so an unresolved path is a permanently blank board.
     if (!window.DJConfig) { markResolved(); return; }
