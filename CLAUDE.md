@@ -1126,6 +1126,8 @@ Loaded on **every page**. Exposes `window.DJFav = { openModal, closeModal, showI
 
 ## Game-Specific Notes
 
+**The casino-style games (BlackJackdle, Roulettedle, Holdle) are 18+.** Their pop-ups say "Must be 18+ to play" and the Terms' Entertainment Only section says the same (with 1-800-GAMBLER). A new casino-style game carries both; the 13+ rule is for accounts.
+
 **The chip games' "Welcome Back!" bonus pop-up** (`#bj-daily-modal`, `#hd-daily-modal`, `#rl-daily-modal`) is padded by `--dj-side` on desktop, so it centres in the play area rather than across the sidebar too.
 
 ### Themedle (`/themedle/`, `/assets/js/main.js`)
