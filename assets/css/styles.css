@@ -3423,3 +3423,40 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
    DM Sans descenders (g, p, y) hang below it - Safari cut them off ("Video
    games", "Not played yet"). A real line-height keeps them inside. */
 .row-meta,.fav-name,.fav-tag,.lb-stat-label,.lb-name,.up-next .title,.yr-most-name{line-height:1.45}
+
+/* ── Consent banner + "Cookies & your data" panel (consent.js, v4.1.0) ──
+   On every page. Accept and Decline are the same size and weight: a choice
+   that makes "no" harder to find is not a real choice. */
+.dj-consent{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--dj-panel);border-top:1px solid var(--dj-line);color:var(--dj-muted-2);font-family:var(--dj-font-body);font-size:.8rem;line-height:1.5}
+.dj-consent-text{flex:1 1 420px;max-width:760px}
+.dj-consent-title{margin:0 0 2px;color:var(--dj-ink);font-weight:700;font-size:.9rem}
+.dj-consent-body{margin:0}
+.dj-consent a,.dj-cpanel a{color:var(--dj-brand);text-decoration:underline}
+.dj-consent-btns{display:flex;gap:8px;flex:0 0 auto}
+.dj-consent-btn{min-width:108px;padding:9px 16px;border-radius:10px;border:1px solid var(--dj-brand);background:transparent;color:var(--dj-ink);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.dj-consent-btn:hover{background:var(--dj-panel-3)}
+.dj-consent-btn.is-yes{background:var(--dj-brand);color:#062814}
+.dj-consent-btn.is-yes:hover{background:#3ad87e}
+.dj-consent-btn.is-danger{border-color:#ff6b6b;color:#ffb3b3}
+.dj-consent-btn.is-danger:hover{background:rgba(255,107,107,.1)}
+.dj-consent-btn:focus-visible,.dj-cpanel-close:focus-visible{outline:2px solid var(--dj-ink);outline-offset:2px}
+@media (max-width:520px){.dj-consent-btns{width:100%}.dj-consent-btn{flex:1}}
+.dj-cpanel-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:9100}
+.dj-cpanel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 2rem));max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--dj-panel-2);border:1px solid var(--dj-line);border-radius:16px;color:var(--dj-ink);font-family:var(--dj-font-body);z-index:9101;display:none}
+.dj-cpanel-backdrop.is-open,.dj-cpanel.is-open{display:block}
+.dj-cpanel-head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem .25rem}
+.dj-cpanel-head h2{margin:0;font-size:1.2rem;font-weight:800}
+.dj-cpanel-close{background:transparent;border:none;color:var(--dj-muted-2);font-size:1.6rem;line-height:1;cursor:pointer;padding:0 .25rem}
+.dj-cpanel-body{padding:0 1.5rem 1.25rem}
+.dj-cpanel-sec{padding:14px 0;border-bottom:1px solid var(--dj-line)}
+.dj-cpanel-sec h3{margin:0 0 6px;font-size:.95rem;font-weight:700}
+.dj-cpanel-sec p{margin:0 0 10px;font-size:.85rem;line-height:1.5;color:var(--dj-muted-2)}
+.dj-cpanel-status{color:var(--dj-ink)!important}
+.dj-cpanel-fine{margin:12px 0 0;font-size:.8rem;color:var(--dj-muted)}
+/* The drawer's "Cookies & your data" item is a button that looks like its links. */
+button.menu-link{width:100%;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer}
+/* Account deletion (account.js) */
+.dj-acct-danger{width:100%;padding:.6rem 1rem;border:1px solid rgba(255,107,107,.6);border-radius:10px;background:transparent;color:#ffb3b3;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.dj-acct-danger:hover{background:rgba(255,107,107,.1)}
+.dj-acct-danger:disabled{opacity:.4;cursor:not-allowed}
+.sb-card[role="button"]:focus-visible{outline:2px solid var(--dj-ink);outline-offset:3px}

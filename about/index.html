@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -30,31 +30,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
 
   <style>
     /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
@@ -73,13 +51,14 @@
     .page-wrap footer a { color: #6e6e76; }
     .page-wrap footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body>
 
@@ -150,10 +129,11 @@
     <a class="menu-link" href="/releases/">Releases</a>
     <a class="menu-link" href="/terms/">Terms of Service</a>
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
@@ -172,17 +152,21 @@
     <p><strong style="color:#fff">BlackJackdle</strong> - Daily blackjack with 3 hands per day. Start with 1,000 chips and a daily bonus, then beat the dealer to build your stack.</p>
     <p><strong style="color:#fff">Spelldle</strong> - A daily D&amp;D 5E spell guessing game. Identify the spell in up to 8 tries using hints on level, school, range, components, class, and more.</p>
     <p><strong style="color:#fff">Roulettedle</strong> - Daily American roulette with 3 spins per day. Place bets on numbers, colors, odd/even, dozens, columns, and more - then spin the wheel and see where the ball lands.</p>
-    <p><strong style="color:#fff">Holdle</strong> - Daily Texas Hold'em poker across 3 hands. Face off against 3 randomly selected AI opponents - each with a distinct personality - and see how many chips you can win.</p>
+    <p><strong style="color:#fff">Holdle</strong> - Daily Texas Hold'em poker across 3 hands. Face off against 3 randomly selected computer opponents - each with a distinct personality - and see how many chips you can win.</p>
     <p><strong style="color:#fff">Yachtdle</strong> - The classic five-dice game, one scorecard a day. Roll up to three times a turn, hold the dice you want, then decide which of the 13 boxes to spend the hand on. Every box must be filled, so a bad roll sometimes means taking a zero - and once the last box is done, that is your score for the day.</p>
     <p><strong style="color:#fff">Shut the Box</strong> - The classic pub dice game, one box a day. Roll two dice and flip down any tiles that add up to your roll - take the 7, or 3 and 4, or 1, 2 and 4, whichever leaves you better placed. Shut 7, 8 and 9 and you can drop to a single die. When nothing matches your roll the box closes and the tiles still standing are your score, so lower is better.</p>
-    <p><strong style="color:#fff">Net Zero</strong> - A daily card game played with a stripped-down deck: black cards add, red cards subtract, and the hand closest to zero wins. Draw, or swap with the face-up card on the table, and stand at the right moment against 3 AI opponents - but watch the dice between rounds, because doubles throw every hand out.</p>
-    <p><strong style="color:#fff">Liar's Dice</strong> - The classic dice bluffing game, once a day against 3 AI opponents. Shake your cup, bid on the whole table's dice, and call Liar at the right moment - one wrong call and you're out for the day.</p>
+    <p><strong style="color:#fff">Net Zero</strong> - A daily card game played with a stripped-down deck: black cards add, red cards subtract, and the hand closest to zero wins. Draw, or swap with the face-up card on the table, and stand at the right moment against 3 computer opponents - but watch the dice between rounds, because doubles throw every hand out.</p>
+    <p><strong style="color:#fff">Liar's Dice</strong> - The classic dice bluffing game, once a day against 3 computer opponents. Shake your cup, bid on the whole table's dice, and call Liar at the right moment - one wrong call and you're out for the day.</p>
 
     <h2>Daily games we love</h2>
     <p>Some of the best daily games are made by other people, so we keep a hand-picked list of them right beside ours - word games, music, trivia, movies and more. Each one opens on its own site, and we mark it played for you. Add any of them to your playlist, or add one we have not found yet.</p>
 
     <h2>Our Mission</h2>
     <p>We believe the best daily games are simple, satisfying, and over in a few minutes, and that the best place to play them is the one that fits your day. DailyJamm exists to make that effortless: your games, your order, your year - no downloads, no account required, no friction.</p>
+
+    <h2>How We Build DailyJamm</h2>
+    <p>DailyJamm is made by two people. We use Anthropic's Claude, an AI assistant, to help write code, puzzles and site text, and we review everything before it goes live. Your personal data is never shared with Claude or any other AI service. The computer opponents in our card and dice games are simple rule-based programs, not AI chatbots.</p>
+    <p>Spelldle uses spells from the System Reference Document 5.2 by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (<a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">dndbeyond.com/srd</a>). DailyJamm is not affiliated with Wizards of the Coast.</p>
 
     <h2>Contact</h2>
     <p>Have a suggestion for a game to add to the curated list, feedback on one of our games, or just want to say hi? Reach us at <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
@@ -196,11 +180,5 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
-  <!-- Cookie consent -->
-  <div id="dj-cookie-bar" style="display:none">
-    <span>We use cookies for analytics. <a href="/privacy/">Privacy Policy</a></span>
-    <button onclick="document.getElementById('dj-cookie-bar').style.display='none';localStorage.setItem('dj_cookie_ok','1');djClarity()">Got it</button>
-  </div>
-  <script>if(!localStorage.getItem('dj_cookie_ok'))document.getElementById('dj-cookie-bar').style.display='flex';</script>
 </body>
 </html>

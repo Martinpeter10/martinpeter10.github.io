@@ -28,7 +28,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
   await ctx.addInitScript(() => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');
       localStorage.setItem('rl_seen_howto', '1');
       const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',

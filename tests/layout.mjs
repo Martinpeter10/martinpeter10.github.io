@@ -26,7 +26,7 @@ for (const [w,h,label] of [[375,812,'iPhone-ish 375'],[1280,800,'desktop']]) {
   console.log(`\n  ${label}`);
   const ctx = await b.newContext({ viewport:{width:w,height:h} });
   await ctx.addInitScript(() => { try {
-    localStorage.setItem('dj_cookie_ok','1'); localStorage.setItem('dj_seen_release','99.0.0');
+    localStorage.setItem('dj_consent', 'no'); localStorage.setItem('dj_seen_release','99.0.0');
     localStorage.setItem('dj_seen_favs_intro','1');
     ['td','cl','spd','bj','rl','hd','bf','sb','stb','yc'].forEach(p=>localStorage.setItem(p+'_seen_howto','1'));
   } catch(e){} });

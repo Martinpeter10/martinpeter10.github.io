@@ -79,7 +79,7 @@ async function playChainLink(browser, session) {
       localStorage.setItem(k, v);
       localStorage.removeItem('cl_today');      // force a fresh board
       localStorage.setItem('cl_seen_howto', '1'); // skip the how-to modal
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
     } catch (e) {}
   }, [session.key, session.value]);
 

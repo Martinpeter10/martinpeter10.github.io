@@ -12,17 +12,17 @@ window.DJNotify = (function () {
   'use strict';
 
   var RELEASE = {
-    version: '4.0.0',
-    title: 'A whole new look: your DailyJamm for today',
-    summary: 'A redesign of every page and game, a home page that shows what you have played today, your own playlist of games at the top of the page, in your order, and - signed in - your playlist on every device, counting toward your 2027 year in review.',
+    version: '4.1.0',
+    title: 'Your privacy, your choice',
+    summary: 'Accept or decline analytics on every page, change your mind any time under "Cookies & your data", delete your account yourself, and we now keep less: just your email from Google sign-in. Plus keyboard fixes in every game.',
     // What the bell panel leads with. Optional on future releases: without
     // them the panel falls back to title + summary.
-    headline: 'New year, new us',
-    tagline: "We've rebuilt DailyJamm around you.",
+    headline: 'Your data, your call',
+    tagline: 'Clearer choices, and we keep less.',
     points: [
-      ['heart', 'Your playlist leads the day', 'Heart any game, ours or anyone\'s, and play it in your order.'],
-      ['brand', 'A fresh look for everything', 'Every page, every game, new covers and a cassette for each day.'],
-      ['new',   'Your year in review', 'Every game you finish counts toward December 2027.']
+      ['brand', 'Accept or decline', 'Analytics only run if you say yes - change it any time.'],
+      ['heart', 'Delete your account yourself', 'One button in your profile removes everything.'],
+      ['new',   'We keep less', 'Just your email from Google sign-in - no name, photo or IP address.']
     ]
   };
 
