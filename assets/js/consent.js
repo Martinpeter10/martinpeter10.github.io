@@ -137,8 +137,8 @@ window.DJConsent = (function () {
     var p = el('p', 'dj-consent-body');
     p.appendChild(document.createTextNode(
       'With your OK we use Google Analytics and Microsoft Clarity to learn how the site is used - ' +
-      'pages visited, device type, rough location, and clicks and scrolling (Clarity can replay a visit, ' +
-      'with anything you type hidden). Both set cookies. Nothing runs unless you accept, and every game ' +
+      'pages visited, device type, rough location, and clicks and scrolling. Clarity can also record a visit as a ' +
+      'replay - we only ever use replays to find and fix bugs and problems, and anything you type is hidden. Both set cookies. Nothing runs unless you accept, and every game ' +
       'works the same either way. Signing in is separate: it saves your email, username and progress to your account. '));
     p.appendChild(link('Privacy Policy', '/privacy/'));
     p.appendChild(document.createTextNode(' · '));
@@ -194,7 +194,8 @@ window.DJConsent = (function () {
     var a = section('Analytics cookies');
     a.appendChild(el('p', null,
       'Google Analytics and Microsoft Clarity help us see which games people play and where the site is ' +
-      'confusing, so we can improve it. They are only used on dailyjamm.com.'));
+      'confusing, so we can improve it. Clarity\'s session replays are used only to find and fix bugs and problems. ' +
+      'Both are only used on dailyjamm.com.'));
     a.appendChild(el('p', 'dj-cpanel-status',
       st === 'yes' ? 'Status: on - thank you!' :
       st === 'no'  ? 'Status: off.' :
