@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -30,31 +30,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
 
   <style>
     /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
@@ -71,17 +49,21 @@
     .page-wrap a:hover { color: #34d399; }
     .page-wrap .back { display: inline-block; margin-bottom: 2rem; font-size: .875rem; color: #6e6e76; text-decoration: none; }
     .page-wrap .back:hover { color: #fff; }
+    .page-wrap .pp-btn { padding: .6rem 1.1rem; border-radius: 10px; border: 1px solid #2ecc71; background: transparent; color: #f2f2f2; font-weight: 700; font-size: .9rem; cursor: pointer; }
+    .page-wrap .pp-btn:hover { background: #1e1e22; }
+    .page-wrap code { font-size: .85em; color: #f2f2f2; }
     .page-wrap footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,.1); color: #6e6e76; text-align: center; font-size: .8rem; }
     .page-wrap footer a { color: #6e6e76; }
     .page-wrap footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body>
 
@@ -152,67 +134,128 @@
     <a class="menu-link" href="/releases/">Releases</a>
     <a class="menu-link" href="/terms/">Terms of Service</a>
     <a class="menu-link" href="/privacy/" aria-current="page">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: December 17, 2026</p>
+    <p class="updated">Last updated: December 23, 2026</p>
 
-    <p>This Privacy Policy describes how DailyJamm ("we", "us", or "our") handles information when you visit dailyjamm.com. We take your privacy seriously and keep things simple.</p>
+    <p>This Privacy Policy explains what DailyJamm ("we", "us", or "our") collects when you use dailyjamm.com, why, who it is shared with, how long it is kept, and the choices you have. DailyJamm is a free daily games site made by two people and run from Kansas, USA. We are responsible for the information described here, and you can reach us at <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
 
-    <h2>Information We Collect</h2>
-    <p><strong style="color:#fff">You can play every game without an account.</strong> If you never sign in, we store nothing about you on our servers. Your streaks, scores, progress, favorites and the games you have marked as played stay in your browser's <code style="background:#1a1a1d;padding:1px 4px;border-radius:3px;font-size:.9em">localStorage</code> and are never sent to us.</p>
-    <p>Creating an account is optional. It exists so your scores can follow you between devices and so you can appear on the daily leaderboards.</p>
+    <h2>The Short Version</h2>
+    <ul>
+      <li>Every game works without an account. If you never sign in, nothing about you is stored on our servers.</li>
+      <li>If you sign in with Google, we keep your email address, the username you choose, and your game progress. That's it.</li>
+      <li>Analytics (Google Analytics and Microsoft Clarity) only run if you press <strong style="color:#fff">Accept</strong>. You can change your mind at any time.</li>
+      <li>We have no ads, we never sell your data, and we never share it with advertisers.</li>
+      <li>You can delete your account and everything in it yourself, at any time.</li>
+    </ul>
+    <p><button type="button" class="pp-btn" data-consent-open>Cookies &amp; your data</button></p>
+
+    <h2>Playing Without an Account</h2>
+    <p>Your streaks, scores, progress, playlist and the games you have marked as played are saved in your browser's local storage on your own device. They are not sent to us. You can erase them at any time with "Clear DailyJamm data on this device" under <a href="#" data-consent-open>Cookies &amp; your data</a>, or by clearing this site's data in your browser.</p>
 
     <h2>If You Sign In With Google</h2>
-    <p>Signing in is handled by <strong style="color:#fff">Google</strong>. We never see or store your Google password.</p>
-    <p>When you sign in, we receive and store:</p>
+    <p>Creating an account is optional. It lets your scores follow you between devices and puts you on the leaderboards. Signing in is handled by Google; we never see or store your Google password.</p>
+    <p>We keep:</p>
     <ul>
-      <li><strong style="color:#fff">Your email address</strong> - used only to recognise your account when you return, and to contact you about your account if we ever need to. It is <strong style="color:#fff">never shown to other players</strong>, never sold, never shared, and never used for marketing. We do not send newsletters.</li>
-      <li><strong style="color:#fff">A Google account identifier</strong> - a random ID that links your sign-in to your DailyJamm profile.</li>
+      <li><strong style="color:#fff">Your email address</strong> - to recognise your account when you return and, if we ever need to, to contact you about your account. It is never shown to other players, never sold, never shared, and never used for marketing. We do not send newsletters.</li>
+      <li><strong style="color:#fff">A Google account identifier</strong> - a number that links your sign-in to your DailyJamm profile.</li>
     </ul>
-    <p>We do <strong style="color:#fff">not</strong> request or receive your Google contacts, calendar, files, photos, or any other Google service data. We ask only for your basic profile and email address.</p>
+    <p>Google's sign-in also sends your name and profile picture. <strong style="color:#fff">We do not keep them</strong>: they are removed automatically the moment you sign in, because you choose a username instead. We do not request or receive your Google contacts, calendar, files, photos, or any other Google data.</p>
     <p>DailyJamm's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
 
     <h2>Your Username and Leaderboards</h2>
-    <p>When you create an account you choose a username. Your <strong style="color:#fff">username is public</strong> - it appears next to your score on leaderboards, which are visible to other signed-in players. Choose a name you are comfortable showing to other players, and do not use your email address or real name if you would rather stay anonymous.</p>
-    <p>Usernames are automatically screened for offensive content. We may rename or remove an account whose name is abusive, impersonates someone else, or is otherwise inappropriate.</p>
+    <p>When you create an account you choose a username. Your username is public - it appears next to your scores on leaderboards, which other signed-in players can see. Choose a name you are comfortable showing, and do not use your email address or real name if you would rather stay anonymous.</p>
+    <p>Usernames are automatically screened for offensive content. We may rename or remove an account whose name is abusive, impersonates someone, or is otherwise inappropriate. <strong style="color:#fff">We keep a history of your previous usernames</strong> and when you changed them, so we can deal with abusive names and reports. Only we can see it, and it is deleted with your account.</p>
 
     <h2>Game Data We Store</h2>
     <p>Once you have an account, we store, for each game: your score for each day you play, the statistics shown in that game's own stats panel (games played, current and best streaks, best and average scores, and game-specific records such as your results against each computer opponent), your progress through the current day's puzzle so you can carry on from another device, and - for the chip games - your chip balance.</p>
-    <p>We also store <strong style="color:#fff">your playlist</strong> (the games you have hearted), in the order you arranged it, including the name and web address of any game you added yourself, and <strong style="color:#fff">which games on other sites you have marked as played</strong>, and on which day. A game on another site is marked as played when you follow our link to it, and you can clear the mark at any time. These marks are kept for 13 months and then deleted. They exist so your list and your day follow you between devices, and so your <strong style="color:#fff">year in review</strong> (&quot;Your 2027 in DailyJamm&quot;), shown on the leaderboards page each December, can count them alongside our games. That review is visible only to you. It also compares how many games are on your playlist with the average player's: only that average is used, it is shown only once enough players have a playlist that no one person's count can be worked out, and no one else's list is ever shown.</p>
-    <p>This is what produces the leaderboards and lets your progress follow you between devices. <strong style="color:#fff">Only your username and your scores are shown to other players</strong>, and only to those who are signed in. Your detailed statistics, daily progress, favorites and played marks are visible only to you.</p>
+    <p>We also store your playlist (the games you have hearted), in the order you arranged it, including the name and web address of any game you added yourself, and which games on other sites you have marked as played, and on which day. A game on another site is marked as played when you follow our link to it, and you can clear the mark at any time. These marks are kept for 13 months and then deleted. They exist so your list and your day follow you between devices, and so your year in review ("Your 2027 in DailyJamm"), shown on the leaderboards page each December, can count them alongside our games. That review is visible only to you. It also compares how many games are on your playlist with the average player's: only that average is used, it is shown only once enough players have a playlist that no one person's count can be worked out, and no one else's list is ever shown.</p>
+    <p>Only your username and your scores are shown to other players, and only to those who are signed in. Your email, detailed statistics, daily progress, playlist and played marks are visible only to you.</p>
 
-    <h2>Where Your Data Is Stored</h2>
-    <p>Account data is stored with <strong style="color:#fff">Supabase</strong>, our database provider, on servers in the United States. Supabase processes this data on our behalf; see the <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>. We do not sell your data or share it with advertisers.</p>
-    <p>We keep your account data for as long as your account exists.</p>
+    <h2>Technical Information</h2>
+    <p>We do not store your IP address or browser details with your account - they are removed automatically from sign-in records. Like any website, though, the services that deliver DailyJamm see your IP address and browser type when you connect, and may keep them briefly in their logs to run and protect their service:</p>
+    <ul>
+      <li><strong style="color:#fff">Cloudflare</strong> sits in front of dailyjamm.com to keep it fast and secure. When it checks a visit for bots it may set a security cookie called <code>cf_clearance</code>.</li>
+      <li><strong style="color:#fff">GitHub Pages</strong> hosts the site's files.</li>
+      <li><strong style="color:#fff">Supabase</strong>, our database provider, keeps short-lived server logs of requests to it.</li>
+      <li>Game pages load a styling library from <strong style="color:#fff">cdn.tailwindcss.com</strong>, which receives your IP address the same way any web request does.</li>
+      <li>When you open the sign-in window, <strong style="color:#fff">Google</strong> loads its sign-in button, which connects to Google.</li>
+    </ul>
+    <p>We do not use any of this to identify you.</p>
+
+    <h2>Cookies, Local Storage &amp; Analytics</h2>
+    <p><strong style="color:#fff">Always on (needed for the site to work):</strong> local storage on your device for your games, playlist, settings and your cookie choice; when you are signed in, your sign-in session; and Cloudflare's security cookie. These do not track you and are not used for analytics.</p>
+    <p><strong style="color:#fff">Only if you press Accept:</strong></p>
+    <ul>
+      <li><strong style="color:#fff">Google Analytics</strong> tells us which pages are visited, roughly where visitors are (country or city, worked out from the IP address, which Google Analytics does not store), what device and browser they use, and how they found us. It sets the cookies <code>_ga</code> and <code>_ga_XLRXG28EZV</code>, which last up to two years. Google signals and ad personalisation are switched off, and we never link analytics to your account or use it for advertising.</li>
+      <li><strong style="color:#fff">Microsoft Clarity</strong> shows us how pages are used: clicks, taps, scrolling, mouse movement, which pages are visited, and the device and browser. It also makes <strong style="color:#fff">session recordings</strong> - replays of an individual visit - so we can spot confusing layouts and broken games. Anything you type is hidden from recordings, and your profile window, which shows your email, is hidden entirely. Clarity sets the cookies <code>_clck</code> (one year) and <code>_clsk</code> (one day), and Microsoft may set cookies such as <code>MUID</code> on its own domains. We tell Clarity not to use this data for advertising. Microsoft keeps recordings for 30 days and aggregated heatmaps for up to 13 months. See the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</li>
+    </ul>
+    <p>Neither tool loads at all until you accept - before that, no analytics script is downloaded and no analytics cookie is set - and neither runs anywhere but dailyjamm.com. We use them only to improve DailyJamm, and we really appreciate it when you say yes.</p>
+    <p><strong style="color:#fff">Changing your mind:</strong> open <a href="#" data-consent-open>Cookies &amp; your data</a> (also in the site menu) and choose Accept or Decline. Declining stops both tools and deletes their cookies on dailyjamm.com. You can also use Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics Opt-out Browser Add-on</a>.</p>
+    <p><strong style="color:#fff">Global Privacy Control and Do Not Track:</strong> if your browser sends a Global Privacy Control signal, we treat it as Decline and do not show the banner. The older "Do Not Track" setting has no agreed standard, so we do not respond to it separately - but analytics never run unless you accept.</p>
+
+    <h2>How We Use Information</h2>
+    <ul>
+      <li>To run the games and save your progress, on your device and (if you sign in) in your account.</li>
+      <li>To show leaderboards, your stats and your year in review.</li>
+      <li>To keep usernames clean and protect the site against abuse and cheating.</li>
+      <li>To contact you about your account, if we ever need to.</li>
+      <li>With your consent, to understand how the site is used and make it better.</li>
+    </ul>
+    <p>We do not sell personal information, we do not share it for advertising, and we do not build advertising profiles.</p>
+    <p>If you are in the European Economic Area or the UK, our legal bases are: providing the account features you asked for (your account data), your consent (analytics), and our legitimate interest in keeping the site secure and fair (moderation and security logs).</p>
+
+    <h2>Who We Share It With</h2>
+    <p>Only the service providers that run DailyJamm, each for the purpose above: <strong style="color:#fff">Supabase</strong> (our database, servers in the United States - see the <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase Privacy Policy</a>), <strong style="color:#fff">Google</strong> (sign-in, and analytics if you accept), <strong style="color:#fff">Microsoft</strong> (Clarity, if you accept), <strong style="color:#fff">Cloudflare</strong> (security and delivery) and <strong style="color:#fff">GitHub</strong> (hosting). We would only disclose information to anyone else if the law required it.</p>
+
+    <h2>How Long We Keep It</h2>
+    <ul>
+      <li>Account data: until you delete your account.</li>
+      <li>Played marks for games on other sites: 13 months.</li>
+      <li>Google Analytics data: for the retention period set in our account, no longer than 14 months.</li>
+      <li>Clarity: recordings 30 days, aggregated heatmaps up to 13 months.</li>
+      <li>Data on your device: until you clear it.</li>
+    </ul>
+
+    <h2>Your Rights and Choices</h2>
+    <p>Wherever you live, you can:</p>
+    <ul>
+      <li><strong style="color:#fff">See your data</strong> - most of it is in your stats panels and profile; email us for a full copy.</li>
+      <li><strong style="color:#fff">Correct it</strong> - change your username from your profile.</li>
+      <li><strong style="color:#fff">Delete it</strong> - see below.</li>
+      <li><strong style="color:#fff">Withdraw consent</strong> to analytics at any time in <a href="#" data-consent-open>Cookies &amp; your data</a>.</li>
+    </ul>
+    <p>We answer emailed requests within 30 days. If you are in the EEA or the UK you may also complain to your local data protection authority.</p>
 
     <h2>Deleting Your Account</h2>
-    <p>You can ask us to delete your account at any time by emailing us at the address below from the email address on the account. We will delete your profile, username, scores, statistics, favorites and played marks. This is permanent and cannot be undone.</p>
-    <p>You may also sign out at any time from the account menu, which removes your session from that device without deleting your data.</p>
+    <p>You can delete your account yourself: open your profile (the person icon in the top-right corner) and choose <strong style="color:#fff">Delete account</strong>, or use <a href="#" data-consent-open>Cookies &amp; your data</a>. This permanently deletes your profile, email, username and name history, scores, statistics, game progress, chips, playlist and played marks from our database straight away. It cannot be undone. If you would rather, email us from the address on the account and we will do it for you.</p>
+    <p>Signing out (from your profile) only removes your session from that device; it does not delete anything. To also remove DailyJamm from your Google account, visit <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>.</p>
 
-    <h2>Cookies &amp; Analytics</h2>
-    <p>We use <strong style="color:#fff">Google Analytics</strong> to understand aggregate traffic patterns (page views, general geography, device types). Google Analytics may set cookies in your browser. This data is anonymized and we do not use it to identify individuals.</p>
-    <p>We also use <strong style="color:#fff">Microsoft Clarity</strong> to see how the site is actually used - which parts of a page people click and scroll to, and aggregated session replays of on-page interactions. Clarity may set cookies in your browser. We use it to find confusing layouts and broken flows, not to identify individuals, and we do not sell or share this data.</p>
-    <p>Neither tool collects anything until you accept the cookie notice, and neither runs anywhere but dailyjamm.com. If you have not accepted, Microsoft Clarity is not loaded at all, and while Google's tag library is included in the page it is never switched on - it makes no measurement request and sets no analytics cookies. You can clear the consent at any time by clearing this site's data in your browser.</p>
-    <p>You can opt out of Google Analytics by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>. Microsoft describes how Clarity handles data in the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</p>
+    <h2>Security</h2>
+    <p>All connections to DailyJamm use HTTPS, and our database only lets each player read their own private data. No system is perfect, but if we ever learn of a breach that affects your information, we will tell you.</p>
+
+    <h2>How We Build DailyJamm</h2>
+    <p>DailyJamm is made by two people, with help from Anthropic's Claude, an AI assistant, for writing code, puzzles and site text. We review everything before it goes live. Your personal data is never shared with Claude or any other AI service. The computer opponents in our card and dice games are simple rule-based programs, not AI chatbots.</p>
 
     <h2>Third-Party Links</h2>
-    <p>DailyJamm includes links to third-party game sites (Wordle, Connections, Spotle, etc.). We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before interacting with them.</p>
-    <p>When you follow one of these links, we note in your browser - and, if you are signed in, in your account - that you played that game today, so the home page can show it. We do not send that site anything about you: our links to other sites are marked so your browser does not even tell them you came from DailyJamm.</p>
+    <p>DailyJamm links to games on other sites (Wordle, Connections, Spotle and more). We are not responsible for their privacy practices; please review their privacy policies.</p>
+    <p>When you follow one of these links, we note in your browser - and, if you are signed in, in your account - that you played that game today, so the home page can show it. We do not send that site anything about you: our links are marked so your browser does not even tell them you came from DailyJamm.</p>
 
     <h2>Children's Privacy</h2>
-    <p>DailyJamm is not directed at children under 13. We do not knowingly collect any information from children under 13. If you believe a child has provided us with personal information, please contact us and we will promptly delete it.</p>
+    <p>DailyJamm is not directed at children under 13, and you must be at least 13 to create an account. We do not knowingly collect information from children under 13. If you believe a child has given us personal information, contact us and we will promptly delete it.</p>
 
     <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date at the top. Continued use of DailyJamm after changes constitutes acceptance of the updated policy.</p>
+    <p>We may update this Privacy Policy from time to time. Changes will appear on this page with an updated date at the top, and significant changes will be announced in the site's release notes. Continued use of DailyJamm after changes means you accept the updated policy.</p>
 
     <h2>Contact</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
+    <p>Questions or requests about your privacy: <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
 
     <footer>
       <p>© <span id="year"></span> DailyJamm &nbsp;·&nbsp; <a href="/about/">About</a> &nbsp;·&nbsp; <a href="/terms/">Terms of Service</a> &nbsp;·&nbsp; <a href="/privacy/">Privacy Policy</a></p>
@@ -223,11 +266,5 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
-  <!-- Cookie consent -->
-  <div id="dj-cookie-bar" style="display:none">
-    <span>We use cookies for analytics. <a href="/privacy/">Privacy Policy</a></span>
-    <button onclick="document.getElementById('dj-cookie-bar').style.display='none';localStorage.setItem('dj_cookie_ok','1');djClarity()">Got it</button>
-  </div>
-  <script>if(!localStorage.getItem('dj_cookie_ok'))document.getElementById('dj-cookie-bar').style.display='flex';</script>
 </body>
 </html>

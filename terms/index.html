@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -30,32 +30,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
-
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
 
   <style>
     /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
@@ -76,13 +53,14 @@
     .page-wrap footer a { color: #6e6e76; }
     .page-wrap footer a:hover { color: #fff; }
   </style>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body>
 
@@ -153,15 +131,16 @@
     <a class="menu-link" href="/releases/">Releases</a>
     <a class="menu-link" href="/terms/" aria-current="page">Terms of Service</a>
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
     <h1>Terms of Service</h1>
-    <p class="updated">Last updated: December 17, 2026</p>
+    <p class="updated">Last updated: December 23, 2026</p>
 
     <p>Welcome to DailyJamm. By accessing or using dailyjamm.com (the "Site"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Site.</p>
 
@@ -176,7 +155,7 @@
 
     <h2>Accounts and Usernames</h2>
     <p>Every game on DailyJamm is free to play without an account. An account is optional and exists so your scores can be saved and appear on the daily leaderboards.</p>
-    <p>Accounts are created by signing in with Google. You are responsible for keeping access to that Google account secure. One person should hold one account; creating multiple accounts to occupy more than one place on a leaderboard is not permitted.</p>
+    <p>You must be at least 13 years old to create an account. Accounts are created by signing in with Google. You are responsible for keeping access to that Google account secure. One person should hold one account; creating multiple accounts to occupy more than one place on a leaderboard is not permitted.</p>
     <p>When you create an account you choose a username, which is <strong style="color:#fff">public</strong> and shown next to your scores. You agree not to choose a username that:</p>
     <ul>
       <li>is obscene, hateful, harassing, or sexually explicit, including attempts to disguise such words using numbers or symbols</li>
@@ -184,6 +163,7 @@
       <li>promotes a product, service, or website</li>
     </ul>
     <p>Usernames are screened automatically, but no filter is perfect. <strong style="color:#fff">We may rename or remove any account at our discretion</strong> if its username breaks these rules or is reported and found to be inappropriate. If you believe a name was rejected or changed in error, contact us at the address below.</p>
+    <p>You can delete your account at any time from your profile (choose <strong style="color:#fff">Delete account</strong>), or from "Cookies &amp; your data" in the site menu. Deletion is permanent and removes your scores from the leaderboards. What we store and how is explained in our <a href="/privacy/">Privacy Policy</a>.</p>
 
     <h2>Your Playlist and Custom Links</h2>
     <p>You can add links to games on other websites to your playlist. These links are saved for you alone and are <strong style="color:#fff">never shown to other players</strong>. You are responsible for the links you add; do not add links to unlawful or harmful content. Signed in, your favorites are stored with your account so they follow you between devices, and are deleted with it.</p>
@@ -195,6 +175,10 @@
     <h2>Intellectual Property</h2>
     <p>All original games, code, design, and content created by DailyJamm are owned by DailyJamm and protected by applicable intellectual property laws. You may not reproduce or distribute original game content without express written permission.</p>
     <p>Third-party game links and any third-party trademarks referenced on the Site remain the property of their respective owners. DailyJamm is not affiliated with or endorsed by any third-party game sites listed.</p>
+    <p>Spelldle includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd" target="_blank" rel="noopener noreferrer">dndbeyond.com/srd</a>. The SRD 5.2 is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International License</a>. DailyJamm is not affiliated with or endorsed by Wizards of the Coast. Our fonts, Syne and DM Sans, are used under the SIL Open Font License.</p>
+
+    <h2>Copyright Complaints</h2>
+    <p>We respect the rights of creators. If you believe something on DailyJamm uses your copyrighted work without permission, email <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a> with: your contact details, a description of the work, the page where it appears, a statement that you believe in good faith the use is not authorised, and a statement that the information in your notice is accurate and that you own the work or are authorised to act for its owner. We will review every notice promptly and remove material where appropriate.</p>
 
     <h2>Disclaimer of Warranties</h2>
     <p>The Site is provided "as is" and "as available" without warranties of any kind, either express or implied. DailyJamm does not warrant that the Site will be uninterrupted, error-free, or free of viruses or other harmful components. Your use of the Site is at your sole risk.</p>
@@ -206,13 +190,13 @@
     <p>The Site contains links to third-party websites. These links are provided for convenience only. DailyJamm has no control over the content of those sites and accepts no responsibility for them or for any loss or damage that may arise from your use of them.</p>
 
     <h2>Entertainment Only</h2>
-    <p>All games on DailyJamm are for entertainment purposes only. No real money is wagered or won on any game on this Site. No prizes are offered. Game scores and statistics exist solely for personal amusement and social sharing.</p>
+    <p>All games on DailyJamm are for entertainment purposes only. No real money is wagered or won on any game on this Site. No prizes are offered, nothing can be bought, and chips have no cash value. Game scores and statistics exist solely for personal amusement and social sharing.</p>
 
     <h2>Changes to These Terms</h2>
     <p>We may update these Terms of Service from time to time. Changes will be reflected on this page with an updated date. Continued use of the Site after changes constitutes acceptance of the updated terms.</p>
 
     <h2>Governing Law</h2>
-    <p>These Terms are governed by and construed in accordance with the laws of the United States. Any disputes arising from use of the Site shall be subject to the exclusive jurisdiction of the courts located in the United States.</p>
+    <p>These Terms are governed by the laws of the State of Kansas, USA, without regard to its conflict-of-law rules. Any dispute arising from your use of the Site will be heard only in the state or federal courts located in Kansas, and you and DailyJamm consent to their jurisdiction. If you live outside the United States, this does not take away any protection you have under the mandatory laws of your country.</p>
 
     <h2>Contact</h2>
     <p>If you have any questions about these Terms of Service, please contact us at <a href="mailto:dailyjammcontactus@gmail.com">dailyjammcontactus@gmail.com</a>.</p>
@@ -226,11 +210,5 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
-  <!-- Cookie consent -->
-  <div id="dj-cookie-bar" style="display:none">
-    <span>We use cookies for analytics. <a href="/privacy/">Privacy Policy</a></span>
-    <button onclick="document.getElementById('dj-cookie-bar').style.display='none';localStorage.setItem('dj_cookie_ok','1');djClarity()">Got it</button>
-  </div>
-  <script>if(!localStorage.getItem('dj_cookie_ok'))document.getElementById('dj-cookie-bar').style.display='flex';</script>
 </body>
 </html>

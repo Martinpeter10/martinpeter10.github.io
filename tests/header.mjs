@@ -30,7 +30,7 @@ let bad = 0;
 for (const [w, h, label] of SIZES) {
   console.log(`\n  ${label} (${w}px)`);
   const ctx = await b.newContext({ viewport: { width: w, height: h } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('dj_cookie_ok','1'); } catch(e){} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('dj_consent', 'no'); } catch(e){} });
   const p = await ctx.newPage();
   for (const path of PAGES) {
     await p.goto(`${B}/${path}${path ? '/' : ''}`, { waitUntil: 'domcontentloaded' });

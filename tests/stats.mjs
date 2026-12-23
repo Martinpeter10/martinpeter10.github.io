@@ -55,7 +55,7 @@ async function visit(browser, game, { session, prime, clearKeys }) {
   const ctx = await browser.newContext();
   await ctx.addInitScript(([sess, blob, keys]) => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');
       keys.forEach((k) => localStorage.removeItem(k));
       if (blob) Object.keys(blob).forEach((k) => localStorage.setItem(k, JSON.stringify(blob[k])));

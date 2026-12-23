@@ -27,7 +27,7 @@ async function fresh(browser, game, seen) {
   const ctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
   await ctx.addInitScript((k) => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');
       localStorage.setItem(k, '1');                 // skip the how-to modal
       // Skip the daily-bonus modal: claim it for today up front.

@@ -181,3 +181,100 @@
     reset: function () { try { localStorage.removeItem(BOARDS_INTRO_KEY); } catch (e) {} }
   };
 })();
+
+// ── Game pop-ups: keyboard and screen-reader behaviour (v4.1.0) ──────────────
+// Every game's How to Play, Stats and Welcome Back pop-up is a full-screen
+// overlay (`.fixed.inset-0[id$="-modal"]`) shown and hidden by toggling the
+// `hidden` class. None of them moved focus in, kept Tab inside, or said it was
+// a dialog, and Chain Link's ignored Escape. Rather than patch ten games, this
+// watches those overlays and adds the behaviour in one place:
+//   - role="dialog" + aria-modal, labelled by its first heading
+//   - on open, focus moves to the first control inside; on close it returns
+//     to whatever had it (usually the ? or stats button)
+//   - Tab and Shift+Tab cycle inside while it is open
+//   - Escape closes it, by clicking the overlay exactly as a mouse user would,
+//     so each game's own close logic runs. Games that already close on Escape
+//     get there first; this then sees nothing open and does nothing.
+(function () {
+  'use strict';
+  var FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+  var returnTo = new WeakMap();
+
+  function isOpen(m) { return !m.classList.contains('hidden'); }
+  function overlays() {
+    return Array.prototype.slice.call(document.querySelectorAll('[id$="-modal"].fixed.inset-0'));
+  }
+  function topOpen() {
+    var open = overlays().filter(isOpen);
+    return open.length ? open[open.length - 1] : null;
+  }
+  function visibleFocusables(m) {
+    return Array.prototype.filter.call(m.querySelectorAll(FOCUSABLE), function (e) {
+      return e.getClientRects().length > 0;
+    });
+  }
+
+  function prepare(m) {
+    if (m.getAttribute('role') === 'dialog') return;
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    var h = m.querySelector('h1, h2, h3');
+    if (h) {
+      if (!h.id) h.id = m.id + '-title';
+      m.setAttribute('aria-labelledby', h.id);
+    }
+  }
+
+  function onChange(m) {
+    if (isOpen(m)) {
+      if (!returnTo.has(m)) returnTo.set(m, document.activeElement);
+      // After the game has finished filling it (stats are written on open).
+      setTimeout(function () {
+        if (!isOpen(m) || m.contains(document.activeElement)) return;
+        var f = visibleFocusables(m);
+        if (f.length) f[0].focus();
+        else { m.setAttribute('tabindex', '-1'); m.focus(); }
+      }, 30);
+    } else if (returnTo.has(m)) {
+      var back = returnTo.get(m);
+      returnTo.delete(m);
+      if (back && back.focus && document.contains(back) && !topOpen()) {
+        try { back.focus(); } catch (e) {}
+      }
+    }
+  }
+
+  function boot() {
+    var list = overlays();
+    if (!list.length) return;
+    var mo = new MutationObserver(function (recs) {
+      recs.forEach(function (r) { onChange(r.target); });
+    });
+    list.forEach(function (m) {
+      prepare(m);
+      mo.observe(m, { attributes: true, attributeFilter: ['class'] });
+      if (isOpen(m)) onChange(m);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var m = topOpen();
+      if (!m) return;
+      if (e.key === 'Escape') {
+        setTimeout(function () {
+          if (isOpen(m)) m.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }, 0);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var f = visibleFocusables(m);
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1];
+      if (!m.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

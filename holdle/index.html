@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Holdle | DailyJamm</title>
-  <meta name="description" content="Play Holdle on DailyJamm - daily Texas Hold'em poker against 3 AI opponents. Each day brings a new lineup of characters to outwit.">
+  <meta name="description" content="Play Holdle on DailyJamm - daily Texas Hold'em poker against 3 computer opponents. Each day brings a new lineup of characters to outwit.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://dailyjamm.com/holdle/">
   <link rel="icon" href="/assets/img/favicon.ico?v=3" sizes="48x48">
@@ -12,14 +12,14 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dailyjamm.com/holdle/" />
   <meta property="og:title" content="Holdle | DailyJamm" />
-  <meta property="og:description" content="Daily Texas Hold'em poker - 3 hands per day against 3 AI opponents with distinct personalities." />
+  <meta property="og:description" content="Daily Texas Hold'em poker - 3 hands per day against 3 computer opponents with distinct personalities." />
   <meta property="og:image" content="https://dailyjamm.com/assets/img/favicon.png" />
 
   <!-- Theme color -->
@@ -31,31 +31,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
 
   <style>
     body { overflow: hidden; }
@@ -68,19 +46,20 @@
     "url": "https://dailyjamm.com/holdle/",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "Daily Texas Hold'em poker with 3 hands per day against 3 AI opponents.",
+    "description": "Daily Texas Hold'em poker with 3 hands per day against 3 computer opponents.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
   }
   </script>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/globalstats.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/globalstats.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body class="bg-gray-900 text-white">
 
@@ -174,10 +153,11 @@
     <a class="menu-link" href="/releases/">Releases</a>
     <a class="menu-link" href="/terms/">Terms of Service</a>
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <!-- Game area -->
   <div class="hd-game-wrap">
@@ -360,7 +340,7 @@
          onclick="event.stopPropagation()"
          style="-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))">
       <h2 class="text-xl font-black text-center mb-0.5">How to Play</h2>
-      <p class="text-xs text-gray-400 text-center mb-3">Beat 3 AI opponents in 3 daily hands of Texas Hold'em.</p>
+      <p class="text-xs text-gray-400 text-center mb-3">Beat 3 computer opponents in 3 daily hands of Texas Hold'em.</p>
 
       <div class="mb-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3 text-center">
         <p class="text-sm font-bold text-yellow-300">For Entertainment Only</p>
@@ -370,7 +350,7 @@
       <div class="mb-4">
         <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Rules</h3>
         <ul class="text-xs text-gray-300 leading-relaxed space-y-1.5 list-disc pl-4">
-          <li>You get <strong class="text-white">3 hands per day</strong> against 3 AI opponents.</li>
+          <li>You get <strong class="text-white">3 hands per day</strong> against 3 computer opponents.</li>
           <li>Start with <strong class="text-white">1,000 chips</strong> (or your cumulative total). Place a bet before each hand.</li>
           <li>Each hand plays out with a <strong class="text-white">flop</strong> (3 cards), <strong class="text-white">turn</strong> (1 card), and <strong class="text-white">river</strong> (1 card).</li>
           <li>You can <strong class="text-white">Fold</strong>, <strong class="text-white">Call</strong>, <strong class="text-white">Check</strong>, or <strong class="text-white">Raise</strong> at each betting round.</li>
@@ -388,7 +368,7 @@
 
       <div class="mb-4">
         <h3 class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">The Opponents</h3>
-        <p class="text-xs text-gray-300 leading-relaxed">Each AI opponent has a unique play style - pay attention and figure out their tendencies as you play. Part of the challenge is reading the table!</p>
+        <p class="text-xs text-gray-300 leading-relaxed">Each computer opponent has a unique play style - pay attention and figure out their tendencies as you play. Part of the challenge is reading the table!</p>
       </div>
 
       <div class="mb-5">
@@ -557,8 +537,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/utils.js?v=20261218h" defer></script>
-  <script src="/assets/js/holdle.js?v=20261218h" defer></script>
+  <script src="/assets/js/utils.js?v=20261223a" defer></script>
+  <script src="/assets/js/holdle.js?v=20261223a" defer></script>
 
 </body>
 </html>

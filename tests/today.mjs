@@ -24,7 +24,7 @@ const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
   else { fail++; console.log(`  FAIL ${l}${d?' :: '+d:''}`); } };
 
 const b = await chromium.launch({ channel:'chrome', headless:true });
-const SEEN = { dj_cookie_ok:'1', dj_seen_favs_intro:'1', dj_seen_boards_intro:'1',
+const SEEN = { dj_consent:'no', dj_seen_favs_intro:'1', dj_seen_boards_intro:'1',
   stb_seen_howto:'1', sb_seen_howto:'1', bf_seen_howto:'1' };
 
 async function fresh(seed = {}) {

@@ -194,6 +194,18 @@ Press `Ctrl+C` in the terminal to stop the server.
 
 Full release notes are also available at [dailyjamm.com/releases](https://dailyjamm.com/releases/).
 
+### v4.1.0 - 2026-12-23
+
+**Your privacy, your choice**
+
+- **You choose what we measure.** A new notice on every page explains exactly what our analytics (Google Analytics and Microsoft Clarity) collect and why, with Accept and Decline buttons that carry the same weight. Nothing is loaded until you press Accept, and every game works the same either way. Because the notice is new, you will be asked once more, even if you said yes before.
+- **Change your mind any time.** "Cookies & your data" in the menu lets you switch analytics on or off, clear everything DailyJamm has saved on your device, or delete your account. If your browser sends a Global Privacy Control signal, we treat it as a no.
+- **Delete your account yourself.** Open your profile and choose Delete account to permanently remove your username, email, scores, stats, chips, playlist and played marks from our database straight away - no email needed.
+- **We keep less.** Google's sign-in sends your name and profile picture; we now discard them immediately and keep only your email. We also no longer store your IP address or browser details with your account. Analytics never use advertising features, and the profile window, which shows your email, is hidden from Clarity's recordings.
+- **Easier with a keyboard.** Every game's How to Play and Stats window now takes focus when it opens, keeps Tab inside, and closes with Escape (Chain Link's did not). In Net Zero you can now pick a card to swap with the keyboard.
+- **A rewritten Privacy Policy** that lists everything we collect, why, who it is shared with and for how long, plus your rights and how we build DailyJamm (two people, with help from Anthropic's Claude AI assistant - your data is never shared with it). The Terms of Service add an age requirement for accounts (13+), a copyright contact, and Kansas as governing law.
+- **Credits.** Spelldle now credits the D&D System Reference Document 5.2 it is built on (CC BY 4.0), and our computer opponents are called just that - they are simple rule-based programs, not AI chatbots.
+
 ### v4.0.0 - 2026-12-18
 
 **A whole new look: your DailyJamm for today**

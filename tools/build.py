@@ -97,6 +97,9 @@ def drawer(cat, page_path, ver):
             link('/releases/', 'Releases', page_path == '/releases/'),
             link('/terms/', 'Terms of Service', page_path == '/terms/'),
             link('/privacy/', 'Privacy Policy', page_path == '/privacy/'),
+            # Opens consent.js's panel: analytics choice, clear this device,
+            # delete the account. A button, not a link - it goes nowhere.
+            '    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>',
             '    </div>',
             '  </nav>',
             # Blocking on purpose, and right here: favorites.js draws "Your
