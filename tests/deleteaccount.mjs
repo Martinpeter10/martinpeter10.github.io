@@ -45,10 +45,10 @@ ok(await go.isDisabled(), 'confirm button disabled until the username is typed')
 await page.locator('#dj-acct-del-input').fill('deltest');
 ok(await go.isEnabled(), 'typing the username (any case) enables it');
 await go.click();
-await page.waitForTimeout(3500);
+await page.waitForTimeout(4500);   // the page reloads itself after deleting
 ok(rpcs.includes('POST'), 'delete_my_account was called');
 const done = await page.locator('#dj-acct-body').textContent().catch(() => '');
-ok(/has been deleted/.test(done || ''), 'page confirms the deletion');
+ok(/has been deleted/.test(done || ''), 'after the reload, the page confirms the deletion');
 
 const [row] = await sql(`select
   (select count(*) from auth.users where id = '${s.userId}') users,
@@ -57,7 +57,6 @@ const [row] = await sql(`select
 ok(+row.users === 0 && +row.profiles === 0 && +row.sessions === 0,
    `database: user ${row.users}, profile ${row.profiles}, sessions ${row.sessions} (all should be 0)`);
 
-await page.waitForTimeout(2500);   // the page reloads itself
 const signedIn = await page.evaluate(() => !!(window.DJAccount && DJAccount.signedIn()));
 ok(!signedIn, 'signed out after the reload');
 await browser.close();
