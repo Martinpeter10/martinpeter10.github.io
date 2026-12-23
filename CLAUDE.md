@@ -114,7 +114,7 @@ Every game page MUST include all of these in the `<head>`:
 <!-- NO analytics in the markup. Google Analytics and Microsoft Clarity are injected by
      /assets/js/consent.js, and only after the player presses Accept (see "Cookie Consent
      & Analytics Gating"). Never add a gtag.js or Clarity <script> tag to a page: a static
-     tag loads before consent, which is exactly what v4.1.0 removed. consent.js is the
+     tag loads before consent, which is exactly what the Dec 2026 privacy patch removed. consent.js is the
      FIRST of the deferred shared scripts on every page, 404.html included. -->
 
 <!-- Tailwind CDN -->
@@ -427,7 +427,7 @@ That is all: Disc 2 (games we love), the favorites catalog, the sleeve and the "
 - **Share buttons**: game-over result panels have two side-by-side buttons — **Share Results** (green, `bg-green-700`) and **See Stats** (purple, `bg-purple-600`). Stats modals have a separate **Share Stats** button (green).
 - **Streaks**: Track current streak, best streak, total games played
 - **localStorage key convention**: stats keys use a `_v2` suffix (`td_stats_v2`, `cl_stats_v2`, `spd_stats_v2`, `bj_stats_v2`, `bj_alltime_v2`, `rl_stats_v2`, `rl_alltime_v2`). Daily state keys have no suffix (`themedleDailyState`, `cl_today`, `spd_today`, `bj_today`, `rl_today`, `hd_today`, `bf_today`). Bump the suffix when resetting stats site-wide.
-- **Site-wide localStorage keys** (not game-specific): `dj_seen_boards_intro` (the one-time leaderboards spotlight has been dismissed), `dj_pre_signin` (the browser's own state, copied aside before an account overwrites it, and restored on sign-out), `dj_consent` (analytics choice: `'yes'` | `'no'`; anything else, including the pre-4.1 `dj_cookie_ok` key, which consent.js deletes, means ask again), `dj_favorites` (favorites list), `dj_seen_favs_intro` (favorites intro modal dismissed), `dj_account` (cached username for fast header paint - not the session; supabase-js owns the auth token under its own project-scoped key), `dj_seen_release` (last release version the player acknowledged via the bell), `dj_score_queue` (leaderboard submissions awaiting a working network), `dj_linked_played` (games on other sites marked played today: `{ day, ids }`, local date)
+- **Site-wide localStorage keys** (not game-specific): `dj_seen_boards_intro` (the one-time leaderboards spotlight has been dismissed), `dj_pre_signin` (the browser's own state, copied aside before an account overwrites it, and restored on sign-out), `dj_consent` (analytics choice: `'yes'` | `'no'`; anything else, including the old `dj_cookie_ok` key, which consent.js deletes, means ask again), `dj_favorites` (favorites list), `dj_seen_favs_intro` (favorites intro modal dismissed), `dj_account` (cached username for fast header paint - not the session; supabase-js owns the auth token under its own project-scoped key), `dj_seen_release` (last release version the player acknowledged via the bell), `dj_score_queue` (leaderboard submissions awaiting a working network), `dj_linked_played` (games on other sites marked played today: `{ day, ids }`, local date)
 - **How to Play**: Show modal on first visit (check localStorage flag), include animated demo
 - **Mobile**: 16px minimum font on inputs (prevents iOS zoom), use `viewport-fit=cover` for notch support
 - **Accessibility**: ARIA labels on interactive elements, keyboard navigation (Enter activates role="button", ESC closes modals), screen-reader-only helper text via `.sr-only` class
@@ -1005,7 +1005,7 @@ working exactly as before. Never let an account failure break a game.
 
 **Public API** (`window.DJAccount`): `open`, `close`, `openDelete()`, `username()`, `isReady()`.
 
-**Players delete their own account** (v4.1.0, migration 0019). Profile -> Delete account (or "Cookies & your data" -> Delete my account) shows a confirmation that requires typing the username, then calls `delete_my_account()`, which deletes the caller's `auth.users` row; every player table cascades from it. Then a LOCAL sign-out (the user no longer exists server-side) and `DJStore.clearLocal()`. On nonprod one delete removes the tester from both app_dev and app_tst, since they share auth.users.
+**Players delete their own account** (Dec 2026, migration 0019). Profile -> Delete account (or "Cookies & your data" -> Delete my account) shows a confirmation that requires typing the username, then calls `delete_my_account()`, which deletes the caller's `auth.users` row; every player table cascades from it. Then a LOCAL sign-out (the user no longer exists server-side) and `DJStore.clearLocal()`. On nonprod one delete removes the tester from both app_dev and app_tst, since they share auth.users.
 
 **The profile modal carries `data-clarity-mask="true"`** so Clarity recordings never show the email. Anything new that displays personal data needs the same attribute.
 
@@ -1395,7 +1395,7 @@ air so previews cannot be read early.
 ### No Advertising (AdSense removed)
 DailyJamm does **not** use Google AdSense or any other ad network. The only third-party script is Google Analytics (`G-XLRXG28EZV`). Do not add ad scripts.
 
-### Cookie Consent & Analytics Gating (`/assets/js/consent.js`, v4.1.0)
+### Cookie Consent & Analytics Gating (`/assets/js/consent.js`, Dec 2026)
 - **No analytics script is fetched and no analytics cookie is set until Accept.** Neither gtag.js nor Clarity is in any page's markup; `consent.js` injects both after consent, on `dailyjamm.com` only (the hostname gate stays).
 - The banner (`#dj-consent`) is injected on **every** page (it used to be on 7 of 17) with **Accept and Decline of equal size and weight**. It names both tools and what they collect; the full detail is in the privacy policy.
 - **"Cookies & your data"** (`DJConsent.open()`, any `[data-consent-open]`; a button in the drawer's Info section and on the privacy page) changes the choice, clears this device's data, and links to account deletion. Decline after Accept deletes the first-party analytics cookies and reloads.
@@ -1405,7 +1405,7 @@ DailyJamm does **not** use Google AdSense or any other ad network. The only thir
 - `tests/consent.mjs` serves the working tree AS dailyjamm.com (so the hostname gate is open), aborts every analytics request, and asserts none is even attempted before Accept, on all 17 pages.
 - Do not add "advertising" to the notice; there is none.
 
-### Game pop-ups and the keyboard (`menu.js`, v4.1.0)
+### Game pop-ups and the keyboard (`menu.js`, Dec 2026)
 Every game overlay (`.fixed.inset-0[id$="-modal"]`, shown by removing `hidden`) gets `role="dialog"`/`aria-modal`, focus moved in on open and returned on close, Tab kept inside, and Escape closing it (by clicking the overlay, so the game's own close logic runs) - all from one MutationObserver in `menu.js`. A new game's modals get it for free as long as they follow that pattern. Game pieces that are clicked must be buttons, or `role="button"` + `tabindex="0"` + Enter/Space (Net Zero's cards).
 
 ### DOM Safety — No `innerHTML` with User/External Data
@@ -1491,9 +1491,9 @@ three weeks earlier, which the privacy policy's own "Changes to This Policy" sec
 to happen. A stale date on a materially changed policy is worse than an ugly one.
 
 **Describe the mechanism, not the intention.** The policy once said both analytics tools "load
-only after you accept", while gtag.js was a static tag that loaded for everyone. Since v4.1.0 it is
+only after you accept", while gtag.js was a static tag that loaded for everyone. Since the Dec 2026 privacy patch it is
 true - both are injected by `consent.js` after Accept - and `tests/consent.mjs` keeps it true.
-The v4.1.0 audit also found the policy promising "email + Google ID" while Supabase kept the Google
+The Dec 2026 audit also found the policy promising "email + Google ID" while Supabase kept the Google
 name, picture and every session's IP; migration 0020 fixed the data rather than the wording. When
 in doubt, check what is actually stored (`auth.users` metadata keys, `auth.sessions`) and what the
 browser actually requests, not the previous wording.

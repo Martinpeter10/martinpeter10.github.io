@@ -3424,7 +3424,7 @@ html.dj-dragging,html.dj-dragging *{cursor:grabbing!important;user-select:none;-
    games", "Not played yet"). A real line-height keeps them inside. */
 .row-meta,.fav-name,.fav-tag,.lb-stat-label,.lb-name,.up-next .title,.yr-most-name{line-height:1.45}
 
-/* ── Consent banner + "Cookies & your data" panel (consent.js, v4.1.0) ──
+/* ── Consent banner + "Cookies & your data" panel (consent.js, Dec 2026) ──
    On every page. Accept and Decline are the same size and weight: a choice
    that makes "no" harder to find is not a real choice. */
 .dj-consent{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--dj-panel);border-top:1px solid var(--dj-line);color:var(--dj-muted-2);font-family:var(--dj-font-body);font-size:.8rem;line-height:1.5}

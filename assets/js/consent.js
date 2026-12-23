@@ -1,13 +1,13 @@
 // DailyJamm - analytics consent, and the "Cookies & your data" panel.
 //
 // THE RULE: no analytics script is fetched, and no analytics cookie is set,
-// until the player presses Accept. Until v4.1.0 gtag.js was a static <script>
+// until the player presses Accept. Until Dec 2026 gtag.js was a static <script>
 // in every page's head and loaded for everyone (only its config was gated);
 // now neither Google Analytics nor Microsoft Clarity is in the markup at all.
 // This file injects them, and only after consent. Same hostname gate as
 // before: analytics run on dailyjamm.com only, never on dev, tst or local.
 //
-// dj_consent = 'yes' | 'no'. Anything else (absent, or the pre-4.1 dj_cookie_ok
+// dj_consent = 'yes' | 'no'. Anything else (absent, or the old dj_cookie_ok
 // key) means "not asked under the current notice", so the banner shows. The
 // old key is deliberately NOT carried over: the old banner said only "we use
 // cookies for analytics" and offered no Decline, so everyone is asked once
