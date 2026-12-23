@@ -32,7 +32,7 @@ for (const [guessNo, expected] of CASES) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript((n) => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');
       const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',
         year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -73,7 +73,7 @@ for (const [w, h] of [[375, 667], [1280, 720]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h } });
     await ctx.addInitScript((st) => {
       try {
-        localStorage.setItem('dj_cookie_ok', '1');
+        localStorage.setItem('dj_consent', 'no');
         localStorage.setItem('dj_seen_release', '99.0.0');
         const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago',
           year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

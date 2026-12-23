@@ -30,7 +30,7 @@ async function visit(path, seed, width) {
                                                   : localStorage.setItem(k, s[k]));
       sessionStorage.setItem('__dj_seeded', '1');
     } catch (e) {}
-  }, Object.assign({ dj_cookie_ok: '1', dj_seen_release: '3.5.0' }, seed));
+  }, Object.assign({ dj_consent:'no', dj_seen_release: '3.5.0' }, seed));
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push('UNCAUGHT: ' + e.message));

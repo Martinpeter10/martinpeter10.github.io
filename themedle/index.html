@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -32,31 +32,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com; media-src 'self';" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);} 
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -70,14 +48,15 @@
     "author": { "@type": "Organization", "name": "DailyJamm", "url": "https://dailyjamm.com" }
   }
   </script>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/globalstats.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/globalstats.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body class="bg-gray-900 min-h-screen text-white">
   <!-- =============================== -->
@@ -166,10 +145,11 @@
     <a class="menu-link" href="/releases/">Releases</a>
     <a class="menu-link" href="/terms/">Terms of Service</a>
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <!-- =============================== -->
   <!-- Main Content                   -->
@@ -223,7 +203,7 @@
           </button>
           <div class="flex items-center space-x-2">
             <!-- Speaker icon with 3 sound wave lines -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5L6 9H2v6h4l5 4V5z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9a5 5 0 010 6" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 7a7 7 0 010 10" />
@@ -297,7 +277,6 @@
       </div>
     </section>
 
-
     <!-- Game Over Modal (slide-up; content built by showGameOverModal() in main.js) -->
     <div id="gameOverModal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-[1050] hidden">
       <div class="go-inner bg-gray-900 border border-gray-700 rounded-t-2xl p-5 max-w-sm w-full max-h-[85vh] overflow-y-auto"
@@ -307,8 +286,6 @@
       </div>
     </div>
   </main>
-
-  
 
   <!-- Stats modal -->
   <div id="td-stats-modal" class="fixed inset-0 bg-black/80 flex items-end justify-center z-[1050] hidden" onclick="closeStatsModal()">
@@ -421,8 +398,8 @@
   </footer>
 
   <!-- Main JS -->
-  <script src="/assets/js/utils.js?v=20261218h" defer></script>
-  <script src="/assets/js/main.js?v=20261218h" defer></script>
+  <script src="/assets/js/utils.js?v=20261223a" defer></script>
+  <script src="/assets/js/main.js?v=20261223a" defer></script>
 
   <!-- Minimal JS to match homepage behavior for the hamburger -->
   <script>

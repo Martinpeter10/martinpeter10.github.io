@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=3">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261218h">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223a">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="DailyJamm" />
@@ -30,31 +30,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.tailwindcss.com https://*.clarity.ms https://accounts.google.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://accounts.google.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://*.clarity.ms https://accounts.google.com; font-src 'self' https://cdn.tailwindcss.com; frame-src https://accounts.google.com;" />
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    if (localStorage.getItem('dj_cookie_ok') && location.hostname === 'dailyjamm.com') { gtag('config', 'G-XLRXG28EZV'); }
-  </script>
-
-  <!-- Microsoft Clarity - production only, gated on cookie consent -->
-  <script>
-    function djClarity(){
-      if (location.hostname !== 'dailyjamm.com' || window.clarity) return;
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "xxc7006o2j");
-    }
-    if (localStorage.getItem('dj_cookie_ok')) djClarity();
-  </script>
-
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/assets/js/tw-config.js?v=20261218h"></script>
+  <script src="/assets/js/tw-config.js?v=20261223a"></script>
 
   <style>
     /* Scoped under .page-wrap: these pages load Tailwind, whose preflight is
@@ -92,13 +70,14 @@
     /* A note to players at the top of a release, set apart from the list. */
     .page-wrap .release-thanks { margin: .25rem 0 1.25rem; padding: .85rem 1rem; border-left: 3px solid var(--dj-heart); border-radius: 0 10px 10px 0; background: var(--dj-panel-2); color: var(--dj-ink); line-height: 1.6; font-size: .95rem; }
   </style>
-  <script src="/assets/js/menu.js?v=20261218h" defer></script>
-  <script src="/assets/js/vendor/supabase.js?v=20261218h" defer></script>
-  <script src="/assets/js/dj-config.js?v=20261218h" defer></script>
-  <script src="/assets/js/account.js?v=20261218h" defer></script>
-  <script src="/assets/js/store.js?v=20261218h" defer></script>
-  <script src="/assets/js/today.js?v=20261218h" defer></script>
-  <script src="/assets/js/notify.js?v=20261218h" defer></script>
+  <script src="/assets/js/consent.js?v=20261223a" defer></script>
+  <script src="/assets/js/menu.js?v=20261223a" defer></script>
+  <script src="/assets/js/vendor/supabase.js?v=20261223a" defer></script>
+  <script src="/assets/js/dj-config.js?v=20261223a" defer></script>
+  <script src="/assets/js/account.js?v=20261223a" defer></script>
+  <script src="/assets/js/store.js?v=20261223a" defer></script>
+  <script src="/assets/js/today.js?v=20261223a" defer></script>
+  <script src="/assets/js/notify.js?v=20261223a" defer></script>
 </head>
 <body>
 
@@ -169,10 +148,11 @@
     <a class="menu-link" href="/releases/" aria-current="page">Releases</a>
     <a class="menu-link" href="/terms/">Terms of Service</a>
     <a class="menu-link" href="/privacy/">Privacy Policy</a>
+    <button type="button" class="menu-link" data-consent-open>Cookies &amp; your data</button>
     </div>
   </nav>
-  <script src="/assets/js/catalog.js?v=20261218h"></script>
-  <script src="/assets/js/favorites.js?v=20261218h"></script>
+  <script src="/assets/js/catalog.js?v=20261223a"></script>
+  <script src="/assets/js/favorites.js?v=20261223a"></script>
 
   <div class="page-wrap">
     <a class="back" href="/">← Back to DailyJamm</a>
@@ -339,7 +319,7 @@
       <div class="release-body">
       <h3>Liar's Dice</h3>
       <ul>
-        <li>Launched <strong style="color:#fff">Liar's Dice</strong> - the classic dice bluffing game against 3 AI opponents, once a day</li>
+        <li>Launched <strong style="color:#fff">Liar's Dice</strong> - the classic dice bluffing game against 3 computer opponents, once a day</li>
         <li>Everyone shakes a cup of 5 dice and you only see your own; players take turns bidding on how many dice of one face are on the whole table</li>
         <li>Each bid must raise the last: a higher quantity of any face, or the same quantity of a higher face (ones are not wild)</li>
         <li>Call LIAR! to challenge a bid - all dice are revealed, and whoever was wrong is out for the day</li>
@@ -404,8 +384,8 @@
       <div class="release-body">
       <h3>Holdle</h3>
       <ul>
-        <li>New game: Holdle - daily Texas Hold'em poker against 3 AI opponents per day</li>
-        <li>7 AI opponents to face across your sessions - each with a distinct play style you can learn over time; pay attention to how they bet and react and you may start to predict their next move</li>
+        <li>New game: Holdle - daily Texas Hold'em poker against 3 computer opponents per day</li>
+        <li>7 computer opponents to face across your sessions - each with a distinct play style you can learn over time; pay attention to how they bet and react and you may start to predict their next move</li>
         <li>3 hands per day; the daily lineup of 3 opponents is date-seeded so all players face the same AIs each day</li>
         <li>Choose your ante (10, 25, 50, or 100 chips) before each hand - all opponents match your ante to build the pot before cards are dealt</li>
         <li>Full poker hand evaluation with flop, turn, and river betting - AI hole cards are revealed at showdown so you can see how they played</li>
@@ -552,11 +532,5 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
-  <!-- Cookie consent -->
-  <div id="dj-cookie-bar" style="display:none">
-    <span>We use cookies for analytics. <a href="/privacy/">Privacy Policy</a></span>
-    <button onclick="document.getElementById('dj-cookie-bar').style.display='none';localStorage.setItem('dj_cookie_ok','1');djClarity()">Got it</button>
-  </div>
-  <script>if(!localStorage.getItem('dj_cookie_ok'))document.getElementById('dj-cookie-bar').style.display='flex';</script>
 </body>
 </html>

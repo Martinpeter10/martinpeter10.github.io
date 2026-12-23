@@ -55,7 +55,7 @@ console.log(`\nrelease bell  ${BASE}\n`);
 // brand-new visitor, which is the case that used to be suppressed.
 for (const [label, seed] of [
   ['brand-new visitor (empty storage)', {}],
-  ['returning player (cookie consent)', { dj_cookie_ok:'1' }],
+  ['returning player (cookie consent)', { dj_consent:'no' }],
   ['returning player (has stats)',      { td_stats_v2:'{"gamesPlayed":9}' }],
   ['saw an OLDER release',              { dj_seen_release:'3.4.0' }],
 ]) {

@@ -57,7 +57,7 @@ async function run(label, path) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(() => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');
       localStorage.setItem('dj_seen_favs_intro', '1');   // keep it off the modal
     } catch (e) {}

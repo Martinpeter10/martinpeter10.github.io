@@ -17,7 +17,7 @@ const check = (l, ok, d) => { if (ok) { pass++; console.log(`  ok   ${l}`); }
   else { fail++; console.log(`  FAIL ${l}${d?' :: '+d:''}`); } };
 
 const b = await chromium.launch({ channel:'chrome', headless:true });
-const SEEN = { dj_cookie_ok:'1', dj_seen_favs_intro:'1', dj_seen_boards_intro:'1', dj_seen_release:'99.0.0' };
+const SEEN = { dj_consent:'no', dj_seen_favs_intro:'1', dj_seen_boards_intro:'1', dj_seen_release:'99.0.0' };
 const chicago = new Intl.DateTimeFormat('en-CA', { timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
 
 async function open(width, seed = {}) {
@@ -204,7 +204,7 @@ for (const [w, n] of [[390, 3], [1440, 3], [390, 0]]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
   await ctx.route('**/assets/js/home.js*', async (r) => { await new Promise((x) => setTimeout(x, 800)); r.continue(); });
   await ctx.addInitScript((n) => {
-    ['dj_cookie_ok', 'dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((k) => localStorage.setItem(k, '1'));
+    localStorage.setItem('dj_consent', 'no'); ['dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('dj_seen_release', '99.0.0');
     localStorage.setItem('dj_favorites', JSON.stringify(['themedle', 'wordle', 'holdle'].slice(0, n).map((id) => ({ type: 'site', id }))));
     window.__tops = [];

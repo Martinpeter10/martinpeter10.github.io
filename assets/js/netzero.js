@@ -338,6 +338,24 @@
         el.classList.add('sb-dealt'); el.style.animationDelay = (i * 110) + 'ms';
       }
       el.addEventListener('click', () => onCardTap(i));
+      // Keyboard: choosing a card is how Swap works, so it must be reachable
+      // without a mouse. Space/Enter selects, like a toggle button.
+      if (!el.classList.contains('sb-card-pending')) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-pressed', i === selCard ? 'true' : 'false');
+        el.setAttribute('aria-label', 'Your card ' + rankLabel(c.r) + SUIT_CHAR[c.s] +
+          ' (' + fmtTotal(cardValue(c)) + '). Select to swap.');
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onCardTap(i);
+            // The hand is redrawn on select; keep focus on the same card.
+            const again = $('sb-player-cards').children[i];
+            if (again) again.focus();
+          }
+        });
+      }
       row.appendChild(el);
     });
     const t = handTotal(hands[0].slice(0, Math.min(upto, hands[0].length))

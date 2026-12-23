@@ -105,7 +105,7 @@ export async function openGame(browser, game, { session, clear = [], path }) {
   const ctx = await browser.newContext();
   await ctx.addInitScript(([sess, keys]) => {
     try {
-      localStorage.setItem('dj_cookie_ok', '1');
+      localStorage.setItem('dj_consent', 'no');
       localStorage.setItem('dj_seen_release', '99.0.0');   // keep the bell out of the way
       keys.forEach((k) => localStorage.removeItem(k));
       if (sess) localStorage.setItem(sess.key, sess.value);

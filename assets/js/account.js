@@ -47,7 +47,9 @@ window.DJAccount = (function () {
 
   var MODAL_HTML =
     '<div class="dj-acct-backdrop" id="dj-acct-backdrop"></div>' +
-    '<div class="dj-acct-modal" id="dj-acct-modal" role="dialog" aria-modal="true" aria-labelledby="dj-acct-title">' +
+    // data-clarity-mask: Microsoft Clarity masks everything inside, so a session
+    // recording can never show the player's email or username.
+    '<div class="dj-acct-modal" id="dj-acct-modal" role="dialog" aria-modal="true" aria-labelledby="dj-acct-title" data-clarity-mask="true">' +
       '<div class="dj-acct-head">' +
         '<h2 id="dj-acct-title">Your profile</h2>' +
         '<button class="dj-acct-close" id="dj-acct-close" aria-label="Close">&times;</button>' +
@@ -68,6 +70,8 @@ window.DJAccount = (function () {
   var checkTimer = null;
   var lastChecked = '';
   var renaming = false;
+  var deleting = false;     // the delete-account confirmation is showing
+  var DELETED_KEY = 'dj_account_deleted';   // sessionStorage: show the confirmation after the reload
 
   // ── Small helpers ────────────────────────────────────────────────────────
 
@@ -148,7 +152,13 @@ window.DJAccount = (function () {
     document.getElementById('dj-acct-modal').classList.add('open');
   }
 
+  function openDelete() {
+    deleting = !!(session && profile);
+    open();
+  }
+
   function close() {
+    deleting = false;
     if (!built) return;
     document.getElementById('dj-acct-backdrop').classList.remove('open');
     document.getElementById('dj-acct-modal').classList.remove('open');
@@ -163,6 +173,7 @@ window.DJAccount = (function () {
     if (!client) body.appendChild(viewUnavailable());
     else if (!session) body.appendChild(viewSignIn());
     else if (!profile) body.appendChild(viewUsername('claim'));
+    else if (deleting) body.appendChild(viewDelete());
     else if (renaming) body.appendChild(viewUsername('rename'));
     else body.appendChild(viewProfile());
 
@@ -310,7 +321,100 @@ window.DJAccount = (function () {
     w.appendChild(make('p', 'dj-acct-fine',
       'Signing out clears this device back to a fresh game. Your scores, streaks and chips stay on your account and come back when you sign in.'));
 
+    var del = make('button', 'dj-acct-danger', 'Delete account');
+    del.type = 'button';
+    del.addEventListener('click', function () { deleting = true; render(); });
+    w.appendChild(del);
+
     return w;
+  }
+
+  // Self-serve deletion (migration 0019). delete_my_account() removes the
+  // auth.users row and every player table cascades from it, so one call
+  // removes the profile, email, scores, stats, game state, playlist, played
+  // marks and name history. Typing the username is the confirmation: it is
+  // permanent and there is no undo.
+  function viewDelete() {
+    var w = document.createDocumentFragment();
+    w.appendChild(make('p', 'dj-acct-lede',
+      'This permanently deletes your DailyJamm account: your username, email, scores, streaks, stats, chips, ' +
+      'playlist and played marks. It cannot be undone. Your games keep working on this device, signed out.'));
+
+    var field = make('div', 'dj-acct-field');
+    var label = make('label', null, 'Type ' + profile.username + ' to confirm');
+    label.setAttribute('for', 'dj-acct-del-input');
+    field.appendChild(label);
+    var input = document.createElement('input');
+    input.id = 'dj-acct-del-input';
+    input.type = 'text';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    field.appendChild(input);
+    w.appendChild(field);
+
+    var msg = make('p', 'dj-acct-msg');
+    msg.id = 'dj-acct-msg';
+    msg.setAttribute('role', 'status');
+    w.appendChild(msg);
+
+    var go = make('button', 'dj-acct-danger', 'Delete my account forever');
+    go.type = 'button';
+    go.disabled = true;
+    input.addEventListener('input', function () {
+      go.disabled = input.value.trim().toLowerCase() !== profile.username.toLowerCase();
+    });
+    go.addEventListener('click', function () {
+      go.disabled = true;
+      go.textContent = 'Deleting...';
+      doDelete(function (err) {
+        if (!err) return;
+        go.disabled = false;
+        go.textContent = 'Delete my account forever';
+        setMsg('That did not work - please try again, or email dailyjammcontactus@gmail.com and we will delete it for you.', 'error');
+      });
+    });
+    w.appendChild(go);
+
+    var cancel = make('button', 'dj-acct-secondary', 'Cancel');
+    cancel.type = 'button';
+    cancel.addEventListener('click', function () { deleting = false; render(); });
+    w.appendChild(cancel);
+
+    w.appendChild(make('p', 'dj-acct-fine',
+      'To also remove DailyJamm from your Google account, visit myaccount.google.com/connections.'));
+
+    setTimeout(function () { input.focus(); }, 50);
+    return w;
+  }
+
+  function doDelete(onError) {
+    if (!client) { onError(new Error('no client')); return; }
+    Promise.resolve(client.rpc('delete_my_account')).then(function (r) {
+      if (r && r.error) throw r.error;
+      try {
+        if (window.google && google.accounts && google.accounts.id &&
+            google.accounts.id.disableAutoSelect) google.accounts.id.disableAutoSelect();
+      } catch (e) {}
+      // Signing out fires SIGNED_OUT, whose handler reloads the page at once,
+      // so the confirmation is shown AFTER that reload (see showDeletedNotice).
+      try { sessionStorage.setItem(DELETED_KEY, '1'); } catch (e) {}
+      // The user no longer exists on the server, so sign out locally only.
+      return client.auth.signOut({ scope: 'local' }).catch(function () {});
+    }).then(function () {
+      session = null;
+      profile = null;
+      renaming = false;
+      deleting = false;
+      cache(null);
+      try { localStorage.removeItem(QUEUE_KEY); } catch (e) {}
+      // Restores this browser's own signed-out progress, as sign-out does;
+      // nothing from the deleted account is left behind.
+      if (window.DJStore && DJStore.clearLocal) DJStore.clearLocal();
+      paintButton();
+      // Usually SIGNED_OUT has already started this reload; the notice is
+      // shown on the fresh page by showDeletedNotice().
+      location.reload();
+    }).catch(function (e) { onError(e || new Error('failed')); });
   }
 
   // ── Username checking ────────────────────────────────────────────────────
@@ -976,7 +1080,28 @@ window.DJAccount = (function () {
 
   // ── Boot ─────────────────────────────────────────────────────────────────
 
+  // After a self-serve deletion the page reloads (SIGNED_OUT); this is where
+  // the player is told it worked. Once, then the flag is gone.
+  function showDeletedNotice() {
+    var flag = null;
+    try { flag = sessionStorage.getItem(DELETED_KEY); sessionStorage.removeItem(DELETED_KEY); } catch (e) {}
+    if (!flag) return;
+    open();
+    var body = document.getElementById('dj-acct-body');
+    if (!body) return;
+    body.textContent = '';
+    body.appendChild(make('p', 'dj-acct-lede',
+      'Your account has been deleted, along with everything we stored for it. Thanks for playing - every game still works here without one.'));
+    var okBtn = make('button', 'dj-acct-secondary', 'OK');
+    okBtn.type = 'button';
+    okBtn.addEventListener('click', close);
+    body.appendChild(okBtn);
+    setTimeout(function () { okBtn.focus(); }, 50);
+  }
+
   function boot() {
+    if (document.readyState !== 'loading') setTimeout(showDeletedNotice, 0);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(showDeletedNotice, 0); });
     // Every exit from boot MUST resolve. DJStore blocks the first paint of
     // every game on this, so an unresolved path is a permanently blank board.
     if (!window.DJConfig) { markResolved(); return; }
@@ -1107,6 +1232,8 @@ window.DJAccount = (function () {
   return {
     open: open,
     close: close,
+    /** Open the profile straight at the delete-account confirmation. */
+    openDelete: openDelete,
     /** Current username, or null. Phase 2 uses this to gate score submission. */
     username: function () { return profile ? profile.username : null; },
     /** True when there is a signed-in account with a claimed name. */

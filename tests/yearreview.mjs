@@ -55,7 +55,7 @@ async function open(width, signedIn, query = '?yearreview=' + YEAR) {
   await ctx.addInitScript(([k, v]) => {
     if (sessionStorage.getItem('x')) return;
     localStorage.clear();
-    ['dj_cookie_ok', 'dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((x) => localStorage.setItem(x, '1'));
+    localStorage.setItem('dj_consent', 'no'); ['dj_seen_favs_intro', 'dj_seen_boards_intro'].forEach((x) => localStorage.setItem(x, '1'));
     localStorage.setItem('dj_seen_release', '99.0.0');
     if (k) localStorage.setItem(k, v);
     sessionStorage.setItem('x', '1');
