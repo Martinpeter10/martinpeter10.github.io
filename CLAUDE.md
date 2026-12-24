@@ -69,6 +69,7 @@ When building or adding a new game to DailyJamm, complete ALL of the following s
 - Create `/<game-slug>/index.html`
 - Follow the existing game page structure (see Chain Link or Themedle as templates)
 - Title format: `Game Name | DailyJamm`
+- Open the page with `<html lang="en" class="dj-game">`. That class turns off double-tap zoom on phones (`touch-action: manipulation` in `styles.css`), so quick taps on game controls don't zoom the page. Pinch-to-zoom stays on for low-vision players: never add `user-scalable=no` or `maximum-scale` to the viewport.
 
 ### 2. Required `<head>` Tags (copy from existing game page and update)
 Every game page MUST include all of these in the `<head>`:
@@ -122,7 +123,7 @@ Every game page MUST include all of these in the `<head>`:
 
 ```
 
-> **Note on Themedle** (`media-src`): Themedle loads audio files from `/assets/audio/` so its CSP also needs `media-src 'self';` appended.
+> **Note on Themedle** (`media-src`): Themedle's clips are NOT in the repo. They live in the Cloudflare R2 bucket `themedle`, served at `https://audio.dailyjamm.com/<file>.mp3`, so Themedle's CSP carries `media-src https://audio.dailyjamm.com;`. Upload with `node tools/r2-upload.mjs themedle <dir>` (keys from the Keychain: `dailyjamm-r2-endpoint`, `dailyjamm-r2-access-key-id`, `dailyjamm-r2-secret-key`). Clips are trimmed to 15 seconds, the longest the game plays (`ffmpeg -t 15 -map 0:a -map_metadata -1 -c copy`).
 
 ### 3. Header + Drawer / Sidebar (must be identical on every page)
 
@@ -406,7 +407,7 @@ That is all: Disc 2 (games we love), the favorites catalog, the sleeve and the "
 │   │   └── <game>.js             # main.js (Themedle), chainlink, blackjackdle, spelldle, roulettedle,
 │   │                             #   holdle, liarsdice, netzero, shutthebox, yachtdle
 │   ├── data/                     # chainlink-puzzles.json, spelldle-spells.json
-│   └── audio/                    # Themedle theme songs
+│   (no audio/ - Themedle clips are in the R2 bucket "themedle", at audio.dailyjamm.com)
 ├── <game>/index.html             # ten game pages
 ├── leaderboards/ about/ releases/ terms/ privacy/
 ├── supabase/                     # migrations + Edge Function + run-sql.sh (never deployed)
@@ -1395,7 +1396,7 @@ air so previews cannot be read early.
 ## Security Practices
 
 ### No Advertising (AdSense removed)
-DailyJamm does **not** use Google AdSense or any other ad network. The only third-party script is Google Analytics (`G-XLRXG28EZV`). Do not add ad scripts.
+DailyJamm does **not** use Google AdSense or any other ad network. The only analytics are Google Analytics (`G-XLRXG28EZV`) and Microsoft Clarity, both consent-gated (below). Do not add ad scripts. **The Google tag for G-XLRXG28EZV must have no other destinations**: in Dec 2026 its container still sent to G-C63RFC2PT5 and G-KVPC20M82F (removed in Google Tag settings -> Destinations). To check, run `curl -s 'https://www.googletagmanager.com/gtag/js?id=G-XLRXG28EZV' | grep -oE 'G-[A-Z0-9]{10}' | sort -u`. Google signals and ad personalisation are off in the GA admin and must stay off.
 
 ### Cookie Consent & Analytics Gating (`/assets/js/consent.js`, Dec 2026)
 - **No analytics script is fetched and no analytics cookie is set until Accept.** Neither gtag.js nor Clarity is in any page's markup; `consent.js` injects both after consent, on `dailyjamm.com` only (the hostname gate stays).
@@ -1503,7 +1504,15 @@ browser actually requests, not the previous wording.
 **Third-party content needs its credit.** Spelldle's data is the SRD 5.2 (CC BY 4.0): the
 attribution sits in Spelldle's How to Play, on About and in the Terms, and must stay. The fonts'
 OFL licence is `/assets/fonts/OFL.txt`. **Themedle's theme-song clips are copyrighted recordings**
-and are the site's largest copyright exposure; the Terms carry a copyright-complaint contact.
+and are the site's largest copyright exposure; the Terms carry a copyright-complaint contact. They
+were moved out of the repo to R2 so a takedown hits the audio, not the GitHub repo that hosts the
+whole site - never add audio back under `/assets`. **Older commits still contain `assets/audio/`**: purging it needs `git filter-repo` plus a force-push to every branch, and that needs the user's explicit approval first.
+
+**Commitments the public pages make, which code changes must keep true** (Dec 2026 audit):
+- **AI disclosure.** About and the privacy policy ("How We Build DailyJamm") say DailyJamm is made by two people with help from Claude, and that **no player data is ever sent to an AI tool**. Never wire player data into an AI API without changing both pages first.
+- **Terms**: governed by **Kansas** law. The owner is "DailyJamm". There is a **Copyright Complaints** section with a contact for takedowns. Accounts are 13+, the casino-style games are 18+, and chips have no cash value.
+- **Player-facing copy says "computer opponents", not "AI opponents"** (pages and catalog.js), so the AI disclosure is not muddied. Internal names (`AI_DEFS`, `aiChips`) stay as they are.
+- **Compliance-only patches carry no release notes or bell bump** (the user's choice for the Dec 2026 privacy patch and the R2 move). Policy and terms changes still bump their `Last updated` dates and the sitemap `lastmod`.
 
 **Store less than the policy allows, and keep the policy honest about what is public.** Only
 `scores` and `username` are public. The `progress.stats` blob (migration 0009) is per-player and
@@ -1559,7 +1568,7 @@ Google's crawler, not the page) and Clarity was never blocked.
 `https://www.google.com` is deliberately **not** allowed. gtag posts there for ads and the
 conversion linker; allowing the whole domain is far broader than analytics needs.
 
-**Themedle** additionally needs `media-src 'self'` for audio files. GSI needs four allowances, one
+**Themedle** additionally needs `media-src https://audio.dailyjamm.com` for its clips, which come from R2 and not the repo (see the Themedle note under the head template). GSI needs four allowances, one
 non-obvious - see the Account System section.
 
 **`tests/csp.mjs` is the guard.** It probes the policy directly rather than waiting for a beacon,

@@ -49,144 +49,144 @@ let dailyGameState = {
 
 // -------------------- Data --------------------
 const themeSongs = [
-  { title: "Adventure Time", url: "/assets/audio/adventuretime.mp3" },
-  { title: "All Grown Up", url: "/assets/audio/allgrownup.mp3" },
-  { title: "As Told By Ginger", url: "/assets/audio/astoldbyginger.mp3" },
-  { title: "Avatar The Last Airbender", url: "/assets/audio/avatarthelastairbender.mp3" },
-  { title: "Back At The Barnyard", url: "/assets/audio/backatthebarnyard.mp3" },
-  { title: "Barney", url: "/assets/audio/barney.mp3" },
-  { title: "Bear In The Big Blue House", url: "/assets/audio/bearinthebigbluehouse.mp3" },
-  { title: "Ben 10", url: "/assets/audio/ben10.mp3" },
-  { title: "Between The Lions", url: "/assets/audio/betweenthelions.mp3" },
-  { title: "Blues Clues", url: "/assets/audio/bluesclues.mp3" },
-  { title: "Bob The Builder", url: "/assets/audio/bobthebuilder.mp3" },
-  { title: "Caillou", url: "/assets/audio/caillou.mp3" },
-  { title: "Camp Lazlo", url: "/assets/audio/camplazlo.mp3" },
-  { title: "CatDog", url: "/assets/audio/catdog.mp3" },
-  { title: "Catscratch", url: "/assets/audio/catscratch.mp3" },
-  { title: "Charlie and Lola", url: "/assets/audio/charlieandlola.mp3" },
-  { title: "Chowder", url: "/assets/audio/chowder.mp3" },
-  { title: "Clifford The Big Red Dog", url: "/assets/audio/cliffordthebigreddog.mp3" },
-  { title: "Code Lyoko", url: "/assets/audio/codelyoko.mp3" },
-  { title: "Codename: Kids Next Door", url: "/assets/audio/codenamekidsnextdoor.mp3" },
-  { title: "Cory In The House", url: "/assets/audio/coryinthehouse.mp3" },
-  { title: "Courage The Cowardly Dog", url: "/assets/audio/couragethecowardlydog.mp3" },
-  { title: "Cyber Chase", url: "/assets/audio/cyberchase.mp3" },
-  { title: "Danny Phantom", url: "/assets/audio/dannyphantom.mp3" },
-  { title: "Degrassi", url: "/assets/audio/degrassi.mp3" },
-  { title: "Dexters Laboratory", url: "/assets/audio/dexterslaboratory.mp3" },
-  { title: "Dora The Explorer", url: "/assets/audio/doratheexplorer.mp3" },
-  { title: "Doug", url: "/assets/audio/doug.mp3" },
-  { title: "Dragon Tales", url: "/assets/audio/dragontales.mp3" },
-  { title: "Drake and Josh", url: "/assets/audio/drakeandjosh.mp3" },
-  { title: "Ed Edd n Eddy", url: "/assets/audio/ededdneddy.mp3" },
-  { title: "El Tigre", url: "/assets/audio/eltigre.mp3" },
-  { title: "Even Stevens", url: "/assets/audio/evenstevens.mp3" },
-  { title: "The Grim Adventures of Billy and Mandy", url: "/assets/audio/grimadventures.mp3" },
-  { title: "The Amazing World of Gumball", url: "/assets/audio/gumball.mp3" },
-  { title: "The Amanda Show", url: "/assets/audio/theamandashow.mp3" },
-  { title: "The Angry Beavers", url: "/assets/audio/theangrybeavers.mp3" },
-  { title: "The Backyardigans", url: "/assets/audio/thebackyardigans.mp3" },
-  { title: "The Berenstain Bears", url: "/assets/audio/theberenstainbears.mp3" },
-  { title: "The Fairly Odd Parents", url: "/assets/audio/thefairlyoddparents.mp3" },
-  { title: "Arthur", url: "/assets/audio/arthur.mp3" },
-  { title: "The Marvelous Misadventures of Flapjack", url: "/assets/audio/flapjack.mp3" },
-  { title: "Fosters Home for Imaginary Friends", url: "/assets/audio/fostershomeforimaginaryfriends.mp3" },
-  { title: "Franklin", url: "/assets/audio/franklin.mp3" },
-  { title: "Full House", url: "/assets/audio/fullhouse.mp3" },
-  { title: "Go Diego Go", url: "/assets/audio/godiegogo.mp3" },
-  { title: "Hannah Montana", url: "/assets/audio/hannahmontana.mp3" },
-  { title: "Hey Arnold", url: "/assets/audio/heyarnold.mp3" },
-  { title: "ICarly", url: "/assets/audio/icarly.mp3" },
-  { title: "Jay Jay the Jet Plane", url: "/assets/audio/jayjaythejetplane.mp3" },
-  { title: "Jessie", url: "/assets/audio/jessie.mp3" },
-  { title: "Johnny Bravo", url: "/assets/audio/johnnybravo.mp3" },
-  { title: "Johnny Test", url: "/assets/audio/johnnytest.mp3" },
-  { title: "Kim Possible", url: "/assets/audio/kimpossible.mp3" },
-  { title: "Lilo and Stitch", url: "/assets/audio/liloandstitch.mp3" },
-  { title: "Little Einsteins", url: "/assets/audio/littleeinsteins.mp3" },
-  { title: "Madeline", url: "/assets/audio/madeline.mp3" },
-  { title: "Malcolm in the Middle", url: "/assets/audio/malcolminthemiddle.mp3" },
-  { title: "Max and Ruby", url: "/assets/audio/maxandruby.mp3" },
-  { title: "Mister Rogers Neighborhood", url: "/assets/audio/misterrogersneighborhood.mp3" },
-  { title: "My Life as a Teenage Robot", url: "/assets/audio/mylifeasateenagerobot.mp3" },
-  { title: "Neds Declassified School Survival Guide", url: "/assets/audio/nedsdeclassifiedschoolsurvivalguide.mp3" },
-  { title: "Phil of the Future", url: "/assets/audio/philofthefuture.mp3" },
-  { title: "Phineas and Ferb", url: "/assets/audio/phineasandferb.mp3" },
-  { title: "Pokemon", url: "/assets/audio/pokemon.mp3" },
-  { title: "Mighty Morphin Power Rangers", url: "/assets/audio/powerrangers.mp3" },
-  { title: "Recess", url: "/assets/audio/recess.mp3" },
-  { title: "Rocket Power", url: "/assets/audio/rocketpower.mp3" },
-  { title: "Rolie Polie Olie", url: "/assets/audio/roliepolieolie.mp3" },
-  { title: "Rugrats", url: "/assets/audio/rugrats.mp3" },
-  { title: "Samurai Jack", url: "/assets/audio/samuraijack.mp3" },
-  { title: "Scooby-Doo", url: "/assets/audio/scoobydoo.mp3" },
-  { title: "Sesame Street", url: "/assets/audio/sesamestreet.mp3" },
-  { title: "SpongeBob SquarePants", url: "/assets/audio/spongebobsquarepants.mp3" },
-  { title: "The Suite Life of Zack and Cody", url: "/assets/audio/suitelifeofzackandcody.mp3" },
-  { title: "Teen Titans", url: "/assets/audio/teentitans.mp3" },
-  { title: "Teletubbies", url: "/assets/audio/teletubbies.mp3" },
-  { title: "Thats So Raven", url: "/assets/audio/thatssoraven.mp3" },
-  { title: "The Big Comfy Couch", url: "/assets/audio/thebigcomfycouch.mp3" },
-  { title: "The Fresh Prince of Bel-Air", url: "/assets/audio/thefreshprinceofbelair.mp3" },
-  { title: "The Magic School Bus", url: "/assets/audio/themagicschoolbus.mp3" },
-  { title: "The Mighty B!", url: "/assets/audio/themightyb.mp3" },
-  { title: "The Penguins of Madagascar", url: "/assets/audio/thepenguinsofmadagascar.mp3" },
-  { title: "The Power Puff Girls", url: "/assets/audio/thepowerpuffgirls.mp3" },
-  { title: "The Proud Family", url: "/assets/audio/theproudfamily.mp3" },
-  { title: "The Suite Life On Deck", url: "/assets/audio/thesuitelifeondeck.mp3" },
-  { title: "The Wiggles", url: "/assets/audio/thewiggles.mp3" },
-  { title: "The Wild Thornberrys", url: "/assets/audio/thewildthornberrys.mp3" },
-  { title: "The X's", url: "/assets/audio/thexs.mp3" },
-  { title: "Total Drama Island", url: "/assets/audio/totaldramaisland.mp3" },
-  { title: "Totally Spies", url: "/assets/audio/totallyspies.mp3" },
-  { title: "Unfabulous", url: "/assets/audio/unfabulous.mp3" },
-  { title: "Veggietales", url: "/assets/audio/veggietales.mp3" },
-  { title: "Victorious", url: "/assets/audio/victorious.mp3" },
-  { title: "Wizards of Waverly Place", url: "/assets/audio/wizardsofwaverlyplace.mp3" },
-  { title: "Xiaolin Showdown", url: "/assets/audio/xiaolinshowdown.mp3" },
-  { title: "Yu Gi Oh", url: "/assets/audio/yugioh.mp3" },
-  { title: "Zoboomafoo", url: "/assets/audio/zoboomafoo.mp3" },
-  { title: "Zoe 101", url: "/assets/audio/zoe101.mp3" },
-  { title: "Baywatch", url: "/assets/audio/baywatch.mp3" },
-  { title: "Boy Meets World", url: "/assets/audio/boymeetsworld.mp3" },
-  { title: "Buffy The Vampire Slayer", url: "/assets/audio/buffythevampireslayer.mp3" },
-  { title: "Cheers", url: "/assets/audio/cheers.mp3" },
-  { title: "Chip 'n Dale Rescue Rangers", url: "/assets/audio/chipndalerescuerangers.mp3" },
-  { title: "DuckTales", url: "/assets/audio/ducktales.mp3" },
-  { title: "Everybody Hates Chris", url: "/assets/audio/everybodyhateschris.mp3" },
-  { title: "Family Guy", url: "/assets/audio/familyguy.mp3" },
-  { title: "Family Matters", url: "/assets/audio/familymatters.mp3" },
-  { title: "Friends", url: "/assets/audio/friends.mp3" },
-  { title: "Futurama", url: "/assets/audio/futurama.mp3" },
-  { title: "Game of Thrones", url: "/assets/audio/gameofthrones.mp3" },
-  { title: "George Lopez", url: "/assets/audio/georgelopez.mp3" },
-  { title: "Gilligan's Island", url: "/assets/audio/gilligansisland.mp3" },
-  { title: "Gilmore Girls", url: "/assets/audio/gilmoregirls.mp3" },
-  { title: "Gravity Falls", url: "/assets/audio/gravityfalls.mp3" },
-  { title: "Happy Days", url: "/assets/audio/happydays.mp3" },
-  { title: "Hawaii Five-0", url: "/assets/audio/hawaiifive0.mp3" },
-  { title: "Home Improvement", url: "/assets/audio/homeimprovement.mp3" },
-  { title: "Inspector Gadget", url: "/assets/audio/inspectorgadget.mp3" },
-  { title: "King of the Hill", url: "/assets/audio/kingofthehill.mp3" },
-  { title: "Law and Order SVU", url: "/assets/audio/lawandordersvu.mp3" },
-  { title: "Naruto", url: "/assets/audio/naruto.mp3" },
-  { title: "Saved By The Bell", url: "/assets/audio/savedbythebell.mp3" },
-  { title: "Seinfeld", url: "/assets/audio/seinfeld.mp3" },
-  { title: "South Park", url: "/assets/audio/southpark.mp3" },
-  { title: "Steven Universe", url: "/assets/audio/stevenuniverse.mp3" },
-  { title: "Stranger Things", url: "/assets/audio/strangerthings.mp3" },
-  { title: "That 70s Show", url: "/assets/audio/that70sshow.mp3" },
-  { title: "The Big Bang Theory", url: "/assets/audio/thebigbangtheory.mp3" },
-  { title: "The Brady Bunch", url: "/assets/audio/thebradybunch.mp3" },
-  { title: "The Flintstones", url: "/assets/audio/theflintstones.mp3" },
-  { title: "The Jeffersons", url: "/assets/audio/thejeffersons.mp3" },
-  { title: "The Jetsons", url: "/assets/audio/thejetsons.mp3" },
-  { title: "The Simpsons", url: "/assets/audio/thesimpsons.mp3" },
-  { title: "The X-Files", url: "/assets/audio/thexfiles.mp3" },
-  { title: "Twilight Zone", url: "/assets/audio/twilightzone.mp3" },
-  { title: "Walker Texas Ranger", url: "/assets/audio/walkertexasranger.mp3" },
-  { title: "X-Men", url: "/assets/audio/xmen.mp3" }
+  { title: "Adventure Time", url: "https://audio.dailyjamm.com/adventuretime.mp3" },
+  { title: "All Grown Up", url: "https://audio.dailyjamm.com/allgrownup.mp3" },
+  { title: "As Told By Ginger", url: "https://audio.dailyjamm.com/astoldbyginger.mp3" },
+  { title: "Avatar The Last Airbender", url: "https://audio.dailyjamm.com/avatarthelastairbender.mp3" },
+  { title: "Back At The Barnyard", url: "https://audio.dailyjamm.com/backatthebarnyard.mp3" },
+  { title: "Barney", url: "https://audio.dailyjamm.com/barney.mp3" },
+  { title: "Bear In The Big Blue House", url: "https://audio.dailyjamm.com/bearinthebigbluehouse.mp3" },
+  { title: "Ben 10", url: "https://audio.dailyjamm.com/ben10.mp3" },
+  { title: "Between The Lions", url: "https://audio.dailyjamm.com/betweenthelions.mp3" },
+  { title: "Blues Clues", url: "https://audio.dailyjamm.com/bluesclues.mp3" },
+  { title: "Bob The Builder", url: "https://audio.dailyjamm.com/bobthebuilder.mp3" },
+  { title: "Caillou", url: "https://audio.dailyjamm.com/caillou.mp3" },
+  { title: "Camp Lazlo", url: "https://audio.dailyjamm.com/camplazlo.mp3" },
+  { title: "CatDog", url: "https://audio.dailyjamm.com/catdog.mp3" },
+  { title: "Catscratch", url: "https://audio.dailyjamm.com/catscratch.mp3" },
+  { title: "Charlie and Lola", url: "https://audio.dailyjamm.com/charlieandlola.mp3" },
+  { title: "Chowder", url: "https://audio.dailyjamm.com/chowder.mp3" },
+  { title: "Clifford The Big Red Dog", url: "https://audio.dailyjamm.com/cliffordthebigreddog.mp3" },
+  { title: "Code Lyoko", url: "https://audio.dailyjamm.com/codelyoko.mp3" },
+  { title: "Codename: Kids Next Door", url: "https://audio.dailyjamm.com/codenamekidsnextdoor.mp3" },
+  { title: "Cory In The House", url: "https://audio.dailyjamm.com/coryinthehouse.mp3" },
+  { title: "Courage The Cowardly Dog", url: "https://audio.dailyjamm.com/couragethecowardlydog.mp3" },
+  { title: "Cyber Chase", url: "https://audio.dailyjamm.com/cyberchase.mp3" },
+  { title: "Danny Phantom", url: "https://audio.dailyjamm.com/dannyphantom.mp3" },
+  { title: "Degrassi", url: "https://audio.dailyjamm.com/degrassi.mp3" },
+  { title: "Dexters Laboratory", url: "https://audio.dailyjamm.com/dexterslaboratory.mp3" },
+  { title: "Dora The Explorer", url: "https://audio.dailyjamm.com/doratheexplorer.mp3" },
+  { title: "Doug", url: "https://audio.dailyjamm.com/doug.mp3" },
+  { title: "Dragon Tales", url: "https://audio.dailyjamm.com/dragontales.mp3" },
+  { title: "Drake and Josh", url: "https://audio.dailyjamm.com/drakeandjosh.mp3" },
+  { title: "Ed Edd n Eddy", url: "https://audio.dailyjamm.com/ededdneddy.mp3" },
+  { title: "El Tigre", url: "https://audio.dailyjamm.com/eltigre.mp3" },
+  { title: "Even Stevens", url: "https://audio.dailyjamm.com/evenstevens.mp3" },
+  { title: "The Grim Adventures of Billy and Mandy", url: "https://audio.dailyjamm.com/grimadventures.mp3" },
+  { title: "The Amazing World of Gumball", url: "https://audio.dailyjamm.com/gumball.mp3" },
+  { title: "The Amanda Show", url: "https://audio.dailyjamm.com/theamandashow.mp3" },
+  { title: "The Angry Beavers", url: "https://audio.dailyjamm.com/theangrybeavers.mp3" },
+  { title: "The Backyardigans", url: "https://audio.dailyjamm.com/thebackyardigans.mp3" },
+  { title: "The Berenstain Bears", url: "https://audio.dailyjamm.com/theberenstainbears.mp3" },
+  { title: "The Fairly Odd Parents", url: "https://audio.dailyjamm.com/thefairlyoddparents.mp3" },
+  { title: "Arthur", url: "https://audio.dailyjamm.com/arthur.mp3" },
+  { title: "The Marvelous Misadventures of Flapjack", url: "https://audio.dailyjamm.com/flapjack.mp3" },
+  { title: "Fosters Home for Imaginary Friends", url: "https://audio.dailyjamm.com/fostershomeforimaginaryfriends.mp3" },
+  { title: "Franklin", url: "https://audio.dailyjamm.com/franklin.mp3" },
+  { title: "Full House", url: "https://audio.dailyjamm.com/fullhouse.mp3" },
+  { title: "Go Diego Go", url: "https://audio.dailyjamm.com/godiegogo.mp3" },
+  { title: "Hannah Montana", url: "https://audio.dailyjamm.com/hannahmontana.mp3" },
+  { title: "Hey Arnold", url: "https://audio.dailyjamm.com/heyarnold.mp3" },
+  { title: "ICarly", url: "https://audio.dailyjamm.com/icarly.mp3" },
+  { title: "Jay Jay the Jet Plane", url: "https://audio.dailyjamm.com/jayjaythejetplane.mp3" },
+  { title: "Jessie", url: "https://audio.dailyjamm.com/jessie.mp3" },
+  { title: "Johnny Bravo", url: "https://audio.dailyjamm.com/johnnybravo.mp3" },
+  { title: "Johnny Test", url: "https://audio.dailyjamm.com/johnnytest.mp3" },
+  { title: "Kim Possible", url: "https://audio.dailyjamm.com/kimpossible.mp3" },
+  { title: "Lilo and Stitch", url: "https://audio.dailyjamm.com/liloandstitch.mp3" },
+  { title: "Little Einsteins", url: "https://audio.dailyjamm.com/littleeinsteins.mp3" },
+  { title: "Madeline", url: "https://audio.dailyjamm.com/madeline.mp3" },
+  { title: "Malcolm in the Middle", url: "https://audio.dailyjamm.com/malcolminthemiddle.mp3" },
+  { title: "Max and Ruby", url: "https://audio.dailyjamm.com/maxandruby.mp3" },
+  { title: "Mister Rogers Neighborhood", url: "https://audio.dailyjamm.com/misterrogersneighborhood.mp3" },
+  { title: "My Life as a Teenage Robot", url: "https://audio.dailyjamm.com/mylifeasateenagerobot.mp3" },
+  { title: "Neds Declassified School Survival Guide", url: "https://audio.dailyjamm.com/nedsdeclassifiedschoolsurvivalguide.mp3" },
+  { title: "Phil of the Future", url: "https://audio.dailyjamm.com/philofthefuture.mp3" },
+  { title: "Phineas and Ferb", url: "https://audio.dailyjamm.com/phineasandferb.mp3" },
+  { title: "Pokemon", url: "https://audio.dailyjamm.com/pokemon.mp3" },
+  { title: "Mighty Morphin Power Rangers", url: "https://audio.dailyjamm.com/powerrangers.mp3" },
+  { title: "Recess", url: "https://audio.dailyjamm.com/recess.mp3" },
+  { title: "Rocket Power", url: "https://audio.dailyjamm.com/rocketpower.mp3" },
+  { title: "Rolie Polie Olie", url: "https://audio.dailyjamm.com/roliepolieolie.mp3" },
+  { title: "Rugrats", url: "https://audio.dailyjamm.com/rugrats.mp3" },
+  { title: "Samurai Jack", url: "https://audio.dailyjamm.com/samuraijack.mp3" },
+  { title: "Scooby-Doo", url: "https://audio.dailyjamm.com/scoobydoo.mp3" },
+  { title: "Sesame Street", url: "https://audio.dailyjamm.com/sesamestreet.mp3" },
+  { title: "SpongeBob SquarePants", url: "https://audio.dailyjamm.com/spongebobsquarepants.mp3" },
+  { title: "The Suite Life of Zack and Cody", url: "https://audio.dailyjamm.com/suitelifeofzackandcody.mp3" },
+  { title: "Teen Titans", url: "https://audio.dailyjamm.com/teentitans.mp3" },
+  { title: "Teletubbies", url: "https://audio.dailyjamm.com/teletubbies.mp3" },
+  { title: "Thats So Raven", url: "https://audio.dailyjamm.com/thatssoraven.mp3" },
+  { title: "The Big Comfy Couch", url: "https://audio.dailyjamm.com/thebigcomfycouch.mp3" },
+  { title: "The Fresh Prince of Bel-Air", url: "https://audio.dailyjamm.com/thefreshprinceofbelair.mp3" },
+  { title: "The Magic School Bus", url: "https://audio.dailyjamm.com/themagicschoolbus.mp3" },
+  { title: "The Mighty B!", url: "https://audio.dailyjamm.com/themightyb.mp3" },
+  { title: "The Penguins of Madagascar", url: "https://audio.dailyjamm.com/thepenguinsofmadagascar.mp3" },
+  { title: "The Power Puff Girls", url: "https://audio.dailyjamm.com/thepowerpuffgirls.mp3" },
+  { title: "The Proud Family", url: "https://audio.dailyjamm.com/theproudfamily.mp3" },
+  { title: "The Suite Life On Deck", url: "https://audio.dailyjamm.com/thesuitelifeondeck.mp3" },
+  { title: "The Wiggles", url: "https://audio.dailyjamm.com/thewiggles.mp3" },
+  { title: "The Wild Thornberrys", url: "https://audio.dailyjamm.com/thewildthornberrys.mp3" },
+  { title: "The X's", url: "https://audio.dailyjamm.com/thexs.mp3" },
+  { title: "Total Drama Island", url: "https://audio.dailyjamm.com/totaldramaisland.mp3" },
+  { title: "Totally Spies", url: "https://audio.dailyjamm.com/totallyspies.mp3" },
+  { title: "Unfabulous", url: "https://audio.dailyjamm.com/unfabulous.mp3" },
+  { title: "Veggietales", url: "https://audio.dailyjamm.com/veggietales.mp3" },
+  { title: "Victorious", url: "https://audio.dailyjamm.com/victorious.mp3" },
+  { title: "Wizards of Waverly Place", url: "https://audio.dailyjamm.com/wizardsofwaverlyplace.mp3" },
+  { title: "Xiaolin Showdown", url: "https://audio.dailyjamm.com/xiaolinshowdown.mp3" },
+  { title: "Yu Gi Oh", url: "https://audio.dailyjamm.com/yugioh.mp3" },
+  { title: "Zoboomafoo", url: "https://audio.dailyjamm.com/zoboomafoo.mp3" },
+  { title: "Zoe 101", url: "https://audio.dailyjamm.com/zoe101.mp3" },
+  { title: "Baywatch", url: "https://audio.dailyjamm.com/baywatch.mp3" },
+  { title: "Boy Meets World", url: "https://audio.dailyjamm.com/boymeetsworld.mp3" },
+  { title: "Buffy The Vampire Slayer", url: "https://audio.dailyjamm.com/buffythevampireslayer.mp3" },
+  { title: "Cheers", url: "https://audio.dailyjamm.com/cheers.mp3" },
+  { title: "Chip 'n Dale Rescue Rangers", url: "https://audio.dailyjamm.com/chipndalerescuerangers.mp3" },
+  { title: "DuckTales", url: "https://audio.dailyjamm.com/ducktales.mp3" },
+  { title: "Everybody Hates Chris", url: "https://audio.dailyjamm.com/everybodyhateschris.mp3" },
+  { title: "Family Guy", url: "https://audio.dailyjamm.com/familyguy.mp3" },
+  { title: "Family Matters", url: "https://audio.dailyjamm.com/familymatters.mp3" },
+  { title: "Friends", url: "https://audio.dailyjamm.com/friends.mp3" },
+  { title: "Futurama", url: "https://audio.dailyjamm.com/futurama.mp3" },
+  { title: "Game of Thrones", url: "https://audio.dailyjamm.com/gameofthrones.mp3" },
+  { title: "George Lopez", url: "https://audio.dailyjamm.com/georgelopez.mp3" },
+  { title: "Gilligan's Island", url: "https://audio.dailyjamm.com/gilligansisland.mp3" },
+  { title: "Gilmore Girls", url: "https://audio.dailyjamm.com/gilmoregirls.mp3" },
+  { title: "Gravity Falls", url: "https://audio.dailyjamm.com/gravityfalls.mp3" },
+  { title: "Happy Days", url: "https://audio.dailyjamm.com/happydays.mp3" },
+  { title: "Hawaii Five-0", url: "https://audio.dailyjamm.com/hawaiifive0.mp3" },
+  { title: "Home Improvement", url: "https://audio.dailyjamm.com/homeimprovement.mp3" },
+  { title: "Inspector Gadget", url: "https://audio.dailyjamm.com/inspectorgadget.mp3" },
+  { title: "King of the Hill", url: "https://audio.dailyjamm.com/kingofthehill.mp3" },
+  { title: "Law and Order SVU", url: "https://audio.dailyjamm.com/lawandordersvu.mp3" },
+  { title: "Naruto", url: "https://audio.dailyjamm.com/naruto.mp3" },
+  { title: "Saved By The Bell", url: "https://audio.dailyjamm.com/savedbythebell.mp3" },
+  { title: "Seinfeld", url: "https://audio.dailyjamm.com/seinfeld.mp3" },
+  { title: "South Park", url: "https://audio.dailyjamm.com/southpark.mp3" },
+  { title: "Steven Universe", url: "https://audio.dailyjamm.com/stevenuniverse.mp3" },
+  { title: "Stranger Things", url: "https://audio.dailyjamm.com/strangerthings.mp3" },
+  { title: "That 70s Show", url: "https://audio.dailyjamm.com/that70sshow.mp3" },
+  { title: "The Big Bang Theory", url: "https://audio.dailyjamm.com/thebigbangtheory.mp3" },
+  { title: "The Brady Bunch", url: "https://audio.dailyjamm.com/thebradybunch.mp3" },
+  { title: "The Flintstones", url: "https://audio.dailyjamm.com/theflintstones.mp3" },
+  { title: "The Jeffersons", url: "https://audio.dailyjamm.com/thejeffersons.mp3" },
+  { title: "The Jetsons", url: "https://audio.dailyjamm.com/thejetsons.mp3" },
+  { title: "The Simpsons", url: "https://audio.dailyjamm.com/thesimpsons.mp3" },
+  { title: "The X-Files", url: "https://audio.dailyjamm.com/thexfiles.mp3" },
+  { title: "Twilight Zone", url: "https://audio.dailyjamm.com/twilightzone.mp3" },
+  { title: "Walker Texas Ranger", url: "https://audio.dailyjamm.com/walkertexasranger.mp3" },
+  { title: "X-Men", url: "https://audio.dailyjamm.com/xmen.mp3" }
 ];
 
 // Time increments: 1, 2, 3, 5, 10, 15 seconds
@@ -472,7 +472,10 @@ function startPlayback(playLength) {
 
   isPlaying = true;
   if (playBtn) {
-    playBtn.innerHTML = '&#9646; Pause';
+    // Two vertical bars - a real pause icon, the same 10x12 box as Play so
+    // the button does not change shape. (It was U+25AE, one filled
+    // rectangle, which read as a squashed stop square.) Static markup only.
+    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><rect x="0.5" y="0" width="3" height="12" rx="0.75"/><rect x="6.5" y="0" width="3" height="12" rx="0.75"/></svg> Pause';
     playBtn.classList.add('pulse-animation');
   }
 
@@ -515,7 +518,7 @@ function stopPlayback(completed) {
 
   isPlaying = false;
   if (playBtn) {
-    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:.35rem"><polygon points="0,0 10,6 0,12"/></svg>Play';
+    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><polygon points="0,0 10,6 0,12"/></svg> Play';
     playBtn.classList.remove('pulse-animation');
   }
 
@@ -628,7 +631,7 @@ if (submitBtn) {
       }
     }
     guessInput.value = '';
-    if (!gameOver) guessInput.focus();
+    if (!gameOver) afterGuess();
   });
 }
 
@@ -983,12 +986,32 @@ function boot() {
     restoreGameState();
     updateMaxClipIndicator();
     updateSkipButton();
-    if (guessInput) guessInput.focus();
+    focusGuess();
   } else {
     updateMaxClipIndicator();
     updateSkipButton();
-    if (guessInput) guessInput.focus();
+    focusGuess();
   }
+}
+
+// Focus the guess box only where it helps: with a mouse and keyboard. On a
+// touch screen focusing it opens the keyboard and scrolls the player off screen.
+function focusGuess() {
+  if (!guessInput) return;
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  try { guessInput.focus({ preventScroll: true }); } catch (e) { guessInput.focus(); }
+}
+
+// After a submitted guess (not the last one - game over scrolls to the answer):
+// with a mouse, keep typing; on a phone, close the keyboard and go back to the
+// top so the first guess rows are in view. iOS leaves the page scrolled to
+// where the keyboard pushed it, so scroll again once the keyboard has closed.
+function afterGuess() {
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) { focusGuess(); return; }
+  if (guessInput) guessInput.blur();
+  const top = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  top();
+  setTimeout(top, 350);
 }
 
 // DJStore.ready replaces DOMContentLoaded: signed in it fires once server
