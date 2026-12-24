@@ -69,6 +69,7 @@ When building or adding a new game to DailyJamm, complete ALL of the following s
 - Create `/<game-slug>/index.html`
 - Follow the existing game page structure (see Chain Link or Themedle as templates)
 - Title format: `Game Name | DailyJamm`
+- Open the page with `<html lang="en" class="dj-game">`. That class turns off double-tap zoom on phones (`touch-action: manipulation` in `styles.css`), so quick taps on game controls don't zoom the page. Pinch-to-zoom stays on for low-vision players: never add `user-scalable=no` or `maximum-scale` to the viewport.
 
 ### 2. Required `<head>` Tags (copy from existing game page and update)
 Every game page MUST include all of these in the `<head>`:
