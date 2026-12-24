@@ -1506,7 +1506,7 @@ attribution sits in Spelldle's How to Play, on About and in the Terms, and must 
 OFL licence is `/assets/fonts/OFL.txt`. **Themedle's theme-song clips are copyrighted recordings**
 and are the site's largest copyright exposure; the Terms carry a copyright-complaint contact. They
 were moved out of the repo to R2 so a takedown hits the audio, not the GitHub repo that hosts the
-whole site - never add audio back under `/assets`. **Older commits still contain `assets/audio/`**: purging it needs `git filter-repo` plus a force-push to every branch, and that needs the user's explicit approval first.
+whole site - never add audio back under `/assets`. **The git history was purged of `assets/audio/` on 2026-12-23** (`git filter-repo --invert-paths --path assets/audio`, every branch force-pushed). Never commit audio again: one commit puts it back in the history for good.
 
 **Commitments the public pages make, which code changes must keep true** (Dec 2026 audit):
 - **AI disclosure.** About and the privacy policy ("How We Build DailyJamm") say DailyJamm is made by two people with help from Claude, and that **no player data is ever sent to an AI tool**. Never wire player data into an AI API without changing both pages first.
