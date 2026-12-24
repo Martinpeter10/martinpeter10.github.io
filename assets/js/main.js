@@ -631,7 +631,7 @@ if (submitBtn) {
       }
     }
     guessInput.value = '';
-    if (!gameOver) guessInput.focus();
+    if (!gameOver) focusGuess();
   });
 }
 
@@ -986,12 +986,20 @@ function boot() {
     restoreGameState();
     updateMaxClipIndicator();
     updateSkipButton();
-    if (guessInput) guessInput.focus();
+    focusGuess();
   } else {
     updateMaxClipIndicator();
     updateSkipButton();
-    if (guessInput) guessInput.focus();
+    focusGuess();
   }
+}
+
+// Focus the guess box only where it helps: with a mouse and keyboard. On a
+// touch screen focusing it opens the keyboard and scrolls the player off screen.
+function focusGuess() {
+  if (!guessInput) return;
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  try { guessInput.focus({ preventScroll: true }); } catch (e) { guessInput.focus(); }
 }
 
 // DJStore.ready replaces DOMContentLoaded: signed in it fires once server
