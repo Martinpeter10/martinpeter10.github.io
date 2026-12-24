@@ -631,7 +631,7 @@ if (submitBtn) {
       }
     }
     guessInput.value = '';
-    if (!gameOver) focusGuess();
+    if (!gameOver) afterGuess();
   });
 }
 
@@ -1000,6 +1000,18 @@ function focusGuess() {
   if (!guessInput) return;
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   try { guessInput.focus({ preventScroll: true }); } catch (e) { guessInput.focus(); }
+}
+
+// After a submitted guess (not the last one - game over scrolls to the answer):
+// with a mouse, keep typing; on a phone, close the keyboard and go back to the
+// top so the first guess rows are in view. iOS leaves the page scrolled to
+// where the keyboard pushed it, so scroll again once the keyboard has closed.
+function afterGuess() {
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) { focusGuess(); return; }
+  if (guessInput) guessInput.blur();
+  const top = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  top();
+  setTimeout(top, 350);
 }
 
 // DJStore.ready replaces DOMContentLoaded: signed in it fires once server
