@@ -122,7 +122,7 @@ Every game page MUST include all of these in the `<head>`:
 
 ```
 
-> **Note on Themedle** (`media-src`): Themedle loads audio files from `/assets/audio/` so its CSP also needs `media-src 'self';` appended.
+> **Note on Themedle** (`media-src`): Themedle's clips are NOT in the repo. They live in the Cloudflare R2 bucket `themedle`, served at `https://audio.dailyjamm.com/<file>.mp3`, so Themedle's CSP carries `media-src https://audio.dailyjamm.com;`. Upload with `node tools/r2-upload.mjs themedle <dir>` (keys from the Keychain: `dailyjamm-r2-endpoint`, `dailyjamm-r2-access-key-id`, `dailyjamm-r2-secret-key`). Clips are trimmed to 15 seconds, the longest the game plays (`ffmpeg -t 15 -map 0:a -map_metadata -1 -c copy`).
 
 ### 3. Header + Drawer / Sidebar (must be identical on every page)
 
@@ -406,7 +406,7 @@ That is all: Disc 2 (games we love), the favorites catalog, the sleeve and the "
 │   │   └── <game>.js             # main.js (Themedle), chainlink, blackjackdle, spelldle, roulettedle,
 │   │                             #   holdle, liarsdice, netzero, shutthebox, yachtdle
 │   ├── data/                     # chainlink-puzzles.json, spelldle-spells.json
-│   └── audio/                    # Themedle theme songs
+│   (no audio/ - Themedle clips are in the R2 bucket "themedle", at audio.dailyjamm.com)
 ├── <game>/index.html             # ten game pages
 ├── leaderboards/ about/ releases/ terms/ privacy/
 ├── supabase/                     # migrations + Edge Function + run-sql.sh (never deployed)
@@ -1503,7 +1503,9 @@ browser actually requests, not the previous wording.
 **Third-party content needs its credit.** Spelldle's data is the SRD 5.2 (CC BY 4.0): the
 attribution sits in Spelldle's How to Play, on About and in the Terms, and must stay. The fonts'
 OFL licence is `/assets/fonts/OFL.txt`. **Themedle's theme-song clips are copyrighted recordings**
-and are the site's largest copyright exposure; the Terms carry a copyright-complaint contact.
+and are the site's largest copyright exposure; the Terms carry a copyright-complaint contact. They
+were moved out of the repo to R2 so a takedown hits the audio, not the GitHub repo that hosts the
+whole site - never add audio back under `/assets`.
 
 **Store less than the policy allows, and keep the policy honest about what is public.** Only
 `scores` and `username` are public. The `progress.stats` blob (migration 0009) is per-player and
