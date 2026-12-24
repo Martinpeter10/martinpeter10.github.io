@@ -472,7 +472,10 @@ function startPlayback(playLength) {
 
   isPlaying = true;
   if (playBtn) {
-    playBtn.innerHTML = '&#9646; Pause';
+    // Two vertical bars - a real pause icon, the same 10x12 box as Play so
+    // the button does not change shape. (It was U+25AE, one filled
+    // rectangle, which read as a squashed stop square.) Static markup only.
+    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><rect x="0.5" y="0" width="3" height="12" rx="0.75"/><rect x="6.5" y="0" width="3" height="12" rx="0.75"/></svg> Pause';
     playBtn.classList.add('pulse-animation');
   }
 
@@ -515,7 +518,7 @@ function stopPlayback(completed) {
 
   isPlaying = false;
   if (playBtn) {
-    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:.35rem"><polygon points="0,0 10,6 0,12"/></svg>Play';
+    playBtn.innerHTML = '<svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><polygon points="0,0 10,6 0,12"/></svg> Play';
     playBtn.classList.remove('pulse-animation');
   }
 
